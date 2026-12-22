@@ -35,3 +35,4 @@ En cas de changement de domaine, adapter `index.html` (adresse canonique, aperç
 
 - Photo aérienne d'accueil (`accueil.jpg`, `accueil-mobile.jpg`) : Pexels, sous la [licence Pexels](https://www.pexels.com/license/), qui permet l'usage commercial et la modification sans crédit obligatoire.
 - Carte des projets en cours : contours [geoBoundaries](https://www.geoboundaries.org/), d'après OCHA Côte d'Ivoire et la Banque mondiale (2016), sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), simplifiés pour le web. Position des localités : [GeoNames](https://www.geonames.org/), sous licence CC BY 4.0.
+- Logos des clients (`client-*.png`) : repris tels quels des sites officiels de la DGI, du ministère de l'Agriculture et du ministère de l'Urbanisme. Ils appartiennent à ces administrations.
