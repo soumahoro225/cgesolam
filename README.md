@@ -14,16 +14,16 @@ Le site tient dans `index.html` et ses images, sans installation ni compilation 
 
 ## Mise en ligne
 
-Adresse prévue : `https://cgesolam.com`. Le domaine n'est pas encore acheté et rien n'est publié.
+Le nom de domaine reste à choisir et rien n'est publié. Dans les étapes ci-dessous, `DOMAINE` désigne le nom retenu.
 
-`index.html` (adresse canonique, aperçu de partage, données pour Google), `robots.txt` et `sitemap.xml` utilisent déjà cette adresse. Si le domaine change, la remplacer dans ces trois fichiers.
+Une fois le domaine connu, ajouter dans `index.html` l'adresse canonique, `og:url` et `og:image` (image de partage `partage.jpg`, avec l'adresse complète), puis créer `sitemap.xml` et l'indiquer dans `robots.txt`.
 
 Une fois le domaine acheté chez Cloudflare (Domain Registration > Register domains), avec le site hébergé par GitHub Pages :
 
 1. Confirmer l'adresse e-mail du titulaire avec le lien envoyé après l'achat. Sans cela, Cloudflare suspend le domaine.
-2. Sur GitHub, dans les réglages du compte, Settings > Pages, vérifier le domaine `cgesolam.com` : GitHub donne un enregistrement TXT à créer dans Cloudflare.
-3. Dans les réglages du dépôt, Settings > Pages, publier la branche `main`, dossier `/ (root)`, puis saisir `cgesolam.com` dans « Custom domain ». Le faire avant l'étape 4.
-4. Dans Cloudflare, ouvrir `cgesolam.com` > DNS > Records et créer ces enregistrements, en mode « DNS only » (nuage gris) :
+2. Sur GitHub, dans les réglages du compte, Settings > Pages, vérifier le domaine `DOMAINE` : GitHub donne un enregistrement TXT à créer dans Cloudflare.
+3. Dans les réglages du dépôt, Settings > Pages, publier la branche `main`, dossier `/ (root)`, puis saisir `DOMAINE` dans « Custom domain ». Le faire avant l'étape 4.
+4. Dans Cloudflare, ouvrir `DOMAINE` > DNS > Records et créer ces enregistrements, en mode « DNS only » (nuage gris) :
 
    | Type | Nom | Contenu |
    | --- | --- | --- |
