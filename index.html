@@ -112,9 +112,10 @@ footer a{color:inherit}footer{background-color:#062648;color:#eaf4fa;display:fle
 @media(prefers-reduced-motion:reduce){.btn,.btn:hover,#sit button,#sit button:hover,.presta>div:hover span,.choix button{transform:none;transition:none}}
 /* fin animations */
 /* acces direct */@media(max-width:1000px) and (min-width:561px){html{scroll-padding-top:122px}}@media(max-width:820px){.hero.photo>div.cn{-webkit-mask:linear-gradient(rgb(0 0 0/.14) 62%,#000 76%);mask:linear-gradient(rgb(0 0 0/.14) 62%,#000 76%)}.hero.photo>.leve{-webkit-mask:linear-gradient(rgb(0 0 0/.14) 60%,#000 74%);mask:linear-gradient(rgb(0 0 0/.14) 60%,#000 74%)}}.acces{display:flex;flex-wrap:wrap;gap:12px}.photo .btn.trait{background:rgb(5 34 70/.55);color:#fff;box-shadow:inset 0 0 0 2px #fff}.photo .btn.trait:hover{background:#fff;color:#0b2747}.chiffres{background-color:#062648}.ill{position:absolute;right:max(16px,5vw,calc((100% - 1240px)/2));bottom:12px;z-index:2;font-size:13px;color:#fff;text-shadow:0 1px 3px #000,0 0 8px #000}
+/* menu */#ecrire{scroll-margin-top:32px}footer nav{order:0;width:auto;margin:-11px}footer nav a{color:inherit}footer nav a:hover{color:#fff}@media(max-width:560px){header nav{margin:0;justify-content:space-between}header nav a{padding:11px 0;font-size:clamp(12.5px,3.7vw,15px);background-position:0 calc(100% - 7px)}header nav a:hover{background-size:100% 2px}}
 </style></head><body>
 <header><a class="logo" href="#accueil"><svg viewBox="135 0 1065 980" aria-hidden="true"><g fill="none" stroke="#fa8041"><path d="M750 224 943 425" stroke-width="9"/><path d="M943 425 610 706" stroke-width="7" stroke="#fba67c"/><path d="M1186 416 534 961" stroke-width="8"/><path d="M816 14 1186 412" stroke-width="20"/></g><path d="M163 564 806 22 533 957z" fill="#bde3f1" stroke="#0a4180" stroke-width="11"/><circle cx="449" cy="547" r="108" fill="#fff" stroke="#000" stroke-width="9"/><path d="M449 355v164M449 572v164M259 545h168M475 547h167M434 490h30M434 599h30M443 547h12" fill="none" stroke="#000" stroke-width="11"/></svg><span><b>CGE SOLAM</b><small>Cabinet de géomètre-expert agréé</small></span></a>
-<nav aria-label="Sections"><a href="#terrain">Votre terrain</a><a href="#services">Services</a><a href="#methode">Méthode</a><a href="#cabinet">Le cabinet</a><a href="#projets">Projets</a><a href="#siege">Siège</a><a href="#faq">Questions</a></nav><a class="btn" href="#devis">Demander un devis</a></header>
+<nav aria-label="Sections"><a href="#cabinet">Le cabinet</a><a href="#services">Services</a><a href="#projets">Projets</a><a href="#terrain">Votre terrain</a><a href="#ecrire">Contact</a></nav><a class="btn" href="#devis">Demander un devis</a></header>
 <main id="accueil">
 <section class="hero photo">
 <picture><source media="(max-width:820px)" srcset="accueil-mobile.jpg"><img src="accueil.jpg" width="2000" height="1372" alt="Vue aérienne d'un pont et de son péage au-dessus d'une lagune"></picture>
@@ -193,9 +194,9 @@ svg.addEventListener('keydown',e=>{const g=e.target.closest('.loc');if(g&&(e.key
 <label for="lieu">Ville, commune ou quartier<input id="lieu"></label>
 <label for="surface">Superficie approximative en m²<input id="surface" inputmode="numeric"></label>
 <label for="plus">Précisions<textarea id="plus" rows="3"></textarea></label></form></div>
-<div><h2>Nous écrire</h2><p>WhatsApp ou votre messagerie s'ouvre avec le message déjà rédigé.</p><div class="acts"><a class="btn" id="wa" hidden>Envoyer sur WhatsApp</a><a class="btn" id="mail" hidden>Envoyer par e-mail</a></div><dl id="contact"></dl></div></div></section>
+<div id="ecrire"><h2>Nous écrire</h2><p>WhatsApp ou votre messagerie s'ouvre avec le message déjà rédigé.</p><div class="acts"><a class="btn" id="wa" hidden>Envoyer sur WhatsApp</a><a class="btn" id="mail" hidden>Envoyer par e-mail</a></div><dl id="contact"></dl></div></div></section>
 </main>
-<footer class="band"><strong>CGE SOLAM, cabinet de géomètre-expert agréé</strong><span>© 2026 · Côte d'Ivoire · <a href="credits.html">Crédits</a></span></footer>
+<footer class="band"><strong>CGE SOLAM, cabinet de géomètre-expert agréé</strong><nav aria-label="Pied de page"><a href="#methode">Méthode</a><a href="#faq">Questions</a><a href="#siege">Siège</a></nav><span>© 2026 · Côte d'Ivoire · <a href="credits.html">Crédits</a></span></footer>
 <script>{
 // Animations : rien n'est masqué sans JavaScript ni quand les animations sont réduites
 const q=(s,r=document)=>[...r.querySelectorAll(s)],doux=!matchMedia('(prefers-reduced-motion:reduce)').matches,petit=innerWidth<821,eco=navigator.connection&&navigator.connection.saveData;
