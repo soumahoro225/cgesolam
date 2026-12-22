@@ -263,14 +263,18 @@ const S=[
 ['Mes limites sont contestées','Rétablir les limites',"Nous recherchons les bornes d'origine, mesurons l'existant et le comparons aux plans. Vous disposez d'un constat technique pour discuter ou saisir l'autorité compétente.",["Titre et ancien plan de bornage","Documents du voisin, s'il les partage","Photos des bornes ou clôtures"],'Rétablissement de limites']];
 $('sit').innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}">${s[0]}</button>`).join('');
 const groupe=(t,l)=>`<optgroup label="${t}">${l.map(x=>`<option>${x}</option>`).join('')}</optgroup>`;
-$('besoin').innerHTML=groupe('Votre situation',S.map(s=>s[4]))+groupe('Foncier et cartographie',['Délimitation et implantation des limites parcellaires','Dossier technique','Certificat de localisation','Étude de copropriété','Géoportail Web-SIG'])+groupe('Travaux topographiques',[...document.querySelectorAll('#p2 h3')].map(h=>h.textContent))+'<option>Autre demande</option>';
+$('besoin').innerHTML='<option value="">Choisissez votre besoin</option>'+groupe('Votre situation',S.map(s=>s[4]))+groupe('Foncier et cartographie',['Délimitation et implantation des limites parcellaires','Dossier technique','Certificat de localisation','Étude de copropriété','Géoportail Web-SIG'])+groupe('Travaux topographiques',[...document.querySelectorAll('#p2 h3')].map(h=>h.textContent))+'<option>Autre demande</option>';
 const show=i=>{const s=S[i];document.querySelectorAll('#sit button').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
 $('rep').innerHTML=`<h3>${s[1]}</h3><p>${s[2]}</p><h4>À réunir</h4><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#devis" id="go">Demander un devis pour ce cas</a>`;
-$('go').onclick=()=>{$('besoin').value=s[4];$('besoin').dispatchEvent(new Event('input',{bubbles:true}))}};
-$('sit').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};show(1);
-const msg=()=>{const g=i=>$(i).value.trim();const t=['Bonjour CGE SOLAM,',`Je souhaite un devis. Besoin : ${g('besoin')}.`,g('lieu')&&`Lieu : ${g('lieu')}.`,g('surface')&&`Superficie : environ ${g('surface')} m².`,g('plus'),g('nom')&&`Merci, ${g('nom')}`].filter(Boolean).join('\n');
+// Le motif du devis suit toujours la dernière situation choisie, quel que soit le bouton utilisé ensuite
+const motif=()=>{$('besoin').value=s[4];msg()};motif();$('go').onclick=motif};
+$('sit').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
+$('rep').innerHTML='<h3>Quelle est votre situation ?</h3><p>Choisissez-la dans la liste : vous verrez ici ce que nous faisons et les papiers à réunir. Votre choix sera repris dans la demande de devis.</p>';
+const msg=()=>{const g=i=>$(i).value.trim();const t=['Bonjour CGE SOLAM,',g('besoin')?`Je souhaite un devis. Besoin : ${g('besoin')}.`:'Je souhaite un devis.',g('lieu')&&`Lieu : ${g('lieu')}.`,g('surface')&&`Superficie : environ ${g('surface')} m².`,g('plus'),g('nom')&&`Merci, ${g('nom')}`].filter(Boolean).join('\n');
 if(CAB.email){$('mail').hidden=false;$('mail').href='mailto:'+CAB.email+'?subject='+encodeURIComponent('Demande de devis')+'&body='+encodeURIComponent(t.replace(/\n/g,'\r\n'))}if(CAB.whatsapp){$('wa').hidden=false;$('wa').href='https://wa.me/'+CAB.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent(t)}};
-$('f').addEventListener('input',msg);$('f').onsubmit=e=>e.preventDefault();msg();
+$('f').addEventListener('input',msg);$('f').addEventListener('change',msg);$('f').onsubmit=e=>e.preventDefault();msg();
+// Au retour sur la page, le navigateur peut remettre les anciens champs : refaire le message, puis encore au moment du clic
+addEventListener('pageshow',()=>setTimeout(msg));for(const i of ['wa','mail'])for(const e of ['pointerdown','click'])$(i).addEventListener(e,msg);
 
 }</script>
 </body></html>
