@@ -2,11 +2,12 @@
 
 Site vitrine du cabinet de géomètre-expert CGE SOLAM, en Côte d'Ivoire.
 
-Tout le site tient dans `index.html`, sans installation ni compilation : ouvrez le fichier dans un navigateur pour le voir.
+Le site tient dans `index.html` et ses images, sans installation ni compilation : ouvrez le fichier dans un navigateur pour le voir.
 
 ## Avant la mise en ligne
 
 - Remplir les coordonnées dans l'objet `CAB`, au début du script en bas de `index.html`. Une valeur vide s'affiche « À compléter ». Le bouton WhatsApp apparaît dès que `whatsapp` est rempli, au format international (`+225…`).
 - Faire confirmer par le cabinet le matériel et les textes.
 - Faire valider `logo.svg`, redessiné d'après l'image du logo fournie (198 × 172 px), ou le remplacer par le fichier d'origine du graphiste. Le même dessin est intégré dans l'en-tête de `index.html`.
+- Préciser la source et la licence de la photo aérienne d'accueil (`accueil.jpg`, `accueil-mobile.jpg`), une image gratuite téléchargée, et ajouter un crédit si la licence le demande.
 - Supprimer le bandeau jaune « Maquette » (`<div class="draft">`).
