@@ -110,8 +110,15 @@ footer a{color:inherit}footer{background:#062648;color:#eaf4fa;display:flex;flex
 <div><span aria-hidden="true">07</span><h3>Études de copropriété</h3><p>Plans des lots et des parties communes, calcul des quotes-parts et état descriptif de division d'un immeuble.</p></div>
 </div>
 <div class="presta" role="tabpanel" id="p2" aria-labelledby="o2">
-<div><span aria-hidden="true">01</span><h3>Topographie</h3><p>Levés, nivellement, profils et calcul de volumes avant l'étude ou les travaux.</p></div>
-<div><span aria-hidden="true">02</span><h3>Implantation</h3><p>Report exact des axes, bâtiments et voies de votre projet de construction, puis plan de récolement en fin de chantier.</p></div>
+<div><span aria-hidden="true">01</span><h3>Plan topographique</h3><p>Relevé du relief, des constructions, des réseaux visibles et de la végétation, avec calcul de volumes si besoin.</p></div>
+<div><span aria-hidden="true">02</span><h3>Plan de masse</h3><p>Position du projet ou des bâtiments sur la parcelle, pour votre demande de permis de construire.</p></div>
+<div><span aria-hidden="true">03</span><h3>Plans d'intérieur</h3><p>Relevé des pièces niveau par niveau, avant des travaux, une vente ou une mise en copropriété.</p></div>
+<div><span aria-hidden="true">04</span><h3>Plan de corps de rue</h3><p>Relevé détaillé de la voirie : chaussée, trottoirs, caniveaux, regards et réseaux visibles.</p></div>
+<div><span aria-hidden="true">05</span><h3>Plan de façade</h3><p>Dessin coté des façades, avec les ouvertures et les hauteurs, pour rénover ou agrandir.</p></div>
+<div><span aria-hidden="true">06</span><h3>Plan de toiture</h3><p>Relevé des pentes, des faîtages, des rives et des équipements en toiture.</p></div>
+<div><span aria-hidden="true">07</span><h3>Nivellement et rattachement altimétrique</h3><p>Mesure des altitudes et rattachement au réseau de nivellement ivoirien.</p></div>
+<div><span aria-hidden="true">08</span><h3>Implantation</h3><p>Report exact des axes, bâtiments et voies de votre projet de construction, puis plan de récolement en fin de chantier.</p></div>
+<div><span aria-hidden="true">09</span><h3>Auscultation et coupe</h3><p>Suivi des mouvements d'un ouvrage ou d'un bâtiment dans le temps, et profils verticaux cotés pour vos études.</p></div>
 </div>
 <div class="presta" role="tabpanel" id="p3" aria-labelledby="o3">
 <div><span aria-hidden="true">01</span><h3>Cartographie et drone</h3><p>Orthophotos, modèles de terrain et données SIG pour les grandes surfaces.</p></div>
@@ -178,7 +185,8 @@ const S=[
 ['Je vais construire','Lever le terrain et implanter',"Nous relevons le relief et les limites pour l'architecte, puis marquons au sol la position exacte du bâtiment.",["Document de propriété","Plans de l'architecte, si vous les avez","Date prévue des travaux"],'Levé et implantation'],
 ['Mes limites sont contestées','Rétablir les limites',"Nous recherchons les bornes d'origine, mesurons l'existant et le comparons aux plans. Vous disposez d'un constat technique pour discuter ou saisir l'autorité compétente.",["Titre et ancien plan de bornage","Documents du voisin, s'il les partage","Photos des bornes ou clôtures"],'Rétablissement de limites']];
 $('sit').innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}">${s[0]}</button>`).join('');
-$('besoin').innerHTML=[...S.map(s=>s[4]),'Délimitation et implantation des limites parcellaires','Dossier technique','Certificat de localisation','Étude de copropriété','Géoportail Web-SIG','Autre demande'].map(x=>`<option>${x}</option>`).join('');
+const groupe=(t,l)=>`<optgroup label="${t}">${l.map(x=>`<option>${x}</option>`).join('')}</optgroup>`;
+$('besoin').innerHTML=groupe('Votre situation',S.map(s=>s[4]))+groupe('Foncier et cartographie',['Délimitation et implantation des limites parcellaires','Dossier technique','Certificat de localisation','Étude de copropriété','Géoportail Web-SIG'])+groupe('Travaux topographiques',[...document.querySelectorAll('#p2 h3')].map(h=>h.textContent))+'<option>Autre demande</option>';
 const show=i=>{const s=S[i];document.querySelectorAll('#sit button').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
 $('rep').innerHTML=`<h3>${s[1]}</h3><p>${s[2]}</p><h4>À réunir</h4><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#devis" id="go">Demander un devis pour ce cas</a>`;
 $('go').onclick=()=>{$('besoin').value=s[4];$('besoin').dispatchEvent(new Event('input',{bubbles:true}))}};
