@@ -118,11 +118,11 @@ footer{background:#062648;color:#eaf4fa;display:flex;flex-wrap:wrap;gap:12px 40p
 </main>
 <footer class="band"><strong>CGE SOLAM, cabinet de géomètre-expert agréé</strong><span>© 2026 · Côte d'Ivoire</span></footer>
 <script>{
-// Coordonnées du cabinet : remplir ici. Une valeur vide s'affiche « À compléter ».
-const CAB={whatsapp:'+225 07 09 57 28 29',telephone:'+225 07 09 57 28 29',email:'cgesolam@gmail.com',adresse:'',horaires:'',expert:'Soumahoro Lamine',ordre:''};
+// Coordonnées du cabinet : remplir ici. Une valeur vide s'affiche « À compléter », sauf adresse2 (second bureau), qui reste masquée.
+const CAB={whatsapp:'+225 07 09 57 28 29',telephone:'+225 07 09 57 28 29',email:'cgesolam@gmail.com',adresse:'Quartier Commerce, rue de la Présidence, Bondoukou (Gontougo)',adresse2:'',horaires:'',expert:'Soumahoro Lamine',ordre:''};
 const $=i=>document.getElementById(i),v=x=>x||'<span class="todo">À compléter</span>',rows=a=>a.map(([k,x])=>`<div><dt>${k}</dt><dd>${v(x)}</dd></div>`).join('');
 $('fiche').innerHTML=rows([['Géomètre-expert',CAB.expert],["N° d'inscription à l'Ordre",CAB.ordre],]);
-$('contact').innerHTML=rows([['WhatsApp',CAB.whatsapp&&`<a href="https://wa.me/${CAB.whatsapp.replace(/\D/g,'')}">${CAB.whatsapp}</a>`],['Téléphone',CAB.telephone&&`<a href="tel:${CAB.telephone.replace(/ /g,'')}">${CAB.telephone}</a>`],['E-mail',CAB.email&&`<a href="mailto:${CAB.email}">${CAB.email}</a>`],['Bureau',CAB.adresse],['Horaires',CAB.horaires]]);
+$('contact').innerHTML=rows([['WhatsApp',CAB.whatsapp&&`<a href="https://wa.me/${CAB.whatsapp.replace(/\D/g,'')}">${CAB.whatsapp}</a>`],['Téléphone',CAB.telephone&&`<a href="tel:${CAB.telephone.replace(/ /g,'')}">${CAB.telephone}</a>`],['E-mail',CAB.email&&`<a href="mailto:${CAB.email}">${CAB.email}</a>`],['Siège dans le Gontougo',CAB.adresse],...(CAB.adresse2?[['Autre bureau',CAB.adresse2]]:[]),['Horaires',CAB.horaires]]);
 const S=[
 ["J'achète un terrain",'Contrôler avant de payer',"Nous retrouvons la parcelle sur le terrain, comparons bornes et superficie avec les papiers du vendeur, et vous signalons les écarts.",['Copie des documents du vendeur','Numéro de lot et d\'îlot','Localisation ou point GPS','État foncier récent'],'Contrôle avant achat'],
 ["Je veux obtenir l'ACD",'Préparer la demande d\'ACD',"Nous vérifions les limites et établissons le plan du terrain, à faire viser par le cadastre.",["Pièce d'identité","Lettre d'attribution ou arrêté de concession provisoire","Plan visé par le cadastre, en deux copies","État foncier avec historique","Fiche de demande d'ACD"],"Dossier d'ACD"],
