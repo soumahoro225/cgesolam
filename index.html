@@ -45,7 +45,7 @@ ol.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-co
 .tint{background:var(--tint)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 64px}
 dl{margin:20px 0 0}dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;padding:13px 0;border-top:1px solid light-dark(#b3d3e2,#2b4b6d)}dt{font-weight:700}dd{margin:0}
-details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:700;font-size:18px;padding:16px 0}details p{padding-bottom:18px;color:var(--soft)}
+.mid{align-items:center}.mid img{display:block;width:100%;height:auto;border-radius:6px}.mat{margin-top:clamp(40px,5vw,64px)}.mat dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 32px}.mat dl div{display:block}details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:700;font-size:18px;padding:16px 0}details p{padding-bottom:18px;color:var(--soft)}
 form{display:grid;gap:14px;margin-top:20px}label{display:grid;gap:5px;font-weight:600}
 input,select,textarea{font:16px "Public Sans",sans-serif;width:100%;min-height:46px;padding:10px 12px;border:1.5px solid light-dark(#5f7d99,#7f9dba);border-radius:6px;background:var(--bg);color:var(--ink)}
 .acts{display:flex;flex-wrap:wrap;gap:10px}dd a{overflow-wrap:anywhere}#msg{white-space:pre-wrap;overflow-wrap:anywhere;background:light-dark(#dff5d9,#1f4030);border-radius:12px 12px 12px 2px;padding:16px 18px;margin:20px 0 16px}
@@ -94,10 +94,10 @@ footer{background:#062648;color:#eaf4fa;display:flex;flex-wrap:wrap;gap:12px 40p
 <li><h3>Vous recevez un devis</h3><p>Prestation, prix, date de passage et documents remis, par écrit.</p></li>
 <li><h3>Nous venons mesurer</h3><p>Relevé sur place et contrôle des mesures. Pour un bornage, les voisins sont invités à être présents.</p></li>
 <li><h3>Vous avez vos plans</h3><p>Plans signés en PDF, fichier DWG et liste des coordonnées selon la mission.</p></li></ol></section>
-<section class="band tint" id="cabinet"><div class="two"><div><h2>Le cabinet</h2><p>En Côte d'Ivoire, la loi réserve les travaux fonciers aux géomètres-experts inscrits au tableau de l'Ordre, sauf exceptions prévues par le texte. Demandez toujours ce numéro avant de confier votre terrain.</p>
-<dl id="fiche"></dl></div>
-<div><h2>Notre matériel</h2><p>Chaque instrument a son usage. Nous choisissons selon le terrain.</p><dl>
-<div><dt>Station totale</dt><dd>Zones bâties ou boisées, implantation des axes</dd></div><div><dt>GNSS RTK</dt><dd>Bornage et levés en terrain dégagé, au centimètre</dd></div><div><dt>Niveau</dt><dd>Altitudes, fondations, écoulement des eaux</dd></div><div><dt>Drone</dt><dd>Grandes surfaces, lotissements, suivi de chantier</dd></div></dl></div></div></section>
+<section class="band tint" id="cabinet"><div class="two mid"><img src="equipe-terrain.jpg" width="977" height="608" alt="Deux membres de l'équipe, de dos, casque et gilet jaune, marchent sur un quai avec une antenne GNSS. Un gilet porte le nom CGE-SOLAM."><div><h2>Le cabinet</h2><p>En Côte d'Ivoire, la loi réserve les travaux fonciers aux géomètres-experts inscrits au tableau de l'Ordre, sauf exceptions prévues par le texte. Demandez toujours ce numéro avant de confier votre terrain.</p>
+<dl id="fiche"></dl></div></div>
+<div class="mat"><h2>Notre matériel</h2><p>Chaque instrument a son usage. Nous choisissons selon le terrain.</p><dl>
+<div><dt>Station totale</dt><dd>Zones bâties ou boisées, implantation des axes</dd></div><div><dt>GNSS RTK</dt><dd>Bornage et levés en terrain dégagé, au centimètre</dd></div><div><dt>Niveau</dt><dd>Altitudes, fondations, écoulement des eaux</dd></div><div><dt>Drone</dt><dd>Grandes surfaces, lotissements, suivi de chantier</dd></div></dl></div></section>
 <section class="band" id="faq"><div class="two"><div><h2>Questions fréquentes</h2><p>Votre question n'est pas là ? Posez-la dans la demande de devis.</p></div><div>
 <details open><summary>À quoi sert un bornage ?</summary><p>Il fixe les limites de la parcelle sur le terrain et sur un plan. Il évite les empiètements et sert de base à la vente, à la construction ou au dossier foncier.</p></details>
 <details><summary>ACD ou certificat foncier ?</summary><p>L'ACD, arrêté de concession définitive, concerne les terrains urbains. Le certificat foncier concerne les terres du domaine foncier rural. La situation du terrain décide de la démarche.</p></details>
@@ -114,10 +114,10 @@ footer{background:#062648;color:#eaf4fa;display:flex;flex-wrap:wrap;gap:12px 40p
 <footer class="band"><strong>CGE SOLAM, cabinet de géomètre-expert agréé</strong><span>© 2026 · Côte d'Ivoire</span></footer>
 <script>{
 // Coordonnées du cabinet : remplir ici. Une valeur vide s'affiche « À compléter ».
-const CAB={whatsapp:'',telephone:'',email:'cgesolam@gmail.com',adresse:'',horaires:'',expert:'Soumahoro Lamine',ordre:'',zones:"District d'Abidjan, Yamoussoukro, régions du Bounkani et du Gontougo"};
+const CAB={whatsapp:'+225 07 09 57 28 29',telephone:'+225 07 09 57 28 29',email:'cgesolam@gmail.com',adresse:'',horaires:'',expert:'Soumahoro Lamine',ordre:'',zones:"District d'Abidjan, Yamoussoukro, régions du Bounkani et du Gontougo"};
 const $=i=>document.getElementById(i),v=x=>x||'<span class="todo">À compléter</span>',rows=a=>a.map(([k,x])=>`<div><dt>${k}</dt><dd>${v(x)}</dd></div>`).join('');
 $('fiche').innerHTML=rows([['Géomètre-expert',CAB.expert],["N° d'inscription à l'Ordre",CAB.ordre],["Zones d'intervention",CAB.zones]]);
-$('contact').innerHTML=rows([['WhatsApp',CAB.whatsapp],['Téléphone',CAB.telephone],['E-mail',CAB.email&&`<a href="mailto:${CAB.email}">${CAB.email}</a>`],['Bureau',CAB.adresse],['Horaires',CAB.horaires]]);
+$('contact').innerHTML=rows([['WhatsApp',CAB.whatsapp&&`<a href="https://wa.me/${CAB.whatsapp.replace(/\D/g,'')}">${CAB.whatsapp}</a>`],['Téléphone',CAB.telephone&&`<a href="tel:${CAB.telephone.replace(/ /g,'')}">${CAB.telephone}</a>`],['E-mail',CAB.email&&`<a href="mailto:${CAB.email}">${CAB.email}</a>`],['Bureau',CAB.adresse],['Horaires',CAB.horaires]]);
 const S=[
 ["J'achète un terrain",'Contrôler avant de payer',"Nous retrouvons la parcelle sur le terrain, comparons bornes et superficie avec les papiers du vendeur, et vous signalons les écarts.",['Copie des documents du vendeur','Numéro de lot et d\'îlot','Localisation ou point GPS','État foncier récent'],'Contrôle avant achat'],
 ["Je veux obtenir l'ACD",'Préparer la demande d\'ACD',"Nous vérifions les limites et établissons le plan du terrain, à faire viser par le cadastre.",["Pièce d'identité","Lettre d'attribution ou arrêté de concession provisoire","Plan visé par le cadastre, en deux copies","État foncier avec historique","Fiche de demande d'ACD"],"Dossier d'ACD"],
