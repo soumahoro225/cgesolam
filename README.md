@@ -10,6 +10,7 @@ Le site tient dans `index.html` et ses images, sans installation ni compilation 
 - Ajouter le numéro d'inscription à l'Ordre dans `CAB.ordre` dès qu'il est connu. La ligne reste masquée tant qu'elle est vide.
 - Partie matériel : ajouter le niveau et le drone si le cabinet confirme les utiliser, et la photo de la station totale.
 - Faire valider `logo.svg`, redessiné d'après l'image du logo fournie (198 × 172 px), ou le remplacer par le fichier d'origine du graphiste. Le même dessin est intégré dans l'en-tête de `index.html`.
+- Ajouter l'adresse précise du siège d'Abidjan (Akandjé), dans la partie « Siège social », dans `CAB.adresse2` et dans les données pour Google.
 
 ## Mise en ligne
 
@@ -33,4 +34,4 @@ En cas de changement de domaine, adapter `index.html` (adresse canonique, aperç
 ## Crédits
 
 - Photo aérienne d'accueil (`accueil.jpg`, `accueil-mobile.jpg`) : Pexels, sous la [licence Pexels](https://www.pexels.com/license/), qui permet l'usage commercial et la modification sans crédit obligatoire.
-- Carte des zones : contours [geoBoundaries](https://www.geoboundaries.org/), d'après OCHA Côte d'Ivoire et la Banque mondiale (2016), sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), simplifiés pour le web. Position des villes : [GeoNames](https://www.geonames.org/), sous licence CC BY 4.0.
+- Carte des projets en cours : contours [geoBoundaries](https://www.geoboundaries.org/), d'après OCHA Côte d'Ivoire et la Banque mondiale (2016), sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), simplifiés pour le web. Position des localités : [GeoNames](https://www.geonames.org/), sous licence CC BY 4.0.
