@@ -114,7 +114,7 @@ footer{background:#062648;color:#eaf4fa;display:flex;flex-wrap:wrap;gap:12px 40p
 <footer class="band"><strong>CGE SOLAM, cabinet de géomètre-expert agréé</strong><span>© 2026 · Côte d'Ivoire</span></footer>
 <script>{
 // Coordonnées du cabinet : remplir ici. Une valeur vide s'affiche « À compléter ».
-const CAB={whatsapp:'',telephone:'',email:'cgesolam@gmail.com',adresse:'',horaires:'',expert:'Soumahoro Lamine',ordre:'',zones:''};
+const CAB={whatsapp:'',telephone:'',email:'cgesolam@gmail.com',adresse:'',horaires:'',expert:'Soumahoro Lamine',ordre:'',zones:"District d'Abidjan, Yamoussoukro, régions du Bounkani et du Gontougo"};
 const $=i=>document.getElementById(i),v=x=>x||'<span class="todo">À compléter</span>',rows=a=>a.map(([k,x])=>`<div><dt>${k}</dt><dd>${v(x)}</dd></div>`).join('');
 $('fiche').innerHTML=rows([['Géomètre-expert',CAB.expert],["N° d'inscription à l'Ordre",CAB.ordre],["Zones d'intervention",CAB.zones]]);
 $('contact').innerHTML=rows([['WhatsApp',CAB.whatsapp],['Téléphone',CAB.telephone],['E-mail',CAB.email&&`<a href="mailto:${CAB.email}">${CAB.email}</a>`],['Bureau',CAB.adresse],['Horaires',CAB.horaires]]);
