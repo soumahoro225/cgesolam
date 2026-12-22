@@ -56,7 +56,7 @@ input,select,textarea{font:16px "Public Sans",sans-serif;width:100%;min-height:4
 .acts{display:flex;flex-wrap:wrap;gap:10px}dd a{overflow-wrap:anywhere}#msg{white-space:pre-wrap;overflow-wrap:anywhere;background:light-dark(#dff5d9,#1f4030);border-radius:12px 12px 12px 2px;padding:16px 18px;margin:20px 0 16px}
 footer{background:#062648;color:#eaf4fa;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;padding-block:32px!important;font-size:15px}
 @media(max-width:1000px){header{flex-wrap:wrap}nav{order:3;width:100%;margin:0 -11px}header .btn{margin-left:auto}}
-@media(min-width:1001px){.serv>div:nth-child(n+5){grid-column:span 4}}
+@media(min-width:1001px){.serv>div:nth-child(n+9){grid-column:span 4}}
 @media(max-width:1000px){.serv>div{grid-column:span 6}}
 @media(max-width:1000px){.cartes{grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr)}.cartes dl{grid-column:1/-1}}
 @media(max-width:560px){.cartes{grid-template-columns:minmax(0,1fr)}.cartes figure+figure svg{max-width:310px}}
@@ -92,7 +92,8 @@ footer{background:#062648;color:#eaf4fa;display:flex;flex-wrap:wrap;gap:12px 40p
 <div><h3>Études de copropriété</h3><p>Plans des lots et des parties communes, calcul des quotes-parts et état descriptif de division d'un immeuble.</p></div>
 <div><h3>Topographie</h3><p>Levés, nivellement, profils et calcul de volumes avant l'étude ou les travaux.</p></div>
 <div><h3>Implantation</h3><p>Report exact des axes, bâtiments et voies de votre projet de construction, puis plan de récolement en fin de chantier.</p></div>
-<div><h3>Cartographie et drone</h3><p>Orthophotos, modèles de terrain et données SIG pour les grandes surfaces.</p></div></div></section>
+<div><h3>Cartographie et drone</h3><p>Orthophotos, modèles de terrain et données SIG pour les grandes surfaces.</p></div>
+<div><h3>Géoportail Web-SIG</h3><p>Vos plans et données réunis sur une carte en ligne, à consulter depuis un ordinateur ou un téléphone.</p></div></div></section>
 <section class="band earth" id="terrain"><h2>Où en est votre terrain ?</h2><p>Choisissez votre situation : voici ce que nous faisons et les papiers à réunir avant de nous appeler.</p>
 <div class="guide"><div id="sit" role="group" aria-label="Votre situation"></div><div id="rep" aria-live="polite"></div></div>
 <p class="note">Listes indicatives, à vérifier auprès du service instructeur. Pièces de l'ACD d'après <a href="https://servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1/230/27">servicepublic.gouv.ci</a>.</p></section>
@@ -140,7 +141,7 @@ const S=[
 ['Mes limites sont contestées','Rétablir les limites',"Nous recherchons les bornes d'origine, mesurons l'existant et le comparons aux plans. Vous disposez d'un constat technique pour discuter ou saisir l'autorité compétente.",["Titre et ancien plan de bornage","Documents du voisin, s'il les partage","Photos des bornes ou clôtures"],'Rétablissement de limites']];
 $('pause').onclick=e=>{const b=e.currentTarget,on=b.parentNode.classList.toggle('stop');b.textContent=on?'Reprendre le mouvement':'Arrêter le mouvement'};
 $('sit').innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}">${s[0]}</button>`).join('');
-$('besoin').innerHTML=[...S.map(s=>s[4]),'Délimitation et implantation des limites parcellaires','Dossier technique','Certificat de localisation','Étude de copropriété','Autre demande'].map(x=>`<option>${x}</option>`).join('');
+$('besoin').innerHTML=[...S.map(s=>s[4]),'Délimitation et implantation des limites parcellaires','Dossier technique','Certificat de localisation','Étude de copropriété','Géoportail Web-SIG','Autre demande'].map(x=>`<option>${x}</option>`).join('');
 const show=i=>{const s=S[i];document.querySelectorAll('#sit button').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
 $('rep').innerHTML=`<h3>${s[1]}</h3><p>${s[2]}</p><h4>À réunir</h4><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#devis" id="go">Demander un devis pour ce cas</a>`;
 $('go').onclick=()=>{$('besoin').value=s[4];$('besoin').dispatchEvent(new Event('input',{bubbles:true}))}};
