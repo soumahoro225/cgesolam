@@ -33,4 +33,4 @@ En cas de changement de domaine, adapter `index.html` (adresse canonique, aperç
 ## Crédits
 
 - Photo aérienne d'accueil (`accueil.jpg`, `accueil-mobile.jpg`) : Pexels, sous la [licence Pexels](https://www.pexels.com/license/), qui permet l'usage commercial et la modification sans crédit obligatoire.
-- Carte des zones : contours [geoBoundaries](https://www.geoboundaries.org/), d'après OCHA Côte d'Ivoire et la Banque mondiale (2016), sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), simplifiés pour le web. Les chefs-lieux sont placés à titre indicatif.
+- Carte des zones : contours [geoBoundaries](https://www.geoboundaries.org/), d'après OCHA Côte d'Ivoire et la Banque mondiale (2016), sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), simplifiés pour le web. Position des villes : [GeoNames](https://www.geonames.org/), sous licence CC BY 4.0.
