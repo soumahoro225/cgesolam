@@ -18,12 +18,24 @@ Adresse prévue : `https://cgesolam.com`. Le domaine n'est pas encore acheté et
 
 `index.html` (adresse canonique, aperçu de partage, données pour Google), `robots.txt` et `sitemap.xml` utilisent déjà cette adresse. Si le domaine change, la remplacer dans ces trois fichiers.
 
-Une fois le domaine acheté, avec GitHub Pages :
+Une fois le domaine acheté chez Cloudflare (Domain Registration > Register domains), avec le site hébergé par GitHub Pages :
 
-1. Dans Settings > Pages, publier la branche `main`, dossier `/ (root)`.
-2. Indiquer `cgesolam.com` comme domaine personnalisé.
-3. Chez le vendeur du domaine, créer les enregistrements DNS que demande la documentation de GitHub Pages.
-4. Cocher « Enforce HTTPS » quand le certificat est prêt.
+1. Confirmer l'adresse e-mail du titulaire avec le lien envoyé après l'achat. Sans cela, Cloudflare suspend le domaine.
+2. Sur GitHub, dans les réglages du compte, Settings > Pages, vérifier le domaine `cgesolam.com` : GitHub donne un enregistrement TXT à créer dans Cloudflare.
+3. Dans les réglages du dépôt, Settings > Pages, publier la branche `main`, dossier `/ (root)`, puis saisir `cgesolam.com` dans « Custom domain ». Le faire avant l'étape 4.
+4. Dans Cloudflare, ouvrir `cgesolam.com` > DNS > Records et créer ces enregistrements, en mode « DNS only » (nuage gris) :
+
+   | Type | Nom | Contenu |
+   | --- | --- | --- |
+   | A | `@` | `185.199.108.153` |
+   | A | `@` | `185.199.109.153` |
+   | A | `@` | `185.199.110.153` |
+   | A | `@` | `185.199.111.153` |
+   | CNAME | `www` | `soumahoro225.github.io` |
+
+5. Quand GitHub indique que le certificat est prêt (jusqu'à 24 heures), cocher « Enforce HTTPS ».
+
+Adresses IP d'après la [documentation de GitHub Pages](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site), à revérifier le jour de la mise en ligne.
 
 ## Crédits
 
