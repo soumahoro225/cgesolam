@@ -182,7 +182,7 @@ svg.addEventListener('keydown',e=>{const g=e.target.closest('.loc');if(g&&(e.key
 <label for="lieu">Ville, commune ou quartier<input id="lieu"></label>
 <label for="surface">Superficie approximative en m²<input id="surface" inputmode="numeric"></label>
 <label for="plus">Précisions<textarea id="plus" rows="3"></textarea></label></form></div>
-<div><h2>Nous écrire</h2><p>WhatsApp ou votre messagerie s'ouvre avec le message déjà rédigé.</p><div class="acts"><a class="btn" id="wa" hidden>Envoyer sur WhatsApp</a><a class="btn" id="mail" hidden>Envoyer par e-mail</a><button class="btn" id="copy" type="button">Copier le message</button></div><p id="ok" role="status" style="margin-top:10px"></p><dl id="contact"></dl></div></div></section>
+<div><h2>Nous écrire</h2><p>WhatsApp ou votre messagerie s'ouvre avec le message déjà rédigé.</p><div class="acts"><a class="btn" id="wa" hidden>Envoyer sur WhatsApp</a><a class="btn" id="mail" hidden>Envoyer par e-mail</a></div><dl id="contact"></dl></div></div></section>
 </main>
 <footer class="band"><strong>CGE SOLAM, cabinet de géomètre-expert agréé</strong><span>© 2026 · Côte d'Ivoire · <a href="credits.html">Crédits</a></span></footer>
 <script>{
@@ -205,10 +205,9 @@ const show=i=>{const s=S[i];document.querySelectorAll('#sit button').forEach((b,
 $('rep').innerHTML=`<h3>${s[1]}</h3><p>${s[2]}</p><h4>À réunir</h4><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#devis" id="go">Demander un devis pour ce cas</a>`;
 $('go').onclick=()=>{$('besoin').value=s[4];$('besoin').dispatchEvent(new Event('input',{bubbles:true}))}};
 $('sit').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};show(1);
-let texte='';const msg=()=>{const g=i=>$(i).value.trim();const t=['Bonjour CGE SOLAM,',`Je souhaite un devis. Besoin : ${g('besoin')}.`,g('lieu')&&`Lieu : ${g('lieu')}.`,g('surface')&&`Superficie : environ ${g('surface')} m².`,g('plus'),g('nom')&&`Merci, ${g('nom')}`].filter(Boolean).join('\n');
-texte=t;$('ok').textContent='';if(CAB.email){$('mail').hidden=false;$('mail').href='mailto:'+CAB.email+'?subject='+encodeURIComponent('Demande de devis')+'&body='+encodeURIComponent(t.replace(/\n/g,'\r\n'))}if(CAB.whatsapp){$('wa').hidden=false;$('wa').href='https://wa.me/'+CAB.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent(t)}};
+const msg=()=>{const g=i=>$(i).value.trim();const t=['Bonjour CGE SOLAM,',`Je souhaite un devis. Besoin : ${g('besoin')}.`,g('lieu')&&`Lieu : ${g('lieu')}.`,g('surface')&&`Superficie : environ ${g('surface')} m².`,g('plus'),g('nom')&&`Merci, ${g('nom')}`].filter(Boolean).join('\n');
+if(CAB.email){$('mail').hidden=false;$('mail').href='mailto:'+CAB.email+'?subject='+encodeURIComponent('Demande de devis')+'&body='+encodeURIComponent(t.replace(/\n/g,'\r\n'))}if(CAB.whatsapp){$('wa').hidden=false;$('wa').href='https://wa.me/'+CAB.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent(t)}};
 $('f').addEventListener('input',msg);$('f').onsubmit=e=>e.preventDefault();msg();
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(texte);$('ok').textContent='Message copié.'}catch{$('ok').textContent='Copie impossible ici : utilisez WhatsApp ou l\'e-mail.'}};
 
 }</script>
 </body></html>
