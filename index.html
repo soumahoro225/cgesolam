@@ -64,7 +64,7 @@ dl{margin:20px 0 0}dl div{display:grid;grid-template-columns:minmax(0,2fr) minma
 @media(prefers-reduced-motion:reduce){.cl li{animation-play-state:paused}}/* fin clients *//* siège */.sieges{margin-top:28px}.sieges>div{border-top:2px solid #fff;padding-top:18px}.sieges h3{font-size:clamp(22px,2.4vw,30px)}.sieges p{font-size:18px;margin-top:6px}.sieges a{color:#fff;font-weight:700}/* fin siège */.plan{display:flex;flex-wrap:wrap;gap:0 20px;font-weight:600}.plan a{padding:8px 0}details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:700;font-size:18px;padding:16px 0}details p{padding-bottom:18px;color:var(--soft)}
 form{display:grid;gap:14px;margin-top:20px}label{display:grid;gap:5px;font-weight:600}
 input,select,textarea{font:16px "Public Sans",sans-serif;width:100%;min-height:46px;padding:10px 12px;border:1.5px solid light-dark(#5f7d99,#7f9dba);border-radius:6px;background:var(--bg);color:var(--ink)}
-.acts{display:flex;flex-wrap:wrap;gap:10px}dd a{overflow-wrap:anywhere}#msg{white-space:pre-wrap;overflow-wrap:anywhere;background:light-dark(#dff5d9,#1f4030);border-radius:12px 12px 12px 2px;padding:16px 18px;margin:20px 0 16px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}dd a{overflow-wrap:anywhere}.acts{margin-top:20px}
 footer a{color:inherit}footer{background-color:#062648;color:#eaf4fa;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;padding-block:32px!important;font-size:15px}
 @media(max-width:1000px){header{flex-wrap:wrap}nav{order:3;width:100%;margin:0 -11px}header .btn{margin-left:auto}}
 @media(max-width:1000px){.presta{grid-template-columns:repeat(2,minmax(0,1fr))}.presta>:last-child:nth-child(n){grid-column:auto}.presta>:last-child:nth-child(odd){grid-column:span 2}}
@@ -176,13 +176,13 @@ svg.addEventListener('keydown',e=>{const g=e.target.closest('.loc');if(g&&(e.key
 <details><summary>ACD ou certificat foncier ?</summary><p>L'ACD, arrêté de concession définitive, concerne les terrains urbains. Le certificat foncier concerne les terres du domaine foncier rural. La situation du terrain décide de la démarche.</p></details>
 <details><summary>Que vérifier avant d'acheter ?</summary><p>L'état foncier, l'identité du vendeur, et la correspondance entre les documents et le terrain : numéro de lot et d'îlot, bornes, superficie. Faites ces contrôles avant de payer.</p></details>
 <details><summary>Je vis à l'étranger, est-ce possible ?</summary><p>Oui, avec une personne de confiance sur place pour ouvrir l'accès au terrain. Les plans vous sont envoyés en PDF.</p></details></div></div></section>
-<section class="band tint" id="devis"><div class="two"><div><h2>Demander un devis</h2><p>Remplissez ces lignes : votre message se prépare tout seul.</p><form id="f">
+<section class="band tint" id="devis"><div class="two"><div><h2>Demander un devis</h2><p>Remplissez ces lignes, puis choisissez comment nous les envoyer.</p><form id="f">
 <label for="nom">Votre nom<input id="nom" autocomplete="name"></label>
 <label for="besoin">Votre besoin<select id="besoin"></select></label>
 <label for="lieu">Ville, commune ou quartier<input id="lieu"></label>
 <label for="surface">Superficie approximative en m²<input id="surface" inputmode="numeric"></label>
 <label for="plus">Précisions<textarea id="plus" rows="3"></textarea></label></form></div>
-<div><h2>Votre message</h2><div id="msg"></div><div class="acts"><a class="btn" id="wa" hidden>Envoyer sur WhatsApp</a><a class="btn" id="mail" hidden>Envoyer par e-mail</a><button class="btn" id="copy" type="button">Copier le message</button></div><p id="ok" role="status" style="margin-top:10px"></p><dl id="contact"></dl></div></div></section>
+<div><h2>Nous écrire</h2><p>WhatsApp ou votre messagerie s'ouvre avec le message déjà rédigé.</p><div class="acts"><a class="btn" id="wa" hidden>Envoyer sur WhatsApp</a><a class="btn" id="mail" hidden>Envoyer par e-mail</a><button class="btn" id="copy" type="button">Copier le message</button></div><p id="ok" role="status" style="margin-top:10px"></p><dl id="contact"></dl></div></div></section>
 </main>
 <footer class="band"><strong>CGE SOLAM, cabinet de géomètre-expert agréé</strong><span>© 2026 · Côte d'Ivoire · <a href="credits.html">Crédits</a></span></footer>
 <script>{
@@ -205,10 +205,10 @@ const show=i=>{const s=S[i];document.querySelectorAll('#sit button').forEach((b,
 $('rep').innerHTML=`<h3>${s[1]}</h3><p>${s[2]}</p><h4>À réunir</h4><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#devis" id="go">Demander un devis pour ce cas</a>`;
 $('go').onclick=()=>{$('besoin').value=s[4];$('besoin').dispatchEvent(new Event('input',{bubbles:true}))}};
 $('sit').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};show(1);
-const msg=()=>{const g=i=>$(i).value.trim();const t=['Bonjour CGE SOLAM,',`Je souhaite un devis. Besoin : ${g('besoin')}.`,g('lieu')&&`Lieu : ${g('lieu')}.`,g('surface')&&`Superficie : environ ${g('surface')} m².`,g('plus'),g('nom')&&`Merci, ${g('nom')}`].filter(Boolean).join('\n');
-$('msg').textContent=t;$('ok').textContent='';if(CAB.email){$('mail').hidden=false;$('mail').href='mailto:'+CAB.email+'?subject='+encodeURIComponent('Demande de devis')+'&body='+encodeURIComponent(t.replace(/\n/g,'\r\n'))}if(CAB.whatsapp){$('wa').hidden=false;$('wa').href='https://wa.me/'+CAB.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent(t)}};
+let texte='';const msg=()=>{const g=i=>$(i).value.trim();const t=['Bonjour CGE SOLAM,',`Je souhaite un devis. Besoin : ${g('besoin')}.`,g('lieu')&&`Lieu : ${g('lieu')}.`,g('surface')&&`Superficie : environ ${g('surface')} m².`,g('plus'),g('nom')&&`Merci, ${g('nom')}`].filter(Boolean).join('\n');
+texte=t;$('ok').textContent='';if(CAB.email){$('mail').hidden=false;$('mail').href='mailto:'+CAB.email+'?subject='+encodeURIComponent('Demande de devis')+'&body='+encodeURIComponent(t.replace(/\n/g,'\r\n'))}if(CAB.whatsapp){$('wa').hidden=false;$('wa').href='https://wa.me/'+CAB.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent(t)}};
 $('f').addEventListener('input',msg);$('f').onsubmit=e=>e.preventDefault();msg();
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('ok').textContent='Message copié.'}catch{$('ok').textContent='Copie impossible ici : sélectionnez le texte du message.'}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(texte);$('ok').textContent='Message copié.'}catch{$('ok').textContent='Copie impossible ici : utilisez WhatsApp ou l\'e-mail.'}};
 
 }</script>
 </body></html>
