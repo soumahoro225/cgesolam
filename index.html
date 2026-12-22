@@ -65,6 +65,12 @@ footer{background:#062648;color:#eaf4fa;display:flex;flex-wrap:wrap;gap:12px 40p
 .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgb(5 34 70/.93),rgb(5 34 70/.8) 50%,rgb(5 34 70/.1) 82%)}
 .hero.photo>div{z-index:1}.photo .btn{background:#fa8041;color:#071a30}.photo .btn:hover{background:#ff9a66}.photo :focus-visible{outline-color:#fff}
 @media(max-width:820px){.hero.photo{display:block;min-height:600px}.photo img{object-position:50% 100%}.photo::after{background:linear-gradient(rgb(5 34 70/.94),rgb(5 34 70/.8) 52%,rgb(5 34 70/.1))}}
+/* Survol : la photo avance lentement vers le péage, puis recule */
+@keyframes survol{from{transform:translateY(-1.5%) scale(1.06)}to{transform:translate(-1.5%,7%) scale(1.36) rotate(.7deg)}}
+.photo img{transform-origin:50% 28%;animation:survol 24s ease-in-out infinite alternate;will-change:transform}
+.photo.stop img{animation-play-state:paused}
+#pause{position:absolute;z-index:2;right:16px;bottom:16px;min-height:44px;padding:8px 16px;border:1.5px solid rgb(255 255 255/.7);border-radius:6px;background:rgb(5 34 70/.75);color:#fff;font:600 14.5px "Public Sans",sans-serif;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.photo img{animation:none}#pause{display:none}}
 </style></head><body>
 <div class="draft">Maquette : le matériel est à confirmer par le cabinet.</div>
 <header><a class="logo" href="#accueil"><svg viewBox="135 0 1065 980" aria-hidden="true"><g fill="none" stroke="#fa8041"><path d="M750 224 943 425" stroke-width="9"/><path d="M943 425 610 706" stroke-width="7" stroke="#fba67c"/><path d="M1186 416 534 961" stroke-width="8"/><path d="M816 14 1186 412" stroke-width="20"/></g><path d="M163 564 806 22 533 957z" fill="#bde3f1" stroke="#0a4180" stroke-width="11"/><circle cx="449" cy="547" r="108" fill="#fff" stroke="#000" stroke-width="9"/><path d="M449 355v164M449 572v164M259 545h168M475 547h167M434 490h30M434 599h30M443 547h12" fill="none" stroke="#000" stroke-width="11"/></svg><span><b>CGE SOLAM</b><small>Cabinet de géomètre-expert agréé</small></span></a>
@@ -72,6 +78,7 @@ footer{background:#062648;color:#eaf4fa;display:flex;flex-wrap:wrap;gap:12px 40p
 <main id="accueil">
 <section class="hero photo">
 <picture><source media="(max-width:820px)" srcset="accueil-mobile.jpg"><img src="accueil.jpg" width="2000" height="1372" alt="Vue aérienne d'un pont et de son péage au-dessus d'une lagune"></picture>
+<button id="pause" type="button">Arrêter le mouvement</button>
 <div><h1>Votre terrain, mesuré, borné et mis en règle</h1><p>CGE SOLAM, cabinet de géomètre-expert agréé en Côte d'Ivoire, accompagne particuliers, familles, promoteurs et collectivités.</p><a class="btn" href="#devis">Demander un devis</a></div>
 </section>
 <section class="band" id="services"><h2>Nos services</h2><p>Du foncier au chantier, avec des plans et des fichiers que l'administration, le notaire et l'architecte peuvent utiliser.</p><div class="serv">
@@ -127,6 +134,7 @@ const S=[
 ['Je veux diviser ou lotir','Morceler ou lotir',"Nous étudions le découpage, dessinons les lots et les accès, puis posons les bornes après accord de l'administration.",["Titre de propriété","Plan existant","Nombre de lots souhaité","Accord des copropriétaires ou héritiers"],'Morcellement ou lotissement'],
 ['Je vais construire','Lever le terrain et implanter',"Nous relevons le relief et les limites pour l'architecte, puis marquons au sol la position exacte du bâtiment.",["Document de propriété","Plans de l'architecte, si vous les avez","Date prévue des travaux"],'Levé et implantation'],
 ['Mes limites sont contestées','Rétablir les limites',"Nous recherchons les bornes d'origine, mesurons l'existant et le comparons aux plans. Vous disposez d'un constat technique pour discuter ou saisir l'autorité compétente.",["Titre et ancien plan de bornage","Documents du voisin, s'il les partage","Photos des bornes ou clôtures"],'Rétablissement de limites']];
+$('pause').onclick=e=>{const b=e.currentTarget,on=b.parentNode.classList.toggle('stop');b.textContent=on?'Reprendre le mouvement':'Arrêter le mouvement'};
 $('sit').innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}">${s[0]}</button>`).join('');
 $('besoin').innerHTML=[...S.map(s=>s[4]),'Certificat de localisation','Étude de copropriété','Autre demande'].map(x=>`<option>${x}</option>`).join('');
 const show=i=>{const s=S[i];document.querySelectorAll('#sit button').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
