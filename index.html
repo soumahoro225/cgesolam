@@ -28,7 +28,7 @@ nav{display:flex;margin-left:auto;overflow-x:auto;scrollbar-width:none}nav a{fle
 .hero>div{position:relative;padding:clamp(32px,5vw,68px) max(16px,5vw,calc((100% - 1240px)/2))}
 .hero h1{max-width:13.5em}.hero p{margin:16px 0 24px;max-width:46ch;font-size:18px}.hero .btn{background:light-dark(#0a4180,#fa8041);color:light-dark(#fff,#071a30)}
 .hero svg{position:absolute;inset:0;width:100%;height:100%}
-.serv{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 32px;margin-top:28px}.serv>div{grid-column:span 3}.serv>div:nth-child(n+5){grid-column:span 4}
+.serv{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 32px;margin-top:28px}.serv>div{grid-column:span 3}
 .serv div{border-top:2px solid var(--ink);padding:18px 0 30px}.serv p{color:var(--soft)}
 .earth{background:var(--navy);color:#fff}
 .guide{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;margin-top:28px}
@@ -51,7 +51,7 @@ input,select,textarea{font:16px "Public Sans",sans-serif;width:100%;min-height:4
 .acts{display:flex;flex-wrap:wrap;gap:10px}dd a{overflow-wrap:anywhere}#msg{white-space:pre-wrap;overflow-wrap:anywhere;background:light-dark(#dff5d9,#1f4030);border-radius:12px 12px 12px 2px;padding:16px 18px;margin:20px 0 16px}
 footer{background:#062648;color:#eaf4fa;display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;padding-block:32px!important;font-size:15px}
 @media(max-width:1000px){header{flex-wrap:wrap}nav{order:3;width:100%;margin:0 -11px}header .btn{margin-left:auto}}
-@media(max-width:1000px){.serv>div:nth-child(n){grid-column:span 6}.serv>div:last-child{grid-column:1/-1}}
+@media(max-width:1000px){.serv>div{grid-column:span 6}}
 @media(max-width:820px){ol.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li{margin-bottom:28px}.guide,.two{grid-template-columns:minmax(0,1fr)}.hero{min-height:0;display:flex;flex-direction:column-reverse}.hero>div{padding-bottom:0}.hero svg{position:static;height:auto;aspect-ratio:1.56;margin-top:-24px}}
 @media(max-width:560px){.serv{display:block}ol.steps{grid-template-columns:minmax(0,1fr)}.steps li{border-top:0;border-left:3px dashed var(--earth);margin:0 0 0 10px;padding:0 0 26px 26px}.steps li::before{top:0;left:-12px}.logo small{display:none}header{position:static;column-gap:8px}.logo{font-size:15px;gap:7px}.logo b{margin:0}.logo svg{width:42px}header .btn{font-size:14.5px;padding:8px 12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -83,6 +83,7 @@ footer{background:#062648;color:#eaf4fa;display:flex;flex-wrap:wrap;gap:12px 40p
 <section class="band" id="services"><h2>Nos services</h2><p>Du foncier au chantier, avec des plans et des fichiers que l'administration, le notaire et l'architecte peuvent utiliser.</p><div class="serv">
 <div><h3>Bornage</h3><p>Pose ou rétablissement des bornes, plan et procès-verbal pour fixer les limites de votre parcelle.</p></div>
 <div><h3>Dossiers fonciers</h3><p>Partie technique de vos demandes d'ACD et de certificat foncier, et suivi du dossier.</p></div>
+<div><h3>Certificat de localisation</h3><p>Document qui situe votre parcelle et atteste sa position, avec plan et coordonnées.</p></div>
 <div><h3>Lotissement et morcellement</h3><p>Découpage en îlots et en lots, voirie, plan parcellaire et application sur le terrain.</p></div>
 <div><h3>Études de copropriété</h3><p>Plans des lots et des parties communes, calcul des quotes-parts et état descriptif de division d'un immeuble.</p></div>
 <div><h3>Topographie</h3><p>Levés, nivellement, profils et calcul de volumes avant l'étude ou les travaux.</p></div>
@@ -133,7 +134,7 @@ const S=[
 ['Je vais construire','Lever le terrain et implanter',"Nous relevons le relief et les limites pour l'architecte, puis marquons au sol la position exacte du bâtiment.",["Document de propriété","Plans de l'architecte, si vous les avez","Date prévue des travaux"],'Levé et implantation'],
 ['Mes limites sont contestées','Rétablir les limites',"Nous recherchons les bornes d'origine, mesurons l'existant et le comparons aux plans. Vous disposez d'un constat technique pour discuter ou saisir l'autorité compétente.",["Titre et ancien plan de bornage","Documents du voisin, s'il les partage","Photos des bornes ou clôtures"],'Rétablissement de limites']];
 $('sit').innerHTML=S.map((s,i)=>`<button type="button" data-i="${i}">${s[0]}</button>`).join('');
-$('besoin').innerHTML=[...S.map(s=>s[4]),'Étude de copropriété','Autre demande'].map(x=>`<option>${x}</option>`).join('');
+$('besoin').innerHTML=[...S.map(s=>s[4]),'Certificat de localisation','Étude de copropriété','Autre demande'].map(x=>`<option>${x}</option>`).join('');
 const show=i=>{const s=S[i];document.querySelectorAll('#sit button').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));
 $('rep').innerHTML=`<h3>${s[1]}</h3><p>${s[2]}</p><h4>À réunir</h4><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#devis" id="go">Demander un devis pour ce cas</a>`;
 $('go').onclick=()=>{$('besoin').value=s[4];$('besoin').dispatchEvent(new Event('input',{bubbles:true}))}};
