@@ -85,8 +85,8 @@ footer a{color:inherit}footer{background:#062648;color:#eaf4fa;display:flex;flex
 .hero.photo>div:not(.leve,.cn){z-index:2}.alt{display:grid}.alt span{grid-area:1/1;animation:mot1 14s infinite}.alt span+span{animation-name:mot2}
 @keyframes leve{0%{clip-path:inset(0 0 100%);opacity:1}32%,86%{clip-path:inset(0);opacity:1}93%,100%{clip-path:inset(0);opacity:0}}
 @keyframes scan{0%{transform:none;opacity:1}32%{transform:translateY(100%);opacity:1}33%,100%{transform:translateY(100%);opacity:0}}
-@keyframes mot1{0%,46%{opacity:1;transform:none}50%{opacity:0;transform:translateY(-14px)}92%{opacity:0;transform:translateY(14px)}96%,100%{opacity:1;transform:none}}
-@keyframes mot2{0%,47%{opacity:0;transform:translateY(14px)}51%,89%{opacity:1;transform:none}93%,100%{opacity:0;transform:translateY(-14px)}}
+@keyframes mot1{0%,46%{opacity:1;transform:none}48.5%{opacity:0;transform:translateY(-14px)}92.5%{opacity:0;transform:translateY(14px)}96%,100%{opacity:1;transform:none}}
+@keyframes mot2{0%,48.5%{opacity:0;transform:translateY(14px)}51%,90%{opacity:1;transform:none}92.5%,100%{opacity:0;transform:translateY(-14px)}}
 @media(max-width:820px){.hero .sur{font-size:16px}.hero.photo>.leve{-webkit-mask:linear-gradient(rgb(0 0 0/.14) 52%,#000 66%);mask:linear-gradient(rgb(0 0 0/.14) 52%,#000 66%)}}
 @media(prefers-reduced-motion:reduce){.hero.photo>.leve,.alt span{animation:none}.scan,.alt span+span{display:none}}
 /* courbes *//* Courbes de niveau : trois tranches d'altitude qui montent puis s'effacent, sur le cycle de 14 s du levé */
