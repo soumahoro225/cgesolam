@@ -56,10 +56,11 @@ $('seExport').addEventListener('click', async () => {
       let rows = [], from = 0;
       for (;;) {
         const r = await sb().from(t).select('*').range(from, from + 999);
-        if (r.error) { rows = null; break; }
+        if (r.error) throw new Error('la table « ' + t + ' » n’a pas pu être lue (' + r.error.message + '). Aucune sauvegarde n’a été téléchargée, recommencez.');
         rows = rows.concat(r.data || []); if (!r.data || r.data.length < 1000) break; from += 1000;
       }
-      if (rows) { if (t === 'document_versions') rows.forEach(x => delete x.recherche); out[t] = rows; cpt[t] = rows.length; }
+      if (t === 'document_versions') rows.forEach(x => delete x.recherche);
+      out[t] = rows; cpt[t] = rows.length;
     }
     st.textContent = 'Compression…';
     const Z = await jszip(), z = new Z(), d = new Date(), stamp = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + '_' + String(d.getHours()).padStart(2, '0') + 'h' + String(d.getMinutes()).padStart(2, '0');
