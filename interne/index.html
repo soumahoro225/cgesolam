@@ -1,0 +1,1096 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGE SOLAM, espace interne</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="images/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=Orbitron:wght@800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script src="config.js"></script>
+<div id="gate">
+<form id="gateForm">
+<div class="logo" style="color:var(--navy)"><img src="images/logo.svg" alt=""><span><strong>CGE SOLAM</strong><small>Cabinet de géomètre-expert agréé</small></span></div>
+<h1 style="margin:14px 0 2px;font-size:24px;color:var(--navy)">Espace interne</h1>
+<p class="muted" style="margin:0 0 8px">Réservé à l'équipe du cabinet</p>
+<div id="gateEssai" class="hide"><strong>Essai à données fictives.</strong> Aucun compte à créer : choisissez un rôle.<div class="row"><button class="btn small" type="button" data-essai="direction@demo.example">Entrer comme direction</button><button class="btn small sec" type="button" data-essai="technicien@demo.example">Entrer comme technicien</button></div></div>
+<label class="lbl" for="gUser">E-mail</label>
+<input type="email" id="gUser" autocomplete="username" required>
+<label class="lbl" for="gPass">Mot de passe</label>
+<input type="password" id="gPass" autocomplete="current-password" required>
+<p id="gErr" role="alert" style="color:#b3261e;font-size:14px;margin:6px 0 0;min-height:20px"></p>
+<button class="btn" type="submit" id="gBtn">Se connecter</button>
+<button type="button" id="gForgot" class="lien">Mot de passe oublié ?</button>
+<a href="https://cge-solam.com" style="font-size:14px;color:var(--navy)">← Retour au site</a>
+</form>
+</div>
+<div id="essai" class="hide noprint" role="note">Essai à données fictives : clients, montants et documents sont inventés, et rien ne quitte ce navigateur.<button type="button" id="essaiRaz">Recommencer l'essai</button></div>
+<header class="top">
+<div class="in">
+<div class="logo"><img src="images/logo.svg" alt=""><h1 style="font:inherit"><strong style="color:#fff;font-weight:800">CGE SOLAM</strong><small style="color:#bde3f1">Espace interne</small></h1></div>
+<div class="row noprint"><span id="userBox" class="row hide" style="gap:8px"><span id="who" style="color:#bde3f1;font-weight:600"></span><button class="btn small sec" type="button" id="btnPwd">Mot de passe</button><button class="btn small sec" type="button" id="btnLogout">Déconnexion</button></span></div>
+</div>
+<nav class="tabs noprint" aria-label="Métiers">
+<div class="tabs-in" role="tablist">
+<a href="#dossiers" role="tab" data-tab="dossiers">Gestion</a>
+<a href="#topographie" role="tab" data-tab="topographie">Topographie</a>
+<a href="#foncier" role="tab" data-tab="foncier">Foncier</a>
+<a href="#sig" role="tab" data-tab="sig">SIG</a>
+<a href="#photogrammetrie" role="tab" data-tab="photogrammetrie">Photogrammétrie</a>
+<a href="#copropriete" role="tab" data-tab="copropriete">Étude de copropriété</a>
+<a href="ogeci/index.html" role="tab" title="Ouvre la carte foncière en plein écran">OGECI Géofoncier ↗</a>
+</div>
+</nav>
+</header>
+
+<main>
+<div class="tab-panel" id="panel-dossiers">
+<section class="card noprint">
+<h2>Gestion du cabinet</h2>
+<div class="subtabs" role="tablist" aria-label="Gestion">
+<button type="button" role="tab" data-sub="aff" data-grp="gest" aria-selected="true">Affaires</button>
+<button type="button" role="tab" data-sub="plan" data-grp="gest" aria-selected="false">Planning</button>
+<button type="button" role="tab" data-sub="proc" data-grp="gest" aria-selected="false">Procédures</button>
+<button type="button" role="tab" data-sub="loc" data-grp="gest" aria-selected="false" class="comptoir-only">Location</button>
+<button type="button" role="tab" data-sub="imp" data-grp="gest" aria-selected="false" class="comptoir-only">Impressions</button>
+<button type="button" role="tab" data-sub="fac" data-grp="gest" aria-selected="false" class="factu-only">Facturation</button>
+<button type="button" role="tab" data-sub="ach" data-grp="gest" aria-selected="false" class="factu-only">Achats</button>
+<button type="button" role="tab" data-sub="compta" data-grp="gest" aria-selected="false" class="factu-only">Comptabilité</button>
+<button type="button" role="tab" data-sub="act" data-grp="gest" aria-selected="false">Activité</button>
+<button type="button" role="tab" data-sub="docs" data-grp="gest" aria-selected="false">Documents</button>
+<button type="button" role="tab" data-sub="mat" data-grp="gest" aria-selected="false">Matériel</button>
+<button type="button" role="tab" data-sub="cli" data-grp="gest" aria-selected="false" class="admin-only">Clients</button>
+<button type="button" role="tab" data-sub="equipe" data-grp="gest" aria-selected="false" class="admin-only">Équipe</button>
+<button type="button" role="tab" data-sub="secu" data-grp="gest" aria-selected="false" class="admin-only">Sécurité</button>
+</div>
+<p id="secBanner" class="msg hide admin-only" style="margin:12px 0 0;cursor:pointer"></p>
+<p class="msg lect-only" style="margin:12px 0 0">Votre compte est en lecture seule : vous pouvez consulter, mais pas modifier.</p>
+</section>
+
+<div id="sub-aff" class="subpanel gest">
+<section class="card" id="ivCard">
+<div class="row" style="justify-content:space-between"><h2 style="font-size:18px;margin:0" id="ivTitle">Interventions à venir</h2><span class="muted" id="ivCount"></span></div>
+<div class="tw" id="ivList" style="margin-top:10px"><p class="muted">Chargement…</p></div>
+</section>
+<section class="card">
+<div class="row" style="justify-content:space-between;align-items:flex-start">
+<div><h2>Affaires</h2><p class="sub admin-only">Une affaire reste à l'état « Demande » jusqu'au bon de commande. Dès que la date du bon de commande est saisie, elle passe en « Projet » et reçoit sa référence réservée (001/12/2026/CGE).</p><p class="sub tech-only">Les affaires dont vous êtes responsable ou sur lesquelles vous intervenez.</p></div>
+<div class="row"><button class="btn small sec" type="button" id="btnRefresh">Actualiser</button><button class="btn admin-only" type="button" id="btnNew">+ Nouvelle affaire</button></div>
+</div>
+<div class="kpis" id="dKpi"></div>
+<div class="filters">
+<div><label class="lbl" for="fQ">Rechercher</label><input type="text" id="fQ" placeholder="Référence, client, mot-clé, bon de commande…"></div>
+<div><label class="lbl" for="fStatut">Statut</label><select id="fStatut"><option value="">Tous</option><option value="encours">En cours (hors livrés et annulés)</option><option value="demande">Demande (sans bon de commande)</option><option value="preparation">Projet · préparation</option><option value="terrain">Terrain</option><option value="traitement">Traitement</option><option value="controle">Contrôle qualité</option><option value="livre">Livré</option><option value="annule">Annulé</option></select></div>
+<div id="fTechWrap"><label class="lbl" for="fTech">Responsable</label><select id="fTech"></select></div>
+</div>
+<div class="tw" id="dList" style="margin-top:12px"><p class="muted">Chargement…</p></div>
+</section>
+
+<section class="card hide" id="formPanel">
+<h2 id="fmTitle">Nouvelle affaire</h2>
+<p class="sub">Sans bon de commande, l'affaire est enregistrée comme « Demande ». La référence est réservée dès que la date du bon de commande est saisie, et ne change plus ensuite.</p>
+<form id="dForm">
+<input type="hidden" id="fmId"><input type="hidden" id="fmClientId">
+<h3 class="fmh">Client</h3>
+<div class="params">
+<div><label class="lbl" for="fmClient">Client * (choisir ou saisir un nouveau)</label><input type="text" id="fmClient" list="clientsDL" autocomplete="off" required><datalist id="clientsDL"></datalist><span class="muted" id="fmClientInfo" style="font-size:13px"></span></div>
+<div><label class="lbl" for="fmCType">Type de client</label><select id="fmCType"><option value="particulier">Particulier</option><option value="entreprise">Entreprise</option><option value="collectivite">Collectivité territoriale</option><option value="administration">Administration</option><option value="autre">Autre</option></select></div>
+<div><label class="lbl" for="fmTel">Téléphone</label><input type="text" id="fmTel" inputmode="tel"></div>
+<div><label class="lbl" for="fmMail">E-mail</label><input type="text" id="fmMail" inputmode="email"></div>
+<div><label class="lbl" for="fmCAdr">Adresse du client</label><input type="text" id="fmCAdr" placeholder="Cocody, Riviera 3, BP…"></div>
+</div>
+<h3 class="fmh">Affaire</h3>
+<div class="params">
+<div><label class="lbl" for="fmPresta">Prestation</label><select id="fmPresta"><option value="foncier">Foncier</option><option value="topographie">Topographie</option><option value="sig">SIG</option><option value="photogrammetrie">Photogrammétrie</option><option value="copropriete">Étude de copropriété</option><option value="impression">Impression</option><option value="autre">Autre</option></select></div>
+<div><label class="lbl" for="fmObjet">Objet</label><input type="text" id="fmObjet" placeholder="Levé topographique lot 12"></div>
+<div><label class="lbl" for="fmMots">Mots-clés (séparés par des virgules)</label><input type="text" id="fmMots" placeholder="bornage, ACD, Bingerville"></div>
+<div><label class="lbl" for="fmTech">Responsable de l'affaire</label><select id="fmTech"></select></div>
+<div><label class="lbl" for="fmDate">Date prévue d'intervention</label><input type="date" id="fmDate"></div>
+<div><label class="lbl" for="fmPrio">Priorité</label><select id="fmPrio"><option value="normale">Normale</option><option value="urgente">Urgente</option></select></div>
+</div>
+<h3 class="fmh">Bon de commande</h3>
+<div class="params">
+<div><label class="lbl" for="fmBcNum">N° du bon de commande</label><input type="text" id="fmBcNum"></div>
+<div><label class="lbl" for="fmBcDate">Date du bon de commande</label><input type="date" id="fmBcDate"><span class="muted" id="fmBcInfo" style="font-size:13px"></span></div>
+<div><label class="lbl" for="fmBcMt">Montant (FCFA)</label><input type="number" id="fmBcMt" min="0" step="1"></div>
+</div>
+<h3 class="fmh">Site des travaux</h3>
+<div class="params">
+<div><label class="lbl" for="fmAdrSite">Adresse du site</label><input type="text" id="fmAdrSite" placeholder="Lot 12, îlot 4, lotissement…"></div>
+<div><label class="lbl" for="fmCommune">Commune</label><input type="text" id="fmCommune" placeholder="Bingerville"></div>
+<div><label class="lbl" for="fmQuartier">Quartier</label><input type="text" id="fmQuartier"></div>
+<div><label class="lbl" for="fmLoc">Localisation (lien Google Maps ou lat, long)</label><input type="text" id="fmLoc" placeholder="5.3481, -3.9235"></div>
+</div>
+<label class="lbl" for="fmNotes">Notes</label><textarea id="fmNotes" style="min-height:70px;font-family:inherit"></textarea>
+<p id="fmErr" role="alert" style="color:#b3261e;font-size:14px;min-height:20px"></p>
+<div class="row"><button class="btn" type="submit" id="fmSave">Enregistrer</button><button class="btn sec" type="button" id="fmCancel">Annuler</button></div>
+</form>
+</section>
+
+<section class="card hide" id="detailPanel">
+<div class="row" style="justify-content:space-between;align-items:flex-start">
+<h2 id="dtTitle" style="font-size:20px"></h2>
+<div class="row"><button class="btn small sec" type="button" id="dtCtl">Contrôle qualité</button><button class="btn small sec admin-only" type="button" id="dtEdit">Modifier</button><button class="btn small sec admin-only" type="button" id="dtDel" style="border-color:#b3261e;color:#b3261e">Supprimer</button><button class="btn small sec" type="button" id="dtClose">Fermer</button></div>
+</div>
+<div class="grid2" style="margin-top:12px">
+<div>
+<dl class="kv" id="dtInfo"></dl>
+<label class="lbl" for="dtStatut" style="margin-top:16px">Statut de l'affaire</label>
+<select id="dtStatut" style="max-width:280px"></select>
+</div>
+<div>
+<div class="row" style="justify-content:space-between"><h3 style="margin:0;font-size:16px;color:var(--navy)">Préparation</h3><span id="dtProg" class="muted"></span></div>
+<div id="dtTasks" style="margin-top:8px"></div>
+</div>
+</div>
+<h3 style="margin:20px 0 8px;font-size:16px;color:var(--navy)">Interventions</h3>
+<div class="tw" id="dtIv"></div>
+<form id="ivForm" class="admin-only ivf">
+<div><label class="lbl" for="ivAgent">Agent</label><select id="ivAgent" required></select></div>
+<div><label class="lbl" for="ivJour">Date</label><input type="date" id="ivJour" required></div>
+<div><label class="lbl" for="ivDeb">Début</label><input type="time" id="ivDeb" value="08:00"></div>
+<div><label class="lbl" for="ivFin">Fin</label><input type="time" id="ivFin"></div>
+<div><label class="lbl" for="ivLieu">Lieu</label><select id="ivLieu"><option value="terrain">Terrain</option><option value="bureau">Bureau</option></select></div>
+<div style="flex:2 1 220px"><label class="lbl" for="ivAdr">Adresse</label><input type="text" id="ivAdr"></div>
+<div style="flex:2 1 220px"><label class="lbl" for="ivCons">Consignes</label><input type="text" id="ivCons" placeholder="Matériel, contact sur place…"></div>
+<div style="flex:1 1 100%"><span class="lbl">Matériel à emporter</span><div id="ivMat" class="matpick"></div></div>
+<div style="align-self:flex-end"><button class="btn small" type="submit">Planifier</button></div>
+</form>
+<div class="factu-only"><div class="row" style="justify-content:space-between;margin:20px 0 8px"><h3 style="margin:0;font-size:16px;color:var(--navy)">Devis et factures</h3><button class="btn small sec" type="button" id="dtNewDev">+ Devis pour cette affaire</button></div><div class="tw" id="dtFac"></div></div>
+<div class="row" style="justify-content:space-between;margin:20px 0 8px"><h3 style="margin:0;font-size:16px;color:var(--navy)">Procédures administratives</h3><div class="row noprint" id="dtProcNew"><select id="dtProcMod" style="width:auto" aria-label="Modèle de procédure"></select><button class="btn small sec" type="button" id="dtProcGo">Démarrer</button></div></div>
+<div class="tw" id="dtProc"></div>
+<h3 style="margin:20px 0 8px;font-size:16px;color:var(--navy)">Documents de l'affaire</h3>
+<div class="tw" id="dtDocs"><p class="muted" style="margin:0">Chargement…</p></div>
+<form id="gdForm" class="ivf">
+<div style="flex:2 1 260px"><label class="lbl" for="gdFile">Fichiers (Word, Excel, DWG, DXF, PDF, photos…)</label><input type="file" id="gdFile" multiple></div>
+<div style="flex:2 1 200px"><label class="lbl" for="gdTitre">Titre (un seul fichier ; sinon le nom du fichier)</label><input type="text" id="gdTitre"></div>
+<div><label class="lbl" for="gdCat">Catégorie</label><select id="gdCat"></select></div>
+<div style="flex:2 1 200px"><label class="lbl" for="gdMots">Mots-clés</label><input type="text" id="gdMots" placeholder="bornage, lot 45"></div>
+<div style="align-self:flex-end"><button class="btn small" type="submit" id="gdGo">Déposer</button></div>
+<p class="muted" id="gdStatus" role="status" style="flex:1 1 100%;margin:0;font-size:13px">Chaque fichier déposé est verrouillé : il ne peut plus être modifié. Une nouvelle version n’est possible qu’après déverrouillage par l’administrateur.</p>
+</form>
+<h3 style="margin:20px 0 8px;font-size:16px;color:var(--navy)">Journal de l'affaire</h3>
+<form id="dtNoteForm" class="row"><input type="text" id="dtNote" placeholder="Ajouter une note (visite, échange avec le client…)" aria-label="Nouvelle note" style="flex:1 1 260px"><button class="btn small" type="submit">Ajouter</button></form>
+<ul id="dtLog" class="log"></ul>
+</section>
+</div>
+
+<div id="sub-loc" class="subpanel gest hide">
+<section class="card">
+<div class="row" style="justify-content:space-between;align-items:flex-start">
+<div><h2>Location de matériel</h2><p class="sub">Réservation, sortie, retour et caution. Un appareil loué ne peut pas être pris pour une intervention, et inversement. Le matériel proposé à la location et son tarif se règlent dans le sous-onglet Matériel.</p></div>
+<button class="btn" type="button" id="loNew">+ Nouvelle location</button>
+</div>
+<div class="kpis" id="loKpi"></div>
+<div class="filters"><div><label class="lbl" for="loQ">Rechercher</label><input type="text" id="loQ" placeholder="N° de location, client, appareil…"></div><div><label class="lbl" for="loF">Statut</label><select id="loF"><option value="actives">En cours et réservées</option><option value="">Toutes</option><option value="reservee">Réservées</option><option value="en_cours">En cours</option><option value="retard">En retard</option><option value="rendue">Rendues</option><option value="annulee">Annulées</option></select></div></div>
+<div class="tw" id="loList" style="margin-top:12px"></div>
+</section>
+<section class="card hide" id="loPanel">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><h2 id="loTitle" style="margin:0">Nouvelle location</h2><button class="btn small sec" type="button" id="loClose">Fermer</button></div>
+<div id="loBody" style="margin-top:12px"></div>
+</section>
+<section class="card admin-only">
+<h2>Conditions imprimées sur le bon de location</h2>
+<p class="sub">Texte proposé par défaut : faites-le relire avant de l’utiliser avec vos clients.</p>
+<form id="loCondForm"><textarea id="loCond" style="min-height:150px;font-family:inherit"></textarea><div class="row" style="margin-top:8px"><button class="btn" type="submit">Enregistrer</button></div></form>
+</section>
+</div>
+
+<div id="sub-imp" class="subpanel gest hide">
+<section class="card">
+<div class="row" style="justify-content:space-between;align-items:flex-start">
+<div><h2>Impressions de plans</h2><p class="sub">Commandes d’impression A0 à A4, en noir et blanc ou en couleur, sur papier ou calque. Le prix se remplit selon les tarifs ; un ticket s’imprime pour le client.</p></div>
+<button class="btn" type="button" id="imNew">+ Nouvelle commande</button>
+</div>
+<div class="kpis" id="imKpi"></div>
+<div class="filters"><div><label class="lbl" for="imQ">Rechercher</label><input type="text" id="imQ" placeholder="N°, client, téléphone…"></div><div><label class="lbl" for="imF">Statut</label><select id="imF"><option value="actives">À imprimer et imprimées</option><option value="">Toutes</option><option value="a_faire">À imprimer</option><option value="imprime">Imprimées, à remettre</option><option value="livre">Remises au client</option><option value="impaye">Non soldées</option><option value="annule">Annulées</option></select></div></div>
+<div class="tw" id="imList" style="margin-top:12px"></div>
+</section>
+<section class="card hide" id="imPanel">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><h2 id="imTitle" style="margin:0">Nouvelle commande</h2><button class="btn small sec" type="button" id="imClose">Fermer</button></div>
+<div id="imBody" style="margin-top:12px"></div>
+</section>
+<section class="card admin-only">
+<h2>Tarifs d’impression (FCFA par feuille)</h2>
+<p class="sub">Prix appliqués automatiquement aux nouvelles commandes ; ils restent modifiables ligne par ligne.</p>
+<form id="imTarifs"><div class="tw" id="imTarifGrid"></div><div class="row" style="margin-top:10px"><button class="btn" type="submit">Enregistrer les tarifs</button></div></form>
+</section>
+</div>
+
+<div id="sub-proc" class="subpanel gest hide">
+<section class="card">
+<div><h2>Procédures administratives</h2><p class="sub">ACD, certificat foncier, bornage, morcellement… : l’étape où en est chaque dossier, depuis combien de temps il attend, les pièces qui manquent et les relances. Une procédure se démarre depuis la fiche d’une affaire.</p></div>
+<div class="kpis" id="prKpi"></div>
+<div class="filters"><div><label class="lbl" for="prQ">Rechercher</label><input type="text" id="prQ" placeholder="Affaire, client, n° de dépôt…"></div><div><label class="lbl" for="prF">Afficher</label><select id="prF"><option value="en_cours">En cours</option><option value="retard">En retard sur le délai prévu</option><option value="bloquee">Bloquées</option><option value="terminee">Terminées</option><option value="">Toutes</option></select></div></div>
+<div class="tw" id="prList" style="margin-top:12px"></div>
+</section>
+<section class="card hide" id="prPanel">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><h2 id="prTitle" style="margin:0"></h2><button class="btn small sec" type="button" id="prClose">Fermer</button></div>
+<div id="prBody" style="margin-top:12px"></div>
+</section>
+<section class="card admin-only">
+<h2>Modèles de procédure</h2>
+<p class="sub">Les étapes proposées par défaut sont indicatives : adaptez-les à la pratique de vos services (une étape par ligne, au format « libellé | délai en jours »).</p>
+<div class="params"><div><label class="lbl" for="pmSel">Modèle</label><select id="pmSel"></select></div><div><label class="lbl" for="pmNom">Nom</label><input type="text" id="pmNom"></div><div><label class="lbl" for="pmAdm">Administration</label><input type="text" id="pmAdm"></div></div>
+<div class="grid2" style="margin-top:8px"><div><label class="lbl" for="pmEt">Étapes</label><textarea id="pmEt" style="min-height:200px;font-family:inherit"></textarea></div><div><label class="lbl" for="pmPi">Pièces à fournir (une par ligne)</label><textarea id="pmPi" style="min-height:200px;font-family:inherit"></textarea></div></div>
+<div class="row" style="margin-top:8px"><button class="btn" type="button" id="pmSave">Enregistrer le modèle</button><label class="task" style="border:0"><input type="checkbox" id="pmActif" checked> <span>Proposé au démarrage</span></label></div>
+</section>
+</div>
+
+<div id="sub-plan" class="subpanel gest hide">
+<section class="card">
+<div class="row" style="justify-content:space-between;align-items:flex-start">
+<div><h2>Planning de la semaine</h2><p class="sub admin-only">Tous les agents, jour par jour : interventions sur les affaires, matériel emporté, absences. Cliquez sur « + » dans une case pour planifier.</p><p class="sub tech-only">Votre planning personnel de la semaine.</p></div>
+<div class="row noprint"><label class="lbl admin-only" for="plAgent" style="margin:0;align-self:center">Agent</label><select id="plAgent" class="admin-only" style="max-width:200px" aria-label="Filtrer par agent"><option value="">Tous les agents</option></select><button class="btn small sec" type="button" id="plPrev" aria-label="Semaine précédente">◀</button><button class="btn small sec" type="button" id="plToday">Cette semaine</button><button class="btn small sec" type="button" id="plNext" aria-label="Semaine suivante">▶</button><button class="btn small sec" type="button" id="plPrint">Imprimer</button></div>
+</div>
+<h3 id="plWeek" style="margin:12px 0 0;color:var(--navy);font-size:17px"></h3>
+<div class="tw" id="plGrid" style="margin-top:10px"></div>
+<div class="kpis" id="plKpi"></div>
+</section>
+</div>
+
+<div id="sub-mat" class="subpanel gest hide">
+<div id="maGp">
+<section class="card">
+<div class="row" style="justify-content:space-between;align-items:flex-start">
+<div><h2>Matériel</h2><p class="sub">Inventaire du cabinet. Le matériel s’affecte aux interventions ; un appareil ne peut pas être pris deux fois le même jour, ni s’il est en maintenance.</p></div>
+<button class="btn admin-only" type="button" id="maNew">+ Nouveau matériel</button>
+</div>
+<div class="kpis" id="maKpi"></div>
+<div class="filters"><div><label class="lbl" for="maQ">Rechercher</label><input type="text" id="maQ" placeholder="Code, désignation, n° de série…"></div><div><label class="lbl" for="maC">Catégorie</label><select id="maC"></select></div><div><label class="lbl" for="maJ">Disponibilité le</label><input type="date" id="maJ"></div></div>
+<div class="tw" id="maList" style="margin-top:12px"></div>
+</section>
+<section class="card hide" id="maPanel">
+<h2 id="maTitle">Nouveau matériel</h2>
+<form id="maForm">
+<input type="hidden" id="maId">
+<div class="params">
+<div><label class="lbl" for="maDes">Désignation *</label><input type="text" id="maDes" required placeholder="GNSS G60Pro – base"></div>
+<div><label class="lbl" for="maCat">Catégorie</label><select id="maCat"></select></div>
+<div><label class="lbl" for="maMarque">Marque</label><input type="text" id="maMarque"></div>
+<div><label class="lbl" for="maModele">Modèle</label><input type="text" id="maModele"></div>
+<div><label class="lbl" for="maSerie">N° de série / immatriculation</label><input type="text" id="maSerie"></div>
+<div><label class="lbl" for="maEtat">État</label><select id="maEtat"><option value="disponible">Disponible</option><option value="maintenance">En maintenance</option><option value="hors_service">Hors service</option></select></div>
+<div><label class="lbl" for="maEt1">Dernier étalonnage / visite</label><input type="date" id="maEt1"></div>
+<div><label class="lbl" for="maEt2">Prochain étalonnage / visite</label><input type="date" id="maEt2"></div>
+<div><label class="lbl" for="maLou">Proposé à la location</label><select id="maLou"><option value="0">Non</option><option value="1">Oui</option></select></div>
+<div><label class="lbl" for="maTarif">Tarif de location (FCFA / jour)</label><input type="number" id="maTarif" min="0" step="500"></div>
+<div><label class="lbl" for="maCaution">Caution demandée (FCFA)</label><input type="number" id="maCaution" min="0" step="1000"></div>
+</div>
+<label class="lbl" for="maNotes">Notes</label><textarea id="maNotes" style="min-height:60px;font-family:inherit"></textarea>
+<p id="maErr" role="alert" style="color:#b3261e;font-size:14px;min-height:20px"></p>
+<div class="row"><button class="btn admin-only" type="submit">Enregistrer</button><button class="btn sec" type="button" id="maCancel">Fermer</button><button class="btn sec admin-only hide" type="button" id="maDel" style="border-color:#b3261e;color:#b3261e">Supprimer</button></div>
+</form>
+<h3 style="margin:18px 0 8px;font-size:16px;color:var(--navy)">Sorties prévues et passées</h3>
+<div class="tw" id="maUse"></div>
+</section>
+</div>
+</div>
+
+<div id="sub-fac" class="subpanel gest hide">
+<section class="card">
+<div class="row" style="justify-content:space-between;align-items:flex-start">
+<div><h2>Facturation</h2><p class="sub">Devis, factures, encaissements et relances. Une facture reçoit son numéro à l’émission et ne peut plus être modifiée ensuite : une erreur se corrige par un avoir.</p></div>
+<div class="row"><button class="btn sec" type="button" id="faNewDev">+ Nouveau devis</button><button class="btn" type="button" id="faNewFac">+ Nouvelle facture</button></div>
+</div>
+<p class="msg hide" id="faIdent" style="margin:10px 0 0"></p>
+<div class="kpis" id="faKpi"></div>
+<div class="subtabs" role="tablist" aria-label="Facturation" id="faTabs">
+<button type="button" data-v="devis" aria-selected="true">Devis</button><button type="button" data-v="factures" aria-selected="false">Factures</button><button type="button" data-v="impayes" aria-selected="false">Impayés et relances</button><button type="button" data-v="paiements" aria-selected="false">Encaissements</button><button type="button" data-v="param" aria-selected="false" class="admin-only">Paramètres</button>
+</div>
+<div class="filters" id="faFilt"><div><label class="lbl" for="faQ">Rechercher</label><input type="text" id="faQ" placeholder="N°, client, objet…"></div><div><label class="lbl" for="faF">Statut</label><select id="faF"></select></div></div>
+<div class="tw" id="faList" style="margin-top:12px"></div>
+</section>
+<section class="card hide" id="faPanel">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><h2 id="faTitle" style="margin:0"></h2><button class="btn small sec" type="button" id="faClose">Fermer</button></div>
+<div id="faBody" style="margin-top:12px"></div>
+</section>
+</div>
+
+<div id="sub-ach" class="subpanel gest hide">
+<section class="card">
+<div class="row" style="justify-content:space-between;align-items:flex-start">
+<div><h2>Achats et fournisseurs</h2><p class="sub">Factures de vos fournisseurs (carburant, bornes, loyer, matériel…), leur règlement et leur justificatif. Chaque achat passe automatiquement en comptabilité (journal AC), avec sa TVA déductible.</p></div>
+<div class="row"><button class="btn sec" type="button" id="acNewFo">+ Fournisseur</button><button class="btn" type="button" id="acNewAch">+ Nouvel achat</button></div>
+</div>
+<div class="kpis" id="achKpi"></div>
+<div class="subtabs" role="tablist" aria-label="Achats" id="achTabs"><button type="button" data-v="achats" aria-selected="true">Achats</button><button type="button" data-v="fournisseurs" aria-selected="false">Fournisseurs</button><button type="button" data-v="categories" aria-selected="false" class="admin-only">Catégories</button></div>
+<div class="filters" id="achFilt"><div><label class="lbl" for="achQ">Rechercher</label><input type="text" id="achQ" placeholder="N°, fournisseur, objet, réf. facture…"></div><div><label class="lbl" for="achF">Afficher</label><select id="achF"><option value="ouverts">À payer</option><option value="retard">Échéance dépassée</option><option value="mois">Ce mois</option><option value="">Tous</option><option value="annule">Annulés</option></select></div><div><label class="lbl" for="achC">Catégorie</label><select id="achC"></select></div></div>
+<div class="tw" id="achList" style="margin-top:12px"></div>
+</section>
+<section class="card hide" id="achPanel">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><h2 id="achTitle" style="margin:0"></h2><button class="btn small sec" type="button" id="achClose">Fermer</button></div>
+<div id="achBody" style="margin-top:12px"></div>
+</section>
+</div>
+
+<div id="sub-compta" class="subpanel gest hide">
+<section class="card">
+<div class="row" style="justify-content:space-between;align-items:flex-end">
+<div><h2>Comptabilité</h2><p class="sub">Les écritures se passent automatiquement : factures et avoirs émis (journal des ventes VT), encaissements (caisse CA, banque BQ, Mobile Money MM) et ventes au comptoir (VC). Elles ne se modifient pas : une correction se fait par une écriture inverse.</p></div>
+<div class="row"><div><label class="lbl" for="cpPer">Période</label><select id="cpPer" style="width:auto"><option value="mois">Mois</option><option value="trim">Trimestre</option><option value="annee">Année</option></select></div><div><label class="lbl" for="cpDate">À partir de</label><input type="month" id="cpDate" style="width:auto"></div></div>
+</div>
+<div class="kpis" id="cpKpi"></div>
+<div class="subtabs" role="tablist" aria-label="Comptabilité" id="cpTabs">
+<button type="button" data-v="journal" aria-selected="true">Journaux</button><button type="button" data-v="gl" aria-selected="false">Grand livre</button><button type="button" data-v="balance" aria-selected="false">Balance</button><button type="button" data-v="tiers" aria-selected="false">Comptes clients</button><button type="button" data-v="tva" aria-selected="false">TVA</button><button type="button" data-v="od" aria-selected="false">Écriture manuelle</button><button type="button" data-v="param" aria-selected="false" class="admin-only">Paramètres</button>
+</div>
+<div class="row" id="cpFilt" style="margin-top:12px;gap:10px;align-items:flex-end"></div>
+<div class="tw" id="cpBody" style="margin-top:12px"></div>
+</section>
+</div>
+
+<div id="sub-act" class="subpanel gest hide">
+<section class="card">
+<div class="row" style="justify-content:space-between;align-items:flex-start">
+<div><h2>Point d’activité de la semaine</h2><p class="sub">Chaque semaine, chaque agent indique le temps passé et les achats effectués, affaire par affaire, puis soumet sa feuille. La direction la valide ou la renvoie avec une remarque.</p></div>
+<div class="row"><button class="btn small sec" type="button" id="acPrev" aria-label="Semaine précédente">◀</button><button class="btn small sec" type="button" id="acToday">Cette semaine</button><button class="btn small sec" type="button" id="acNext" aria-label="Semaine suivante">▶</button></div>
+</div>
+<div class="row" style="justify-content:space-between;margin-top:10px"><h3 id="acWeek" style="margin:0;color:var(--navy);font-size:17px"></h3><div class="admin-only"><label class="lbl" for="acAgent" style="display:inline">Agent</label> <select id="acAgent" style="width:auto"></select></div></div>
+<div class="tw admin-only" id="acSheets" style="margin-top:10px"></div>
+<div id="acSheet" style="margin-top:12px"></div>
+</section>
+<section class="card">
+<div class="row" style="justify-content:space-between;align-items:flex-end">
+<div><h2>Indicateurs d’activité</h2><p class="sub admin-only">Par agent et par affaire, sur la période choisie.</p><p class="sub tech-only">Votre activité sur la période choisie.</p></div>
+<div class="row"><div><label class="lbl" for="inPer">Période</label><select id="inPer" style="width:auto"><option value="mois">Ce mois</option><option value="mprec">Mois précédent</option><option value="trim">3 derniers mois</option><option value="annee">Cette année</option></select></div><label class="task" style="border:0;padding:6px 0"><input type="checkbox" id="inVal"> <span>Feuilles validées seulement</span></label></div>
+</div>
+<div class="kpis" id="inKpi"></div>
+<h3 style="margin:14px 0 6px;color:var(--navy);font-size:16px">Par agent</h3>
+<div class="tw" id="inAgents"></div>
+<h3 style="margin:18px 0 6px;color:var(--navy);font-size:16px" class="admin-only">Par affaire</h3>
+<div class="tw admin-only" id="inAff"></div>
+</section>
+</div>
+
+<div id="sub-docs" class="subpanel gest hide">
+<section class="card">
+<div><h2>Documents</h2><p class="sub">Tous les documents des affaires que vous suivez. La recherche porte sur le titre, les mots-clés, la référence de l’affaire, le nom du fichier et le texte des documents (PDF, Word, Excel, DWG, DXF…).</p></div>
+<div class="kpis" id="gdKpi"></div>
+<div class="filters">
+<div style="flex:2 1 280px"><label class="lbl" for="gdQ">Rechercher</label><input type="text" id="gdQ" placeholder="Mot-clé, n° d’affaire, texte contenu dans le document…"></div>
+<div><label class="lbl" for="gdFEtat">État</label><select id="gdFEtat"></select></div>
+<div><label class="lbl" for="gdFCat">Catégorie</label><select id="gdFCat"></select></div>
+<div id="gdArchWrap" style="align-self:flex-end"><label class="task" style="border:0;padding:6px 0"><input type="checkbox" id="gdArch"> <span>Afficher les archives</span></label></div>
+</div>
+<div class="tw" id="gdList" style="margin-top:12px"></div>
+</section>
+<section class="card" id="gdNewCard">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Ajouter un document</h2><p class="sub">Rattachez le document à une affaire : il prend sa référence (ex. 001/12/2026/CGE · D03), puis il est verrouillé dès le dépôt.</p></div></div>
+<form id="gdnForm" class="ivf">
+<div style="flex:2 1 260px"><label class="lbl" for="gdnAff">Affaire</label><select id="gdnAff" required></select></div>
+<div style="flex:2 1 260px"><label class="lbl" for="gdnFile">Fichiers (Word, Excel, DWG, DXF, PDF, photos…)</label><input type="file" id="gdnFile" multiple required></div>
+<div style="flex:2 1 200px"><label class="lbl" for="gdnTitre">Titre (un seul fichier ; sinon le nom du fichier)</label><input type="text" id="gdnTitre"></div>
+<div><label class="lbl" for="gdnCat">Catégorie</label><select id="gdnCat"></select></div>
+<div style="flex:2 1 200px"><label class="lbl" for="gdnMots">Mots-clés</label><input type="text" id="gdnMots" placeholder="bornage, lot 45"></div>
+<div style="align-self:flex-end"><button class="btn small" type="submit" id="gdnGo">Ajouter</button></div>
+<p class="muted" id="gdnStatus" role="status" style="flex:1 1 100%;margin:0;font-size:13px"></p>
+</form>
+</section>
+</div>
+
+<div id="sub-secu" class="subpanel gest hide">
+<section class="card">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Alertes</h2><p class="sub">Tentatives d’accès suspectes : mots de passe erronés répétés sur un même compte.</p></div><button class="btn small sec" type="button" id="seAllSeen">Tout marquer comme vu</button></div>
+<div class="tw" id="seAlertes"></div>
+</section>
+<section class="card">
+<h2>Règles de sécurité</h2>
+<form id="seForm" class="params" style="align-items:end">
+<div><label class="lbl" for="seInact">Déconnexion après inactivité (minutes)</label><input type="number" id="seInact" min="5" max="480" step="5"></div>
+<div><label class="lbl" for="seSeuil">Alerte après N mots de passe erronés (15 min)</label><input type="number" id="seSeuil" min="3" max="20"></div>
+<div><label class="lbl" for="seDuree">Durée de vie des mots de passe (jours)</label><input type="number" id="seDuree" min="30" max="365"></div>
+<div><label class="lbl" for="seLong">Longueur minimale des mots de passe</label><input type="number" id="seLong" min="6" max="32"></div>
+<div><button class="btn" type="submit">Enregistrer</button></div>
+</form>
+<p class="muted" style="font-size:13px;margin:8px 0 0">Les droits de chaque compte (accès aux affaires, archives, lecture seule) se règlent dans le sous-onglet Équipe.</p>
+</section>
+<section class="card">
+<div class="row" style="justify-content:space-between;align-items:flex-end"><div><h2>Journal des connexions</h2><p class="sub">Qui s’est connecté, quand, depuis quel appareil et quelle adresse IP. Les 500 derniers événements.</p></div>
+<div class="row"><div><label class="lbl" for="seQ">Filtrer</label><input type="text" id="seQ" placeholder="E-mail, IP, appareil…"></div><div><label class="lbl" for="seEv">Événement</label><select id="seEv"><option value="">Tous</option><option value="connexion">Connexion</option><option value="ouverture">Ouverture (session déjà active)</option><option value="deconnexion">Déconnexion</option><option value="inactivite">Déconnexion pour inactivité</option><option value="echec">Mot de passe erroné</option><option value="mdp_change">Changement de mot de passe</option></select></div></div></div>
+<div class="tw" id="seJournal" style="margin-top:10px"></div>
+</section>
+<section class="card">
+<h2>Sauvegarde</h2>
+<p class="sub">Télécharge toutes les données de la gestion (affaires, clients, interventions, matériel, planning, activité, fiches des documents, journal) en un fichier ZIP : un fichier JSON complet et un CSV par table, lisible dans Excel. Les fichiers déposés dans la GED ne sont pas inclus ; ils restent dans le stockage Supabase.</p>
+<button class="btn" type="button" id="seExport">Exporter une sauvegarde</button> <span class="muted" id="seExpSt" role="status"></span>
+</section>
+</div>
+
+<div id="sub-cli" class="subpanel gest hide">
+<section class="card">
+<div class="row" style="justify-content:space-between;align-items:flex-start">
+<div><h2>Clients</h2><p class="sub">Chaque client reçoit un numéro (CL-0001…) repris sur ses affaires. Les clients se créent aussi directement depuis une nouvelle affaire.</p></div>
+<button class="btn" type="button" id="clNew">+ Nouveau client</button>
+</div>
+<div class="filters"><div><label class="lbl" for="clQ">Rechercher</label><input type="text" id="clQ" placeholder="Nom, numéro, téléphone, commune…"></div><div><label class="lbl" for="clT">Type</label><select id="clT"><option value="">Tous</option><option value="particulier">Particulier</option><option value="entreprise">Entreprise</option><option value="collectivite">Collectivité territoriale</option><option value="administration">Administration</option><option value="autre">Autre</option></select></div></div>
+<div class="tw" id="clList" style="margin-top:12px"></div>
+</section>
+<section class="card hide" id="clPanel">
+<h2 id="clTitle">Nouveau client</h2>
+<form id="clForm">
+<input type="hidden" id="clId">
+<div class="params">
+<div><label class="lbl" for="clNom">Nom ou raison sociale *</label><input type="text" id="clNom" required></div>
+<div><label class="lbl" for="clType">Type</label><select id="clType"><option value="particulier">Particulier</option><option value="entreprise">Entreprise</option><option value="collectivite">Collectivité territoriale</option><option value="administration">Administration</option><option value="autre">Autre</option></select></div>
+<div><label class="lbl" for="clContact">Personne à contacter</label><input type="text" id="clContact"></div>
+<div><label class="lbl" for="clTel">Téléphone</label><input type="text" id="clTel" inputmode="tel"></div>
+<div><label class="lbl" for="clMail">E-mail</label><input type="text" id="clMail" inputmode="email"></div>
+<div><label class="lbl" for="clAdr">Adresse</label><input type="text" id="clAdr"></div>
+<div><label class="lbl" for="clCom">Commune</label><input type="text" id="clCom"></div>
+</div>
+<label class="lbl" for="clNotes">Notes</label><textarea id="clNotes" style="min-height:60px;font-family:inherit"></textarea>
+<p id="clErr" role="alert" style="color:#b3261e;font-size:14px;min-height:20px"></p>
+<div class="row"><button class="btn" type="submit">Enregistrer</button><button class="btn sec" type="button" id="clCancel">Fermer</button><button class="btn sec hide" type="button" id="clDel" style="border-color:#b3261e;color:#b3261e">Supprimer</button></div>
+</form>
+<h3 style="margin:18px 0 8px;font-size:16px;color:var(--navy)">Affaires du client</h3>
+<div class="tw" id="clAff"></div>
+</section>
+</div>
+
+<div id="sub-equipe" class="subpanel gest hide">
+<section class="card" id="teamCard">
+<h2>Équipe</h2>
+<p class="sub">Ajoutez un membre ci-dessous, puis réglez ici son nom, ses initiales, son rôle, ses accès et son activation. En cas d’oubli, chaque membre clique sur « Mot de passe oublié ? » à l’écran de connexion ; vous pouvez aussi utiliser « Renvoyer l’e-mail » ou « Lien manuel ».</p>
+<div class="tw" id="teamList"></div>
+<h3 class="fmh">Ajouter un membre</h3>
+<form id="tmForm">
+<div class="params">
+<div><label class="lbl" for="tmNom">Nom complet *</label><input type="text" id="tmNom" placeholder="Prénom Nom" autocomplete="off"></div>
+<div><label class="lbl" for="tmMail">E-mail de connexion *</label><input type="email" id="tmMail" placeholder="prenom.nom@exemple.ci" autocomplete="off"></div>
+<div><label class="lbl" for="tmIni">Initiales</label><input type="text" id="tmIni" maxlength="4"></div>
+<div><label class="lbl" for="tmRole">Rôle</label><select id="tmRole"><option value="technicien">Technicien</option><option value="admin">Admin (tous les droits)</option></select></div>
+</div>
+<div class="row" style="gap:14px;margin-top:10px;flex-wrap:wrap">
+<label class="task" style="border:0"><input type="checkbox" id="tmAD" checked> <span>Affaires</span></label>
+<label class="task" style="border:0"><input type="checkbox" id="tmOM" checked> <span>Outils métier</span></label>
+<label class="task" style="border:0"><input type="checkbox" id="tmCO"> <span>Comptoir (location, impressions)</span></label>
+<label class="task" style="border:0"><input type="checkbox" id="tmFA"> <span>Facturation</span></label>
+<label class="task" style="border:0"><input type="checkbox" id="tmAR"> <span>Archives</span></label>
+</div>
+<p id="tmErr" role="alert" style="color:#b3261e;font-size:14px;min-height:20px"></p>
+<div class="row"><button class="btn" type="submit" id="tmGo">Créer le compte</button></div>
+<p class="muted" style="font-size:13px">L’adresse e-mail sert d’identifiant ; elle doit être réelle pour pouvoir réinitialiser le mot de passe plus tard. Vous ne choisissez pas le mot de passe : le membre reçoit automatiquement un e-mail pour créer le sien. Si l’e-mail ne part pas, un lien à transmettre vous-même s’affiche.</p>
+</form>
+<div id="tmRes" class="gd-acts hide" style="flex-direction:column;align-items:stretch">
+<strong id="tmResT"></strong>
+<div id="tmManuel" style="display:flex;flex-direction:column;gap:6px">
+<label class="lbl" for="tmLienV">Lien personnel pour choisir le mot de passe (à usage unique, valable peu de temps : envoyez-le tout de suite)</label><input type="text" id="tmLienV" readonly>
+<label class="lbl" for="tmMsg">Message à envoyer</label><textarea id="tmMsg" style="min-height:90px;font-family:inherit" readonly></textarea>
+<div class="row" style="gap:8px;align-items:flex-end"><button class="btn small" type="button" id="tmCopy">Copier le message</button><div><label class="lbl" for="tmTel">N° WhatsApp du membre</label><input type="text" id="tmTel" inputmode="tel" placeholder="07 00 00 00 00" style="max-width:180px"></div><button class="btn small sec" type="button" id="tmWa">Envoyer par WhatsApp</button><button class="btn small sec" type="button" id="tmMailto">Envoyer par e-mail</button></div>
+<p class="muted" style="font-size:13px;margin:0">Ce lien ouvre une session au nom du membre : ne le transmettez qu’à lui.</p>
+</div>
+</div>
+</section>
+</div>
+
+
+</div>
+
+<div id="tmDlg" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="tmDlgT"><div class="modal-in"><h3 id="tmDlgT" style="margin:0 0 8px;color:var(--ko)">Supprimer ce compte ?</h3><p id="tmDlgText"></p><div class="row"><button class="btn" type="button" id="tmDlgYes" style="background:#b3261e">Supprimer le compte</button><button class="btn sec" type="button" id="tmDlgNo">Annuler</button></div></div></div>
+<div id="dlg" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="modal-in"><h3 id="dlgT" style="margin:0 0 8px;color:var(--ko)">Supprimer le dossier ?</h3><p id="dlgText"></p><div class="row"><button class="btn" type="button" id="dlgYes" style="background:#b3261e">Supprimer définitivement</button><button class="btn sec" type="button" id="dlgNo">Annuler</button></div></div></div>
+<div id="pwdDlg" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="pwdT"><form class="modal-in" id="pwdForm"><h3 id="pwdT" style="margin:0 0 8px;color:var(--navy)">Changer mon mot de passe</h3><label class="lbl" for="pwd1">Nouveau mot de passe (<span id="pwdLen">10</span> caractères minimum, ni nom, ni suite simple, lettres et chiffres ou symboles)</label><input type="password" id="pwd1" autocomplete="new-password"><label class="lbl" for="pwd2">Confirmer</label><input type="password" id="pwd2" autocomplete="new-password"><p id="pwdMsg" role="alert" style="color:#b3261e;font-size:14px;min-height:20px"></p><div class="row"><button class="btn" type="submit">Enregistrer</button><button class="btn sec" type="button" id="pwdCancel">Annuler</button></div></form></div>
+<div id="gdDlg" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="gdDT"><div class="modal-in" style="max-width:760px;max-height:90vh;overflow:auto">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h3 id="gdDT" style="margin:0;color:var(--navy)"></h3><p class="muted" id="gdDSub" style="margin:4px 0 0"></p></div><button class="btn small sec" type="button" id="gdClose">Fermer</button></div>
+<div id="gdDBody" style="margin-top:12px"></div>
+</div></div>
+<div id="plDlg" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="plDT"><form class="modal-in" id="plForm" style="max-width:640px;max-height:90vh;overflow:auto">
+<h3 id="plDT" style="margin:0 0 4px;color:var(--navy)">Planifier</h3><p class="muted" id="plDSub" style="margin:0 0 10px"></p>
+<div class="row" role="radiogroup" style="gap:14px"><label><input type="radio" name="plType" value="iv" checked> Intervention sur une affaire</label><label><input type="radio" name="plType" value="abs"> Absence / autre activité</label></div>
+<div id="plIv" class="params" style="margin-top:8px">
+<div style="grid-column:1/-1"><label class="lbl" for="plAff">Affaire</label><select id="plAff"></select></div>
+<div><label class="lbl" for="plDeb">Début</label><input type="time" id="plDeb" value="08:00"></div>
+<div><label class="lbl" for="plFin">Fin</label><input type="time" id="plFin"></div>
+<div><label class="lbl" for="plLieu">Lieu</label><select id="plLieu"><option value="terrain">Terrain</option><option value="bureau">Bureau</option></select></div>
+<div><label class="lbl" for="plAdr">Adresse</label><input type="text" id="plAdr"></div>
+<div style="grid-column:1/-1"><label class="lbl" for="plCons">Consignes</label><input type="text" id="plCons"></div>
+<div style="grid-column:1/-1"><span class="lbl">Matériel à emporter</span><div id="plMat" class="matpick"></div></div>
+</div>
+<div id="plAbs" class="params hide" style="margin-top:8px">
+<div><label class="lbl" for="plMotif">Motif</label><select id="plMotif"><option value="conge">Congé</option><option value="maladie">Maladie</option><option value="formation">Formation</option><option value="bureau">Travail de bureau</option><option value="mission">Mission hors affaire</option><option value="autre">Autre</option></select></div>
+<div><label class="lbl" for="plDu">Du</label><input type="date" id="plDu"></div>
+<div><label class="lbl" for="plAu">Au</label><input type="date" id="plAu"></div>
+<div style="grid-column:1/-1"><label class="lbl" for="plNotes">Précisions</label><input type="text" id="plNotes"></div>
+</div>
+<p id="plErr" role="alert" style="color:#b3261e;font-size:14px;min-height:20px"></p>
+<div class="row"><button class="btn" type="submit">Enregistrer</button><button class="btn sec" type="button" id="plCancel">Annuler</button></div>
+</form></div>
+<div id="toast" class="toast hide" role="status"></div>
+<div class="tab-panel" id="panel-topographie">
+<section class="card noprint">
+<h2>Topographie</h2>
+<div class="subtabs" role="tablist" aria-label="Topographie">
+<button type="button" role="tab" data-sub="audit" data-grp="topo" aria-selected="true">Audit de données</button>
+<button type="button" role="tab" data-sub="terrain" data-grp="topo" aria-selected="false">Application terrain</button>
+</div>
+</section>
+
+<div id="sub-terrain" class="subpanel topo hide">
+<section class="card">
+<h2>Application de levé</h2>
+<p class="sub">Application de terrain pour téléphone ou tablette Android : connexion Bluetooth au récepteur GNSS (base + mobile G60Pro), levé de points, implantation, plan en fond de carte. Fonctionne sans réseau.</p>
+<div class="row" style="align-items:flex-start;gap:24px">
+<div style="flex:1 1 320px">
+<a class="btn" href="leve/index.html" target="_blank" rel="noopener">Ouvrir l’application</a>
+<h3 class="dt-h">Installer sur le téléphone</h3>
+<ol class="plan"><li>Appairez le mobile GNSS dans les réglages Bluetooth d’Android.</li><li>Sur le téléphone, ouvrez <strong class="adresse-interne">cet espace interne</strong> dans Chrome et connectez-vous une fois.</li><li>Ouvrez l’application (code ci-contre ou bouton), puis menu ⋮ de Chrome › <strong>Ajouter à l’écran d’accueil</strong>.</li></ol>
+<h3 class="dt-h">Sur le terrain</h3>
+<ol class="plan"><li>Onglet <strong>Chantier</strong> › <em>Connecter le récepteur</em>, choisissez le mobile GNSS.</li><li>Si la base n’est pas sur un point connu : <em>Calage sur point connu</em> sur une borne de référence.</li><li>Onglet <strong>Levé</strong> : matricule, code, hauteur d’antenne, <em>Mesurer</em> (FIX obligatoire).</li><li>Onglet <strong>Implanter</strong> : choisissez la cible, suivez la flèche jusqu’à moins de 2 cm.</li><li>Le soir : <em>Exporter › CSV</em>, puis chargez-le dans <strong>Audit de données</strong>.</li></ol>
+</div>
+<div style="flex:0 0 220px;text-align:center"><div id="leveQr" role="img" aria-label="Code QR vers l’application de levé" style="width:200px;height:200px;margin:0 auto;border:1px solid var(--line);border-radius:8px"></div><p class="muted" style="font-size:13px">Scannez avec le téléphone</p></div>
+</div>
+</section>
+</div>
+
+<div id="sub-audit" class="subpanel topo">
+<section class="card noprint">
+<h2>Audit de données</h2>
+<p class="sub">Contrôle des levés GNSS et des plans DWG / DXF livrés, selon l’ISO 19157-1.</p>
+<div class="mods">
+<button type="button" class="mod on" aria-pressed="true"><span class="live">Disponible</span><h3>Levé GNSS et cohérence du plan</h3><p>Solutions, précisions, points de contrôle, codes, altitudes, comparaison terrain → DXF.</p></button>
+<div class="mod"><span class="soon">En préparation</span><h3>Nivellement</h3><p>Recalcul du carnet, fermeture, équilibre des portées, rattachement.</p></div>
+<div class="mod"><span class="soon">En préparation</span><h3>Implantation</h3><p>Points implantés contre théoriques, écarts en plan et en altitude, distances entre axes.</p></div>
+</div>
+<div class="row" style="margin-top:14px"><button class="btn small sec" id="btnDemo" type="button">Charger l'exemple</button><span class="muted" style="font-size:13px">Un levé fictif avec des erreurs volontaires, pour essayer.</span></div>
+</section>
+
+
+<section class="card noprint">
+<h2>1. Dossier</h2>
+<p class="sub">Ces informations apparaissent sur le rapport de qualité.</p>
+<div class="params">
+<div><label class="lbl" for="dDossier">N° de dossier</label><input type="text" id="dDossier" placeholder="001/12/2026/CGE"></div>
+<div><label class="lbl" for="dClient">Client</label><input type="text" id="dClient" placeholder="Nom du client"></div>
+<div><label class="lbl" for="dChantier">Chantier</label><input type="text" id="dChantier" placeholder="Bingerville, lot 12"></div>
+<div><label class="lbl" for="dTech">Technicien</label><input type="text" id="dTech" placeholder="Initiales"></div>
+<div><label class="lbl" for="dCtrl">Contrôleur</label><input type="text" id="dCtrl" placeholder="Initiales"></div>
+<div><label class="lbl" for="dEpsg">Système de coordonnées</label>
+<select id="dEpsg"><option value="EPSG:32630">WGS 84 / UTM 30N (EPSG:32630)</option><option value="EPSG:32629">WGS 84 / UTM 29N (EPSG:32629)</option><option value="autre">Autre (à préciser dans les réserves)</option></select></div>
+</div>
+</section>
+
+<div class="grid2 noprint">
+<section class="card">
+<h2>2. Levé GNSS brut</h2>
+<p class="sub">Export du carnet de terrain, en CSV ou TXT.</p>
+<div class="drop" id="dropCsv" tabindex="0" role="button" aria-label="Choisir le fichier du levé GNSS"><strong>Choisir le fichier du levé</strong><br>ou le glisser ici</div>
+<input type="file" id="fileCsv" accept=".csv,.txt,.xyz,.pts" class="hide">
+<div id="csvInfo" class="muted" style="margin-top:8px"></div>
+<div id="mapBox" class="hide">
+<label class="lbl">Correspondance des colonnes</label>
+<div class="maprow" id="mapRow"></div>
+<div class="tw" style="margin-top:10px"><table class="preview" id="csvPrev"></table></div>
+</div>
+</section>
+
+<section class="card">
+<h2>3. Plan livré (DWG ou DXF) <span class="muted" style="font-weight:400;font-size:14px">· facultatif</span></h2>
+<p class="sub">Pour vérifier que les points du plan sont identiques aux points du terrain. Un DWG s'enregistre en DXF depuis AutoCAD (Enregistrer sous › DXF).</p>
+<div class="drop" id="dropDxf" tabindex="0" role="button" aria-label="Choisir le plan DWG ou DXF"><strong>Choisir le plan DWG ou DXF</strong><br>ou le glisser ici</div>
+<input type="file" id="fileDxf" accept=".dxf,.dwg" class="hide">
+<div id="dxfInfo" class="muted" style="margin-top:8px"></div>
+</section>
+</div>
+
+<section class="card noprint">
+<h2>4. Références et seuils</h2>
+<p class="sub">Valeurs proposées par la norme du cabinet. Elles restent enregistrées dans ce navigateur.</p>
+<div class="grid2">
+<div>
+<label class="lbl" for="refPts">Bornes connues (points de contrôle) · une par ligne : Nom ; X ; Y ; Z</label>
+<textarea id="refPts" placeholder="B1;401250.000;587320.000;24.350&#10;B2;401480.250;587410.120;22.910"></textarea>
+<p class="muted" style="font-size:13px;margin:6px 0 0">Le levé doit contenir les mêmes noms (mesure de contrôle de chaque borne).</p>
+</div>
+<div>
+<label class="lbl" for="codes">Codes autorisés · séparés par des virgules ou des retours à la ligne</label>
+<textarea id="codes"></textarea>
+<label class="lbl" for="codeLayer">Correspondance code → calque DWG (facultatif) · CODE=CALQUE</label>
+<textarea id="codeLayer" placeholder="BAT=BATIMENT&#10;BOR=BORNE"></textarea>
+</div>
+</div>
+<details class="adv" open>
+<summary>Niveaux de qualité acceptés</summary>
+<div class="params">
+<div><label class="lbl" for="tH">Précision horizontale max (cm)</label><input type="number" step="0.1" id="tH" value="2"></div>
+<div><label class="lbl" for="tV">Précision verticale max (cm)</label><input type="number" step="0.1" id="tV" value="3"></div>
+<div><label class="lbl" for="tPdop">PDOP max</label><input type="number" step="0.1" id="tPdop" value="4"></div>
+<div><label class="lbl" for="tSat">Satellites min</label><input type="number" step="1" id="tSat" value="8"></div>
+<div><label class="lbl" for="tCtlH">Points de contrôle · écart en plan max (cm)</label><input type="number" step="0.1" id="tCtlH" value="3"></div>
+<div><label class="lbl" for="tCtlV">Points de contrôle · écart en altitude max (cm)</label><input type="number" step="0.1" id="tCtlV" value="5"></div>
+<div><label class="lbl" for="tOut">Altitude aberrante · écart à la médiane des voisins (m)</label><input type="number" step="0.05" id="tOut" value="0.5"></div>
+<div><label class="lbl" for="tDxf">Plan · écart max terrain → plan (mm)</label><input type="number" step="0.1" id="tDxf" value="1"></div>
+<div><label class="lbl" for="tSearch">Plan · rayon de recherche d'un point (m)</label><input type="number" step="0.05" id="tSearch" value="0.5"></div>
+</div>
+</details>
+<div class="row" style="margin-top:16px"><button class="btn" id="btnRun" type="button">Lancer le contrôle</button><span id="runMsg" class="muted"></span></div>
+</section>
+
+<section id="report" class="hide" aria-live="polite">
+<div class="card">
+<div class="row" style="justify-content:space-between;align-items:flex-start">
+<div><h2 style="font-size:22px">Rapport de qualité</h2><p class="sub" id="repSub"></p></div>
+<div class="row noprint"><button class="btn sec small" type="button" id="btnDl">Télécharger le rapport</button><button class="btn sec small" type="button" id="btnPrint">Imprimer</button><button class="btn sec small" type="button" id="btnCopy">Copier le texte</button><span id="dlMsg" class="muted" style="font-size:13px"></span></div>
+</div>
+<div id="verdict" class="verdict"></div>
+<dl class="kv" id="repMeta" style="margin-top:16px"></dl>
+</div>
+<div class="card">
+<h2>Contrôles réalisés</h2>
+<p class="sub">Selon ISO 19157-1 : élément de qualité, mesure, méthode d'évaluation, résultat et niveau accepté.</p>
+<div class="tw"><table id="tblChecks"></table></div>
+</div>
+<div class="card">
+<h2>Défauts à reprendre</h2>
+<p class="sub" id="defSub"></p>
+<div class="tw"><table id="tblDefects"></table></div>
+</div>
+<div class="card" id="ctlCard">
+<h2>Points de contrôle</h2>
+<div class="tw"><table id="tblCtl"></table></div>
+</div>
+<div class="card">
+<h2>Réserves et justifications</h2>
+<p class="muted">À compléter par le contrôleur avant signature.</p>
+<textarea id="reserves" style="min-height:70px" placeholder="Ex. : point 105 supprimé du plan (doublon de mesure)."></textarea>
+<div class="params" style="margin-top:20px"><div><p class="muted" style="margin:0">Signature du contrôleur</p><div style="height:60px;border-bottom:1px solid #999"></div></div><div><p class="muted" style="margin:0">Date</p><div style="height:60px;border-bottom:1px solid #999"></div></div></div>
+</div>
+</section>
+
+</div>
+</div>
+
+<div class="tab-panel hide" id="panel-foncier">
+<section class="card noprint">
+<h2>Foncier</h2>
+<div class="subtabs" role="tablist" aria-label="Foncier">
+<button type="button" role="tab" data-sub="dt" data-grp="fon" aria-selected="true">Dossier technique</button>
+<button type="button" role="tab" data-sub="cl" data-grp="fon" aria-selected="false">Certificat de localisation</button>
+</div>
+</section>
+
+<div id="sub-cl" class="subpanel fon hide">
+<section class="card">
+<h2>Certificat de localisation</h2>
+<p class="sub">Chargez le plan, cliquez sur la parcelle, ajoutez le levé terrain et les photos : le certificat Word est généré sur le modèle du cabinet (localisation, limites, références, distances réelles et observées, coefficient d’occupation, conclusion, annexes).</p>
+<h3 class="dt-h">1. Parcelle</h3>
+<label class="drop" id="clDrop" for="clFile" style="display:block"><strong style="display:block;overflow-wrap:anywhere">Choisir le plan du lotissement</strong><span class="muted" style="display:block;margin-top:4px">DWG ou DXF en coordonnées réelles · ou glissez-le ici</span><input type="file" id="clFile" accept=".dwg,.dxf" class="hide"></label>
+<p id="clStatus" class="muted" style="margin:8px 0 0" role="status"></p>
+<div id="clViewer" class="hide" style="margin-top:8px">
+<p class="muted" style="font-size:13px;margin:0 0 6px">Clic : choisir la parcelle · Maj + clic : ajouter un lot voisin · molette : zoom · glisser : déplacer</p>
+<div class="dt-cv"><canvas id="clCanvas" style="display:block;width:100%;height:460px;touch-action:none;cursor:crosshair" aria-label="Plan"></canvas></div>
+<div id="clSel" class="muted" style="margin-top:8px"></div>
+</div>
+</section>
+
+<section class="card hide" id="clLeveCard">
+<h2>2. Levé terrain <span class="muted" style="font-weight:400;font-size:14px">· distances observées</span></h2>
+<p class="sub">CSV de l’application de levé (ou tout fichier Matricule;X;Y). Chaque borne théorique est associée au point levé le plus proche. Sans levé, saisissez les distances observées dans le tableau.</p>
+<div class="row"><label class="drop" for="clCsv" style="display:block;flex:1"><strong id="clCsvLbl">Choisir le levé (CSV)</strong><input type="file" id="clCsv" accept=".csv,.txt" class="hide"></label><div style="flex:0 0 200px"><label class="lbl" for="clTol">Tolérance d’association (m)</label><input type="number" id="clTol" value="2" step="0.5" min="0.1"></div></div>
+<div class="tw" style="margin-top:10px"><table id="clBornes" class="dt-tab"></table></div>
+</section>
+
+<section class="card hide" id="clFormCard">
+<h2>3. Fiche du certificat</h2>
+<form id="certForm" autocomplete="off">
+<h3 class="dt-h">Objet</h3>
+<div class="params">
+<div><label class="lbl" for="cl_lot">Lot</label><input type="text" id="cl_lot"></div>
+<div><label class="lbl" for="cl_ilot">Îlot</label><input type="text" id="cl_ilot"></div>
+<div><label class="lbl" for="cl_tf">Titre foncier n°</label><input type="text" id="cl_tf"></div>
+<div><label class="lbl" for="cl_communeTF">TF de (commune)</label><input type="text" id="cl_communeTF" placeholder="Songon"></div>
+<div><label class="lbl" for="cl_lieu">Situé à</label><input type="text" id="cl_lieu" placeholder="Songon Adiapoto Nord-Est"></div>
+<div><label class="lbl" for="cl_commune">Commune</label><input type="text" id="cl_commune"></div>
+<div><label class="lbl" for="cl_livre">Livre foncier de</label><input type="text" id="cl_livre"></div>
+<div><label class="lbl" for="cl_nature">Terrain</label><select id="cl_nature"><option>urbain non bâti</option><option>urbain bâti</option><option>urbain en cours de construction</option><option>rural non bâti</option><option>rural bâti</option></select></div>
+</div>
+<h3 class="dt-h">Demandeur</h3>
+<div class="params">
+<div><label class="lbl" for="cl_demQualite">Qualité</label><select id="cl_demQualite"><option value="notaire">Étude de notaire</option><option value="autre">Particulier, société, banque…</option></select></div>
+<div><label class="lbl" for="cl_demNom">Nom</label><input type="text" id="cl_demNom" placeholder="RENEE CLAIRE KASSY"></div>
+</div>
+<label class="lbl" for="cl_demAdr">Adresse et contacts du demandeur</label><input type="text" id="cl_demAdr">
+<h3 class="dt-h">Visite et référence</h3>
+<div class="params">
+<div><label class="lbl" for="cl_dateVisite">Date de la visite</label><input type="date" id="cl_dateVisite"></div>
+<div><label class="lbl" for="cl_heureVisite">Heure</label><input type="time" id="cl_heureVisite"></div>
+<div><label class="lbl" for="cl_dateCertificat">Date du certificat</label><input type="date" id="cl_dateCertificat"></div>
+<div><label class="lbl" for="cl_reference">N° de dossier (pied de page)</label><input type="text" id="cl_reference"></div>
+<div><label class="lbl" for="cl_surfTitre">Contenance du titre (m²)</label><input type="number" id="cl_surfTitre" step="1"></div>
+<div><label class="lbl" for="cl_docDate">Date de l’ACD / du titre</label><input type="date" id="cl_docDate"></div>
+</div>
+<label class="lbl" for="cl_proprio">Propriétaire (nom, domicile)</label><input type="text" id="cl_proprio" placeholder="Madame …, demeurant à Abidjan, 01 BP …">
+<div class="params">
+<div><label class="lbl" for="cl_docRef">Document de référence</label><input type="text" id="cl_docRef" value="l’arrêté de concession définitive (ACD)"></div>
+<div><label class="lbl" for="cl_docEmetteur">Délivré par</label><input type="text" id="cl_docEmetteur" value="le ministère de la construction, du logement, de l’assainissement et de l’urbanisme"></div>
+</div>
+<h3 class="dt-h">Limites</h3>
+<p class="muted" style="font-size:13px;margin:0 0 6px">Proposées d’après le plan (lots voisins, voies et leur largeur). Corrigez-les si besoin ; laissez vide un côté sans objet.</p>
+<div class="params">
+<div><label class="lbl" for="cl_limN">Au Nord par</label><input type="text" id="cl_limN"></div>
+<div><label class="lbl" for="cl_limS">Au Sud par</label><input type="text" id="cl_limS"></div>
+<div><label class="lbl" for="cl_limE">À l’est par</label><input type="text" id="cl_limE"></div>
+<div><label class="lbl" for="cl_limO">À l’ouest par</label><input type="text" id="cl_limO"></div>
+</div>
+<h3 class="dt-h">Éléments du levé</h3>
+<div class="params">
+<div><label class="lbl" for="cl_etat">Le lot est</label><input type="text" id="cl_etat" value="un terrain nu"></div>
+<div><label class="lbl" for="cl_surfLeve">Superficie après relevé (m²)</label><input type="number" id="cl_surfLeve" step="1"></div>
+<div><label class="lbl" for="cl_surfBatie">Superficie bâtie (m²)</label><input type="number" id="cl_surfBatie" value="0" step="1"></div>
+</div>
+<label class="lbl" for="cl_clotures">Matérialisation des limites</label><input type="text" id="cl_clotures" value="Les limites sont définies par des clôtures sur les côtés Nord, Est et Ouest.">
+<label class="lbl" for="cl_conclusion">Conclusion</label><textarea id="cl_conclusion" style="font-family:'Public Sans',system-ui,sans-serif;min-height:90px" placeholder="Rédigée automatiquement si vide"></textarea>
+<h3 class="dt-h">Photos (annexes)</h3>
+<input type="file" id="clPhotos" accept="image/*" multiple>
+<div id="clThumbs" class="row" style="margin-top:8px;flex-wrap:wrap"></div>
+<label style="display:flex;gap:8px;align-items:center;font-size:14px;margin-top:10px"><input type="checkbox" id="clPlanAnnexe" checked> Ajouter le plan de localisation en annexe</label>
+<details class="adv" style="margin-top:12px"><summary>Géomètre-expert signataire et mentions (mémorisés)</summary>
+<div class="params">
+<div><label class="lbl" for="cl_geoNom">Nom</label><input type="text" id="cl_geoNom" data-keep></div>
+<div><label class="lbl" for="cl_geoTitre">Titre</label><input type="text" id="cl_geoTitre" data-keep value="Géomètre Expert Agréé Foncier"></div>
+<div><label class="lbl" for="cl_geoAdr">Adresse</label><input type="text" id="cl_geoAdr" data-keep data-cabinet="adresse"></div>
+<div><label class="lbl" for="cl_geoTel">Téléphone</label><input type="text" id="cl_geoTel" data-keep data-cabinet="telephone"></div>
+<div><label class="lbl" for="cl_geoMail">E-mail</label><input type="text" id="cl_geoMail" data-keep data-cabinet="email"></div>
+<div><label class="lbl" for="cl_lieuSignature">Fait à</label><input type="text" id="cl_lieuSignature" data-keep data-cabinet="ville"></div>
+<div><label class="lbl" for="cl_piedCabinet">Mention en pied de page</label><input type="text" id="cl_piedCabinet" data-keep data-cabinet="nom"></div>
+</div>
+<label class="lbl" for="cl_loi">Texte de référence (début du certificat)</label><input type="text" id="cl_loi" data-keep value="la loi n° 12 du Jeudi 21 Mars 2002, particulièrement en son article 36 alinéa IV">
+</details>
+<div class="row" style="margin-top:16px"><button class="btn" type="submit">Générer le certificat (Word)</button><span id="clMsg" class="muted" style="font-size:14px"></span></div>
+</form>
+</section>
+
+<section class="card hide" id="clOut">
+<h2>Certificat généré</h2>
+<div class="row" id="clDl" style="margin-bottom:12px"></div>
+<img id="clPlanImg" alt="Plan de localisation" style="max-width:100%;border:1px solid var(--line);border-radius:12px">
+<p class="muted" style="font-size:13px;margin-top:8px">Le fichier s’ouvre dans Word : relisez-le, puis faites-le signer par le géomètre-expert.</p>
+</section>
+</div>
+
+<div id="sub-dt" class="subpanel fon">
+<section class="card" id="dtCard">
+<h2>Dossier technique de morcellement</h2>
+<p class="sub">Chargez le plan du lotissement, cliquez sur la parcelle, complétez la fiche : les 5 pièces sont générées (DOSSIER, RAPPORT, TABLEAU, RETOUR en RTF et CALQUE en DXF). Le plan reste sur cet ordinateur.</p>
+<label class="drop" id="dtDrop" for="dtFile"><strong>Choisir le plan du lotissement</strong><span class="muted">DWG ou DXF, en coordonnées réelles (WGS84 / UTM 30N) · ou glissez-le ici</span><input type="file" id="dtFile" accept=".dwg,.dxf" class="hide"></label>
+<p id="dtStatus" class="muted" style="margin:10px 0 0" role="status"></p>
+<div id="dtViewer" class="hide" style="margin-top:12px">
+<div class="row noprint" style="justify-content:space-between">
+<div class="row dt-modes" role="group" aria-label="Mode de sélection"><button type="button" class="btn small" data-mode="lot" aria-pressed="true">Choisir la parcelle</button><button type="button" class="btn small sec" data-mode="ilot" aria-pressed="false">Choisir l’îlot</button></div>
+<div class="row"><button type="button" class="btn small sec" id="dtFit">Ajuster la vue</button><button type="button" class="btn small sec" id="dtClear">Effacer la sélection</button></div>
+</div>
+<form id="dtFind" class="row dt-find" autocomplete="off" style="margin:10px 0 0;gap:8px;align-items:flex-end">
+<div><label class="lbl" for="dtFindLot" style="margin-top:0">N° du lot</label><input type="text" id="dtFindLot" placeholder="ex. 1247 ou 1401&amp;1403" style="width:190px"></div>
+<div><label class="lbl" for="dtFindIlot" style="margin-top:0">Îlot (facultatif)</label><input type="text" id="dtFindIlot" placeholder="ex. 153" style="width:120px"></div>
+<button class="btn small" type="submit">Trouver le lot</button>
+</form>
+<p class="muted" style="font-size:13px;margin:8px 0" id="dtHint">Clic : choisir la parcelle · Maj + clic : ajouter un lot voisin (fusion, ex. 1401&amp;1403) · molette ou pincement : zoom · glisser : déplacer</p>
+<div class="dt-cv"><canvas id="dtCanvas" aria-label="Plan du lotissement"></canvas><span id="dtXY" class="dt-xy"></span></div>
+<details class="adv" style="margin-top:10px"><summary>Calques du plan (<span id="dtLayCount">0</span>)</summary>
+<p class="muted" style="font-size:13px;margin:4px 0 8px">« Lots » et « Îlots » servent à trouver les contours au clic. « N° lots » et « N° îlots » servent aux numéros. Les calques affichés sont reportés sur le plan au 1/500 du calque.</p>
+<div class="tw" style="max-height:300px"><table class="preview" id="dtLayers"></table></div>
+</details>
+<div id="dtSelInfo" class="hide" style="margin-top:12px"></div>
+</div>
+</section>
+
+<section class="card hide" id="dtFormCard">
+<h2>Fiche du dossier</h2>
+<p class="sub">Les champs du cabinet sont mémorisés sur cet ordinateur. Les autres restent remplis tant que la page est ouverte : pratique pour enchaîner les lots d’un même lotissement.</p>
+<form id="dtForm" autocomplete="off">
+<h3 class="dt-h">Identification</h3>
+<div class="params">
+<div><label class="lbl" for="dt_centre">Centre</label><input type="text" id="dt_centre" placeholder="JACQUEVILLE SICOR EXTENSION1-EST"></div>
+<div><label class="lbl" for="dt_lotissement">Lotissement</label><input type="text" id="dt_lotissement"></div>
+<div><label class="lbl" for="dt_ilot">Îlot</label><input type="text" id="dt_ilot"></div>
+<div><label class="lbl" for="dt_lot">Lot(s)</label><input type="text" id="dt_lot" placeholder="1401&amp;1403"></div>
+<div><label class="lbl" for="dt_parcelle">Parcelle</label><input type="text" id="dt_parcelle"></div>
+<div><label class="lbl" for="dt_nature">Nature du dossier</label><input type="text" id="dt_nature" value="MORCELLEMENT"></div>
+<div><label class="lbl" for="dt_tf">Morcellement du TF</label><input type="text" id="dt_tf"></div>
+<div><label class="lbl" for="dt_tfNo">T.F. n°</label><input type="text" id="dt_tfNo"></div>
+<div><label class="lbl" for="dt_fusion">Fusion des TF</label><input type="text" id="dt_fusion"></div>
+<div><label class="lbl" for="dt_requisition">Réquisition</label><input type="text" id="dt_requisition"></div>
+<div><label class="lbl" for="dt_section">Section</label><input type="text" id="dt_section"></div>
+<div><label class="lbl" for="dt_noPlan">N° du plan</label><input type="text" id="dt_noPlan"></div>
+<div><label class="lbl" for="dt_livre">Livre foncier</label><input type="text" id="dt_livre"></div>
+<div><label class="lbl" for="dt_cedant">Cédant</label><input type="text" id="dt_cedant" value="ETAT-CI"></div>
+<div><label class="lbl" for="dt_bureau">Bureau du Cadastre</label><input type="text" id="dt_bureau" value="ABIDJAN"></div>
+<div><label class="lbl" for="dt_systeme">Système de coordonnées</label><input type="text" id="dt_systeme" value="WGS84"></div>
+</div>
+<label class="lbl" for="dt_demandeurs">Demandeur(s) – un par ligne</label>
+<textarea id="dt_demandeurs" style="min-height:90px;font-family:'Public Sans',system-ui,sans-serif"></textarea>
+<h3 class="dt-h">Bornage et documents de base</h3>
+<div class="params">
+<div><label class="lbl" for="dt_dateBornage">Date du bornage</label><input type="date" id="dt_dateBornage"></div>
+<div><label class="lbl" for="dt_dateConsult">Consultation des documents cadastraux</label><input type="date" id="dt_dateConsult"></div>
+<div><label class="lbl" for="dt_noDossier">N° de dossier du cabinet</label><input type="text" id="dt_noDossier" placeholder="060/06/ABJ/…"></div>
+<div><label class="lbl" for="dt_cadSection">Cadastre : n° de la section du plan</label><input type="text" id="dt_cadSection"></div>
+<div><label class="lbl" for="dt_cadDossier">Cadastre : n° du dossier</label><input type="text" id="dt_cadDossier"></div>
+<div><label class="lbl" for="dt_topoProjet">Topographie : projet</label><input type="text" id="dt_topoProjet" placeholder="néant"></div>
+<div><label class="lbl" for="dt_topoDossier">Topographie : n° du dossier</label><input type="text" id="dt_topoDossier" placeholder="néant"></div>
+<div><label class="lbl" for="dt_bnetd">BNETD : document utilisé</label><input type="text" id="dt_bnetd" placeholder="néant"></div>
+<div><label class="lbl" for="dt_cabinetDoc">Géomètre privé : document utilisé</label><input type="text" id="dt_cabinetDoc" placeholder="néant"></div>
+<div><label class="lbl" for="dt_autres">Autres documents</label><input type="text" id="dt_autres" placeholder="néant"></div>
+</div>
+<h3 class="dt-h">Bornes de la parcelle</h3>
+<p class="muted" style="font-size:13px;margin:0 0 8px">Sens horaire, B1 au sommet le plus au nord, comme les dossiers du Cadastre. Saisissez les matricules (colonne POINT du calcul retour).</p>
+<div class="row" style="margin-bottom:8px"><button type="button" class="btn small sec" id="dtRot">B1 au sommet suivant</button><button type="button" class="btn small sec" id="dtRev">Inverser le sens</button></div>
+<div class="tw"><table id="dtBornes" class="dt-tab"></table></div>
+<div id="dtCalc" class="kpis"></div>
+<h3 class="dt-h">Sommets de l’îlot (rapport du géomètre)</h3>
+<p class="muted" style="font-size:13px;margin:0 0 8px">Décochez les sommets à ne pas reporter (décrochements, points intermédiaires). Pour changer d’îlot : bouton « Choisir l’îlot » au-dessus du plan.</p>
+<div class="tw"><table id="dtIlotTab" class="dt-tab"></table></div>
+<details class="adv" style="margin-top:14px"><summary>Cabinet et signature (mémorisés)</summary>
+<div class="params">
+<div><label class="lbl" for="dt_cabinet">Levé et dressé par</label><input type="text" id="dt_cabinet" data-keep data-cabinet="nom"></div>
+<div><label class="lbl" for="dt_cabinetAdr">Adresse et téléphone</label><input type="text" id="dt_cabinetAdr" data-keep data-cabinet="adresseTel"></div>
+<div><label class="lbl" for="dt_lieu">Lieu</label><input type="text" id="dt_lieu" data-keep data-cabinet="ville"></div>
+<div><label class="lbl" for="dt_geometre">Géomètre-expert signataire</label><input type="text" id="dt_geometre" data-keep></div>
+<div><label class="lbl" for="dt_titre">Titre</label><input type="text" id="dt_titre" data-keep value="GEOMETRE-EXPERT AGREE"></div>
+<div><label class="lbl" for="dt_oge">N° OGE-CI</label><input type="text" id="dt_oge" data-keep></div>
+</div>
+</details>
+<details class="adv"><summary>Échelles du calque</summary>
+<div class="params">
+<div><label class="lbl" for="dt_ech">Plan de la parcelle</label><select id="dt_ech"><option value="">Automatique</option><option>200</option><option>250</option><option>500</option><option>1000</option><option>2000</option></select></div>
+<div><label class="lbl" for="dt_echSit">Plan de situation</label><select id="dt_echSit"><option>2000</option><option selected>5000</option><option>10000</option></select></div>
+</div>
+</details>
+<div class="row" style="margin-top:16px"><button class="btn" type="submit">Générer le dossier technique</button><span id="dtFormMsg" class="muted" style="font-size:14px"></span></div>
+</form>
+</section>
+
+<section class="card hide" id="dtOutCard">
+<h2>Dossier généré</h2>
+<p class="sub" id="dtOutSub"></p>
+<div id="dtTrace" class="row" style="gap:14px;align-items:center;margin-bottom:12px"></div>
+<div class="row" id="dtDownloads" style="margin-bottom:14px"></div>
+<div id="dtPreview" class="dt-prev"></div>
+<p class="muted" style="font-size:13px;margin-top:10px">Les RTF s’ouvrent dans Word. Le calque DXF s’ouvre dans AutoCAD (Enregistrer sous… DWG si besoin). Faites relire et signer le dossier par le géomètre-expert avant dépôt.</p>
+</section>
+
+<section class="card" id="dtRegCard">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Registre des dossiers techniques</h2>
+<p class="sub">Chaque dossier généré reçoit un numéro (DT-2026-0001) et un code secret imprimé en QR code sur toutes les pièces. Le QR code mène à la page de vérification du cabinet, qui confirme l’authenticité (sans afficher le demandeur) et compte les vérifications.</p></div>
+<button class="btn small sec" type="button" id="dtRegReload">Actualiser</button></div>
+<div class="filters"><div style="flex:2 1 280px"><label class="lbl" for="dtRegQ">Rechercher</label><input type="text" id="dtRegQ" placeholder="N°, code, lot, îlot, lotissement, demandeur…"></div></div>
+<p class="muted" id="dtRegKpi" style="font-size:13px;margin:8px 0"></p>
+<div class="tw" id="dtRegList"></div>
+</section>
+
+<section class="card">
+<h2 style="font-size:16px">Contrôles fonciers prévus</h2>
+<ul class="plan"><li>Surface calculée contre surface déclarée (ACD, lettre d’attribution, plan de lotissement)</li><li>Chevauchements et vides avec les parcelles voisines</li><li>Pièces du dossier : complètes et datées</li></ul>
+</section>
+</div>
+</div>
+
+<div class="tab-panel hide" id="panel-sig">
+<section class="card noprint">
+<h2>SIG</h2>
+<div class="subtabs" role="tablist" aria-label="SIG">
+<button type="button" role="tab" data-sub="ecad" data-grp="sig" aria-selected="true">e-cadastre</button>
+<button type="button" role="tab" data-sub="adr" data-grp="sig" aria-selected="false">Adressage</button>
+<button type="button" role="tab" data-sub="conv" data-grp="sig" aria-selected="false">Conversion DWG → SIG</button>
+</div>
+</section>
+
+<div id="sub-ecad" class="subpanel sig">
+<section class="card" id="ecList">
+<div class="row" style="justify-content:space-between"><div><h2>Cartothèque e-cadastre</h2><p class="sub" style="margin:0">Le SIG web de chaque localité du programme : parcelles, îlots, recherche d’un lot, attributs, fonds plan et satellite.</p></div><button type="button" class="btn small sec admin-only" id="ecAddLoc">+ Localité</button></div>
+<form id="ecLocForm" class="hide" style="margin-top:12px"><div class="params"><div><label class="lbl" for="ecNom">Nom</label><input type="text" id="ecNom" required></div><div><label class="lbl" for="ecRegion">Région</label><input type="text" id="ecRegion"></div><div><label class="lbl" for="ecZone">Zone UTM</label><select id="ecZone"><option value="30">30N (est de 6° O)</option><option value="29">29N (ouest de 6° O)</option></select></div><div><label class="lbl" for="ecLat">Latitude</label><input type="text" id="ecLat" placeholder="5.98"></div><div><label class="lbl" for="ecLon">Longitude</label><input type="text" id="ecLon" placeholder="-3.94"></div></div><div class="row" style="margin-top:10px"><button class="btn small" type="submit">Créer</button><button class="btn small sec" type="button" id="ecLocCancel">Annuler</button></div></form>
+<p id="ecMsg" class="muted" style="margin:10px 0 0"></p>
+<div id="ecCards" class="mods" style="margin-top:14px"></div>
+</section>
+<section class="card hide" id="ecView">
+<div class="row" style="justify-content:space-between;align-items:center"><div><button type="button" class="btn small sec" id="ecBack">← Cartothèque</button></div><h2 id="ecTitle" style="margin:0;flex:1;text-align:center"></h2><button type="button" class="btn small sec" id="ecFull">Plein écran</button></div>
+<div class="ec-wrap" id="ecWrap">
+<div id="ecMap"></div>
+<aside class="ec-side">
+<div class="ec-box"><label class="lbl" for="ecSearch" style="margin-top:0">Rechercher un lot</label><div class="row" style="gap:6px;flex-wrap:nowrap"><input type="text" id="ecSearch" placeholder="N° de lot" style="flex:1"><button type="button" class="btn small" id="ecGo">OK</button></div><p id="ecFound" class="muted" style="font-size:13px;margin:6px 0 0"></p></div>
+<div class="ec-box" id="ecStats"></div>
+<div class="ec-box"><strong style="color:var(--navy)">Couches</strong><div id="ecLayers" style="margin-top:6px"></div></div>
+<div class="ec-box"><strong style="color:var(--navy)">Ajouter des données</strong><p class="muted" style="font-size:12.5px;margin:4px 0 6px">DWG ou DXF du lotissement (parcelles et îlots reconstruits automatiquement), ou GeoJSON. Plusieurs fichiers possibles.</p><input type="file" id="ecFile" accept=".dwg,.dxf,.geojson,.json" multiple><p id="ecUp" class="muted" style="font-size:13px;margin:6px 0 0"></p></div>
+<div class="ec-box ec-leg"><span><i style="background:rgba(31,122,77,.35);border-color:#1f7a4d"></i>Parcelle</span><span><i style="background:rgba(217,139,0,.4);border-color:#d98b00"></i>Plusieurs numéros</span><span><i style="background:rgba(179,38,30,.4);border-color:#b3261e"></i>Numéro absent ou en double</span><span><i style="background:transparent;border:2px solid #0a4180"></i>Îlot</span></div>
+</aside>
+</div>
+</section>
+</div>
+
+<div id="sub-adr" class="subpanel sig hide">
+<section class="card">
+<h2>Adressage d’un plan d’assemblage</h2>
+<p class="sub">Les rues sont déduites des façades des lots, nommées depuis votre liste, puis chaque lot reçoit son numéro (pairs d’un côté, impairs de l’autre). Tout se fait sur cet ordinateur.</p>
+<div class="grid2">
+<div><label class="drop" for="adFile" id="adDrop" style="display:block"><strong style="display:block;overflow-wrap:anywhere">1. Plan d’assemblage</strong><span class="muted" style="display:block;margin-top:4px">DWG ou DXF · ou glissez-le ici</span><input type="file" id="adFile" accept=".dwg,.dxf" class="hide"></label></div>
+<div><label class="drop" for="adNoms" id="adNomsDrop" style="display:block"><strong style="display:block">2. Noms des rues</strong><span class="muted" style="display:block;margin-top:4px">Excel (.xlsx), CSV ou TXT · un nom par ligne</span><input type="file" id="adNoms" accept=".xlsx,.csv,.txt" class="hide"></label></div>
+</div>
+<p id="adStatus" class="muted" style="margin:10px 0 0" role="status"></p>
+<div class="params" style="margin-top:6px">
+<div><label class="lbl" for="adMode">Numérotation</label><select id="adMode"><option value="sequentiel">Séquentielle (1, 3, 5… / 2, 4, 6…)</option><option value="metrique">Métrique (distance depuis le début de la rue)</option></select></div>
+<div><label class="lbl" for="adPairs">Numéros pairs</label><select id="adPairs"><option value="d">À droite dans le sens de la rue</option><option value="g">À gauche</option></select></div>
+<div><label class="lbl" for="adOrdre">Attribuer les noms</label><select id="adOrdre"><option value="long">Des rues les plus longues aux plus courtes</option><option value="nord">Du nord au sud</option><option value="ouest">De l’ouest à l’est</option></select></div>
+<div><label class="lbl" for="adPrefixe">Rues sans nom de la liste</label><input type="text" id="adPrefixe" value="Rue"></div>
+</div>
+<p class="muted" style="font-size:13px;margin:6px 0 0">Les rues commencent du côté le plus proche de l’origine (par défaut le centre du plan) : <button type="button" class="btn small sec" id="adOriBtn" style="display:inline-flex;min-height:30px;padding:4px 12px">Choisir l’origine sur la carte</button> <span id="adOriInfo"></span></p>
+<div class="row" style="margin-top:12px"><button class="btn" type="button" id="adRun" disabled>Adresser le plan</button></div>
+</section>
+<section class="card hide" id="adOut">
+<h2>Plan adressé</h2>
+<div id="adKpi" class="kpis"></div>
+<div class="row" id="adDl" style="margin-bottom:10px"></div>
+<div id="adGoogleAide" class="msg hide" style="background:#e6f4fa;color:var(--ink);margin-bottom:12px"></div>
+<div class="dt-cv"><canvas id="adCanvas" style="display:block;width:100%;height:560px;touch-action:none" aria-label="Plan adressé"></canvas><span id="adXY" class="dt-xy"></span></div>
+<p class="muted" style="font-size:13px;margin:6px 0 0">Cliquez sur une rue pour la retrouver dans le tableau. Numéros <span style="color:#1f4fd1;font-weight:700">pairs</span> et <span style="color:#b84a10;font-weight:700">impairs</span>.</p>
+<h3 class="dt-h">Rues <span class="muted" style="font-weight:400;font-size:13px">— renommez une rue en tapant ou en choisissant un nom de la liste ; « Sens » inverse la numérotation</span></h3>
+<input type="text" id="adFiltre" placeholder="Filtrer les rues" style="max-width:320px;margin-bottom:8px">
+<div class="tw" style="max-height:420px"><table id="adRues" class="dt-tab"></table></div>
+<datalist id="adListe"></datalist>
+</section>
+</div>
+
+<div id="sub-conv" class="subpanel sig hide">
+<section class="card" id="sgCard">
+<h2>Conversion DWG / DXF vers SIG</h2>
+<p class="sub">Transforme un plan AutoCAD en couches SIG : parcelles et îlots reconstruits en polygones avec leurs numéros et surfaces, sommets, points levés, lignes et textes. Sorties : Shapefile, GeoJSON, KML (Google Earth) et CSV. Le plan reste sur cet ordinateur.</p>
+<label class="drop" id="sgDrop" for="sgFile" style="display:block"><strong style="display:block;overflow-wrap:anywhere">Choisir le plan AutoCAD</strong><span class="muted" style="display:block;margin-top:4px">DWG ou DXF · ou glissez-le ici</span><input type="file" id="sgFile" accept=".dwg,.dxf" class="hide"></label>
+<p id="sgStatus" class="muted" style="margin:10px 0 0" role="status"></p>
+<div id="sgSetup" class="hide">
+<div class="params" style="margin-top:8px">
+<div><label class="lbl" for="sgCrs">Système de coordonnées du plan</label><select id="sgCrs"><option value="32630">WGS 84 / UTM zone 30N (EPSG:32630)</option><option value="32629">WGS 84 / UTM zone 29N (EPSG:32629)</option><option value="0">Coordonnées locales (sans projection)</option></select></div>
+<div><label class="lbl" for="sgName">Nom des fichiers</label><input type="text" id="sgName"></div>
+</div>
+<p class="muted" style="font-size:13px;margin:6px 0 0">Côte d’Ivoire : zone 30N à l’est de 6° O (Abidjan, Yamoussoukro, Bouaké…), zone 29N à l’ouest (Man, Danané, Bin-Houyé, Odienné…).</p>
+<h3 class="dt-h">Rôle des calques</h3>
+<p class="muted" style="font-size:13px;margin:0 0 8px">Les rôles sont devinés d’après les noms des calques : corrigez-les si besoin. « Limites » sert à reconstruire les polygones, « N° » à les numéroter.</p>
+<div class="tw" style="max-height:360px"><table class="preview" id="sgLayers"></table></div>
+<div class="row" style="margin-top:12px;gap:18px">
+<label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" id="sgOnlyNum" checked> Polygones numérotés seulement (ignore voies et espaces non numérotés)</label>
+</div>
+<div class="row" style="margin-top:8px;gap:18px;font-size:14px">
+<strong style="color:var(--navy)">Formats :</strong>
+<label><input type="checkbox" class="sgFmt" value="shp" checked> Shapefile</label>
+<label><input type="checkbox" class="sgFmt" value="geojson" checked> GeoJSON</label>
+<label><input type="checkbox" class="sgFmt" value="kml" checked> KML</label>
+<label><input type="checkbox" class="sgFmt" value="csv" checked> CSV</label>
+</div>
+<div class="row" style="margin-top:14px"><button class="btn" type="button" id="sgRun">Convertir</button></div>
+</div>
+</section>
+<section class="card hide" id="sgOut">
+<h2>Résultat de la conversion</h2>
+<div id="sgKpi" class="kpis"></div>
+<div class="row" id="sgDl" style="margin-bottom:12px"></div>
+<div class="dt-cv"><canvas id="sgCanvas" aria-label="Aperçu des parcelles" style="display:block;width:100%;height:520px;touch-action:none"></canvas><span id="sgXY" class="dt-xy"></span></div>
+<p class="muted" style="font-size:13px;margin:6px 0 0"><span style="color:#1f7a4d">■</span> parcelle conforme · <span style="color:#d98b00">■</span> plusieurs numéros · <span style="color:#b3261e">■</span> numéro en double ou absent · trait bleu : îlots. Cliquez sur une parcelle pour voir ses attributs.</p>
+<p id="sgPick" class="muted" style="font-size:14px;margin:6px 0 0"></p>
+<h3 class="dt-h">Contrôle qualité</h3>
+<div id="sgRep"></div>
+</section>
+</div>
+</div>
+
+<div class="tab-panel hide" id="panel-photogrammetrie">
+<section class="card">
+<div class="row" style="justify-content:space-between;align-items:flex-start;gap:12px"><div><h2>Moteur photogrammétrique</h2>
+<p class="sub">Logiciel de calcul développé par phases. Il tourne sur le poste de calcul (Windows, carte NVIDIA) : les photos y restent ; ici, on lit ses rapports.</p></div></div>
+<div class="tw"><table class="stack"><thead><tr><th>Phase</th><th>Contenu</th><th>Commande</th><th>État</th></tr></thead><tbody>
+<tr><td>1</td><td>Importation et analyse des photographies : métadonnées (GPS, RTK, nacelle), netteté, exposition, bougé, GSD, emprises, lignes de vol, recouvrements, couverture</td><td><code>geoprisme-photo analyser DOSSIER</code></td><td><span class="pill ok">Disponible</span></td></tr>
+<tr><td>2</td><td>Points homologues : couples choisis par les emprises, ALIKED + LightGlue sur carte NVIDIA (sinon SIFT), vérification géométrique, graphe de connexion, export COLMAP</td><td><code>geoprisme-photo apparier DOSSIER</code></td><td><span class="pill ok">Disponible</span></td></tr>
+<tr><td>3</td><td>Orientations, calibration de la caméra, aérotriangulation avec les points d’appui GNSS</td><td>—</td><td><span class="pill na">À venir</span></td></tr>
+<tr><td>4</td><td>Reconstruction 3D et nuage de points dense</td><td>—</td><td><span class="pill na">À venir</span></td></tr>
+<tr><td>5</td><td>MNS, MNT, courbes de niveau et orthophotographie</td><td>—</td><td><span class="pill na">À venir</span></td></tr>
+<tr><td>6</td><td>Contrôle de précision avec des points GNSS indépendants (ISO 19157)</td><td>—</td><td><span class="pill na">À venir</span></td></tr>
+</tbody></table></div>
+<details class="adv" style="margin-top:10px"><summary>Installer le moteur sur le poste de calcul</summary>
+<ol style="margin:6px 0 0;padding-left:20px;font-size:14px;line-height:1.7">
+<li>Python 3.10 ou plus récent, puis dans le dossier du moteur : <code>pip install -e .</code></li>
+<li>Carte NVIDIA : pilote à jour, PyTorch avec CUDA (commande donnée par pytorch.org), puis <code>pip install git+https://github.com/cvg/LightGlue</code></li>
+<li>ExifTool (facultatif, recommandé) : <code>exiftool.exe</code> dans le PATH</li>
+<li>Vérifier : <code>geoprisme-photo diagnostic</code> doit afficher la carte graphique et « LightGlue : présent »</li>
+</ol>
+<p class="muted" style="font-size:13px;margin:8px 0 0">Les résultats sont écrits dans le dossier <code>geoprisme</code> à côté des photos : rapports HTML, fichiers <code>phase1_analyse.json</code> et <code>phase2_homologues.json</code>, base COLMAP.</p>
+</details>
+</section>
+
+<section class="card">
+<h2>Lire les résultats d’une mission</h2>
+<p class="sub">Déposez <strong>phase1_analyse.json</strong> et, si vous l’avez, <strong>phase2_homologues.json</strong> (dossier <code>geoprisme</code> de la mission). Les fichiers sont lus sur cet ordinateur : rien n’est envoyé.</p>
+<div class="drop" id="phDrop" tabindex="0" role="button"><strong>Choisir les fichiers du moteur</strong><br><span>phase1_analyse.json, phase2_homologues.json · ou glissez-les ici</span></div>
+<input type="file" id="phFile" accept=".json,application/json" multiple class="hide">
+<p class="muted" id="phStatus" role="status" style="font-size:13px;margin:8px 0 0"></p>
+<div id="phOut" class="hide" style="display:flex;flex-direction:column;gap:16px;margin-top:14px"></div>
+</section>
+
+<section class="card">
+<h2>Contrôle des livrables</h2>
+<p class="sub">Phase 6 du moteur, applicable aussi aux livrables d’un autre logiciel.</p>
+<ul class="plan"><li>Système de coordonnées et résolution au sol (GSD) conformes à la commande</li><li>RMSE sur des points de contrôle indépendants</li><li>Couverture complète de l’emprise, sans trou ni zone sans données</li><li>Cohérence du MNT avec des points GNSS au sol</li><li>Rapport de traitement joint, dates de vol et de traitement</li></ul>
+</section>
+</div>
+
+<div class="tab-panel hide" id="panel-copropriete">
+<section class="card">
+<h2>Étude de copropriété</h2>
+<p class="sub">Contrôle des plans de division, du tableau des surfaces et de la répartition des quotes-parts avant remise au notaire et au géomètre-expert.</p>
+<span class="soon">En préparation</span>
+<h3 style="margin:16px 0 6px;font-size:15px;color:var(--navy)">Contrôles prévus</h3>
+<ul class="plan"><li>Numérotation des lots unique et continue, sans lot oublié ni en double</li><li>Somme des surfaces des lots privatifs et des parties communes égale à la surface totale de chaque niveau</li><li>Total des quotes-parts (tantièmes ou millièmes) exactement égal à 1&nbsp;000 ou 10&nbsp;000</li><li>Quote-part de chaque lot cohérente avec sa surface et la clé de répartition retenue</li><li>Concordance entre l’état descriptif de division et les plans de niveaux (lots, surfaces, niveaux)</li><li>Plans : contours de lots fermés, sans chevauchement entre lots voisins</li><li>Règle de mesure des surfaces déclarée et appliquée partout de la même façon</li></ul>
+<p class="muted" style="font-size:14px;margin-top:14px">Pour lancer ce module, envoyez un exemple de livrable réel : il sert à régler la lecture des fichiers et les seuils.</p>
+</section>
+</div>
+</main>
+
+<script src="topo/controle-gnss.js"></script>
+<script>
+{
+  const tabs = document.querySelectorAll('.tabs a'), names = ['dossiers', 'topographie', 'foncier', 'sig', 'photogrammetrie', 'copropriete'];
+  function show() {
+    const cl = document.body.classList, ok = cl.contains('dossiers-seul') ? ['dossiers'] : cl.contains('sans-dossiers') ? names.slice(1) : names, h = location.hash.replace('#', ''), cur = ok.includes(h) ? h : ok[0];
+    tabs.forEach(a => a.setAttribute('aria-selected', a.dataset.tab === cur ? 'true' : 'false'));
+    names.forEach(n => document.getElementById('panel-' + n).classList.toggle('hide', n !== cur));
+    const act = document.querySelector('.tabs a[aria-selected=true]'); if (act) act.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
+  addEventListener('hashchange', show); addEventListener('gp-acces', show); show();
+}
+</script>
+<script>
+(function () {
+  var def = { gest: 'aff', topo: 'audit', fon: 'dt', sig: 'ecad' };
+  function show(g, k) {
+    document.querySelectorAll('.subtabs button[data-grp="' + g + '"]').forEach(function (x) { x.setAttribute('aria-selected', x.dataset.sub === k ? 'true' : 'false'); });
+    document.querySelectorAll('.subpanel.' + g).forEach(function (p) { p.classList.toggle('hide', p.id !== 'sub-' + k); });
+    try { localStorage.setItem('cge_sub_' + g, k); } catch (e) {}
+    if ((g === 'fon' && k === 'dt') || g === 'sig') dispatchEvent(new Event('resize'));
+  }
+  document.querySelectorAll('.subtabs button[data-grp]').forEach(function (x) { x.addEventListener('click', function () { show(x.dataset.grp, x.dataset.sub); }); });
+  Object.keys(def).forEach(function (g) { var k = def[g]; try { k = localStorage.getItem('cge_sub_' + g) || k; } catch (e) {} if (!document.getElementById('sub-' + k) || document.body.classList.contains('sans-' + k)) k = def[g]; show(g, k); });
+})();
+</script>
+<script src="vendor/supabase.js"></script>
+<script src="essai/base-fictive.js"></script>
+<script src="gestion.js"></script>
+<script type="module" src="reglages-metier.js"></script>
+<script type="module" src="dt/dt-ui.js"></script>
+<script type="module" src="sig/sig-ui.js"></script>
+<script type="module" src="topo/dwg-audit.js"></script>
+<script type="module" src="cl/cl-ui.js"></script>
+<script type="module" src="foncier-ogeci.js"></script>
+<script type="module" src="photo/photo-ui.js"></script>
+<script type="module" src="sig/ecad-ui.js"></script>
+<script type="module" src="sig/adr-ui.js"></script>
+<script type="module" src="gestion/planning.js"></script>
+<script type="module" src="gestion/materiel.js"></script>
+<script type="module" src="gestion/activite.js"></script>
+<script type="module" src="gestion/securite.js"></script>
+<script type="module" src="gestion/location.js"></script>
+<script type="module" src="gestion/impression.js"></script>
+<script type="module" src="gestion/facturation.js"></script>
+<script type="module" src="gestion/procedures.js"></script>
+<script type="module" src="gestion/comptabilite.js"></script>
+<script type="module" src="gestion/achats.js"></script>
+<script type="module" src="ged/ged-ui.js"></script>
+</body>
+</html>
