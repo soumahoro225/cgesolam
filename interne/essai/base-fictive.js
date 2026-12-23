@@ -150,7 +150,10 @@
     if (t === 'dossiers' && B.factures.some(function (f) { return f.dossier_id === id; })) non('cette affaire a des factures.');
     if (t === 'factures' && trouver(t, id).statut !== 'brouillon') non('une facture émise ne se supprime pas.');
     (ENFANTS[t] || []).forEach(function (e) { B[e[0]].filter(function (x) { return x[e[1]] === id; }).forEach(function (x) { effacer(e[0], x.id); }); });
-    B[t] = B[t].filter(function (x) { return x.id !== id; });
+    var x = trouver(t, id);
+    B[t] = B[t].filter(function (y) { return y.id !== id; });
+    if (t === 'devis_lignes') totaux('devis', t, 'devis_id', x.devis_id);
+    if (t === 'facture_lignes') totaux('factures', t, 'facture_id', x.facture_id);
   }
 
   // ---------- ce que voit un technicien ----------
