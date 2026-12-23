@@ -161,9 +161,16 @@ function brancherEditeur(k, x, preset) {
     const r = x && x.id ? await sb().from(T).update(v).eq('id', x.id).select().single() : await sb().from(T).insert(v).select().single();
     if (r.error) { $('faErr').textContent = 'Enregistrement refusé : ' + r.error.message; $('faSave').disabled = false; return; }
     const id = r.data.id;
-    if (x && x.id) { const d = await sb().from(TL).delete().eq(fk, id); if (d.error) { $('faErr').textContent = d.error.message; $('faSave').disabled = false; return; } }
-    const rl = await sb().from(TL).insert(lignes.map(l => Object.assign({ [fk]: id }, l)));
-    if (rl.error) { $('faErr').textContent = 'Lignes refusées : ' + rl.error.message; $('faSave').disabled = false; return; }
+    // Les nouvelles lignes d'abord, les anciennes ensuite : un échec ne fait jamais perdre les lignes déjà enregistrées.
+    const refus = m => { $('faErr').textContent = m; $('faSave').disabled = false; };
+    const av = await sb().from(TL).select('id').eq(fk, id);
+    if (av.error) { refus('Lignes non enregistrées : ' + av.error.message); return; }
+    const rl = await sb().from(TL).insert(lignes.map(l => Object.assign({ [fk]: id }, l))).select('id');
+    if (rl.error) { refus('Lignes refusées, les anciennes sont conservées : ' + rl.error.message); return; }
+    if (av.data.length) {
+      const d = await sb().from(TL).delete().in('id', av.data.map(l => l.id));
+      if (d.error) { await sb().from(TL).delete().in('id', rl.data.map(l => l.id)); refus('Lignes non remplacées, vérifiez le document avant de recommencer : ' + d.error.message); return; }
+    }
     G().toast(k === 'devis' ? 'Devis ' + r.data.numero + ' enregistré.' : 'Brouillon de facture enregistré.');
     cur = { k, id }; charger();
   });

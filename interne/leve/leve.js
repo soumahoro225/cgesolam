@@ -195,7 +195,7 @@ function avg(got) {
   const n = got.length, m = k => got.reduce((s, g) => s + (g.c[k] ?? 0), 0) / n;
   const x = m('x'), y = m('y'), z = got.every(g => g.c.z != null) ? m('z') : null;
   const sd = n > 1 ? Math.sqrt(got.reduce((s, g) => s + (g.c.x - x) ** 2 + (g.c.y - y) ** 2, 0) / (n - 1)) : 0;
-  const L = got[n - 1]; return { x, y, z, sd, q: Math.min(...got.map(g => g.q)) === 4 ? 'FIXED' : got.some(g => g.q === 5) ? 'FLOAT' : 'AUTONOME', h: L.h, v: L.v, sats: L.sats, pdop: L.pdop, rawX: got.reduce((s, g) => s + g.c.rawX, 0) / n, rawY: got.reduce((s, g) => s + g.c.rawY, 0) / n, rawZ: z == null ? null : got.reduce((s, g) => s + g.c.rawZ, 0) / n };
+  const L = got[n - 1]; return { x, y, z, sd, q: got.every(g => g.q === 4) ? 'FIXED' : got.every(g => g.q === 4 || g.q === 5) ? 'FLOAT' : 'AUTONOME', h: L.h, v: L.v, sats: L.sats, pdop: L.pdop, rawX: got.reduce((s, g) => s + g.c.rawX, 0) / n, rawY: got.reduce((s, g) => s + g.c.rawY, 0) / n, rawZ: z == null ? null : got.reduce((s, g) => s + g.c.rawZ, 0) / n };
 }
 async function measure(extra = {}) {
   if (G.q < 0) { toast('Connectez d’abord le récepteur (onglet Chantier).'); return null; }
