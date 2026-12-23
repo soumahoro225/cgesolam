@@ -107,7 +107,7 @@ function exportBtn(t) { return '<div style="margin-left:auto"><button class="btn
 function brancherExport() {
   const btn = $('cpExp'); if (!btn) return;
   btn.addEventListener('click', () => {
-    const [a, b] = periode(), cell = v => { const s = String(v == null ? '' : v); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+    const [a, b] = periode(), cell = v => { let s = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(s) && !/^[+-]?[\d\s.,]+$/.test(s)) s = "'" + s; /* Excel ne doit pas lire un nom comme une formule */ return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     let lignes, nom;
     if (btn.dataset.t === 'balance') {
       lignes = [['Compte', 'Libellé', 'Report débiteur', 'Report créditeur', 'Débit', 'Crédit', 'Solde débiteur', 'Solde créditeur']].concat(balance(a, b).map(r => [r.c, libCompte(r.c), r.ad, r.ac, r.d, r.cr, r.sd, r.sc]));

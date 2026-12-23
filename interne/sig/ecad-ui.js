@@ -106,7 +106,7 @@ function labels() {
   if (on === labelsOn && on === false) return; labelsOn = on;
   for (const lay of Object.values(E.layers)) lay.eachLayer(l => {
     if (l._genre !== 'parcelles' && l._genre !== 'ilots') return;
-    if (on && l._num && E.map.getBounds().intersects(l.getBounds())) { if (!l.getTooltip()) l.bindTooltip(String(l._genre === 'ilots' ? 'Îlot ' + l._num : l._num), { permanent: true, direction: 'center', className: 'ec-tip' }); }
+    if (on && l._num && E.map.getBounds().intersects(l.getBounds())) { if (!l.getTooltip()) l.bindTooltip(esc(l._genre === 'ilots' ? 'Îlot ' + l._num : l._num), { permanent: true, direction: 'center', className: 'ec-tip' }); }
     else if (l.getTooltip()) l.unbindTooltip();
   });
 }

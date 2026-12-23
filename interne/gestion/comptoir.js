@@ -54,6 +54,9 @@ export function imprimer(titre, corps, petit, entete) {
     + (entete != null ? entete : petit
       ? '<div class="en" style="text-align:center"><img src="' + logo() + '" alt="" style="height:44px;display:block;margin:0 auto 4px"><h1>' + esc(CAB.nom) + '</h1><small>' + esc(CAB.activite) + '</small><small>' + esc(CAB.adresse) + '</small><small>' + esc(CAB.telephone) + '</small></div>'
       : '<div class="en" style="display:flex;align-items:center;gap:14px"><img src="' + logo() + '" alt="" style="height:62px"><div><h1>' + esc(CAB.nom) + '</h1><small>' + esc(CAB.activite) + '</small><small>' + esc([CAB.adresse, CAB.telephone, CAB.email].filter(Boolean).join(' · ')) + '</small></div></div>')
-    + corps + '<script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script></body></html>');
+    + corps + '</body></html>');
   w.document.close();
+  // l'impression est lancée d'ici : la page n'accepte aucun script écrit dans le document
+  const lancer = () => setTimeout(() => { w.focus(); w.print(); }, 400);
+  if (w.document.readyState === 'complete') lancer(); else w.addEventListener('load', lancer, { once: true });
 }

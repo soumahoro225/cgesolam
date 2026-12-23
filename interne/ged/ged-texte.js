@@ -14,7 +14,8 @@ function decode(buf) { try { return new TextDecoder('utf-8', { fatal: true }).de
 async function pdf(buf, st) {
   if (!window.pdfjsLib) await charger(new URL('./vendor/pdfjs/pdf.min.js', import.meta.url).href);
   window.pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./vendor/pdfjs/pdf.worker.min.js', import.meta.url).href;
-  const doc = await window.pdfjsLib.getDocument({ data: new Uint8Array(buf) }).promise, out = [];
+  // isEvalSupported: false : un PDF piégé ne peut pas exécuter de code (CVE-2024-4367)
+  const doc = await window.pdfjsLib.getDocument({ data: new Uint8Array(buf), isEvalSupported: false }).promise, out = [];
   for (let i = 1; i <= Math.min(doc.numPages, 300); i++) {
     if (st && i % 10 === 1) st('Lecture du PDF, page ' + i + ' / ' + doc.numPages + '…');
     const c = await (await doc.getPage(i)).getTextContent(); out.push(c.items.map(t => t.str).join(' '));
