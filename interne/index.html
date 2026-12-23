@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<!-- Seuls les scripts de ce site peuvent s'exécuter. Un script écrit directement dans la page serait bloqué : le mettre dans un fichier .js. Si l'adresse de la base change dans config.js, la changer aussi ici. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' blob: data: https://dsbzcvdiuqtzxedladks.supabase.co wss://dsbzcvdiuqtzxedladks.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CGE SOLAM, espace interne</title>
 <meta name="robots" content="noindex, nofollow">
@@ -1044,31 +1046,7 @@
 </main>
 
 <script src="topo/controle-gnss.js"></script>
-<script>
-{
-  const tabs = document.querySelectorAll('.tabs a'), names = ['dossiers', 'topographie', 'foncier', 'sig', 'photogrammetrie', 'copropriete'];
-  function show() {
-    const cl = document.body.classList, ok = cl.contains('dossiers-seul') ? ['dossiers'] : cl.contains('sans-dossiers') ? names.slice(1) : names, h = location.hash.replace('#', ''), cur = ok.includes(h) ? h : ok[0];
-    tabs.forEach(a => a.setAttribute('aria-selected', a.dataset.tab === cur ? 'true' : 'false'));
-    names.forEach(n => document.getElementById('panel-' + n).classList.toggle('hide', n !== cur));
-    const act = document.querySelector('.tabs a[aria-selected=true]'); if (act) act.scrollIntoView({ block: 'nearest', inline: 'center' });
-  }
-  addEventListener('hashchange', show); addEventListener('gp-acces', show); show();
-}
-</script>
-<script>
-(function () {
-  var def = { gest: 'aff', topo: 'audit', fon: 'dt', sig: 'ecad' };
-  function show(g, k) {
-    document.querySelectorAll('.subtabs button[data-grp="' + g + '"]').forEach(function (x) { x.setAttribute('aria-selected', x.dataset.sub === k ? 'true' : 'false'); });
-    document.querySelectorAll('.subpanel.' + g).forEach(function (p) { p.classList.toggle('hide', p.id !== 'sub-' + k); });
-    try { localStorage.setItem('cge_sub_' + g, k); } catch (e) {}
-    if ((g === 'fon' && k === 'dt') || g === 'sig') dispatchEvent(new Event('resize'));
-  }
-  document.querySelectorAll('.subtabs button[data-grp]').forEach(function (x) { x.addEventListener('click', function () { show(x.dataset.grp, x.dataset.sub); }); });
-  Object.keys(def).forEach(function (g) { var k = def[g]; try { k = localStorage.getItem('cge_sub_' + g) || k; } catch (e) {} if (!document.getElementById('sub-' + k) || document.body.classList.contains('sans-' + k)) k = def[g]; show(g, k); });
-})();
-</script>
+<script src="onglets.js"></script>
 <script src="vendor/supabase.js"></script>
 <script src="essai/base-fictive.js"></script>
 <script src="gestion.js"></script>

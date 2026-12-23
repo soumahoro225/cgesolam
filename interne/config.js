@@ -1,4 +1,9 @@
 /* CGE SOLAM · réglages de l'espace interne */
+// L'espace ne s'affiche pas dans la page d'un autre site (piège au clic).
+if (window.top !== window.self) {
+  var memeSite = false; try { memeSite = window.top.location.origin === window.location.origin; } catch (e) {}
+  if (!memeSite) { document.documentElement.style.display = 'none'; throw new Error('Affichage refusé dans un autre site.'); }
+}
 window.CGE_CONFIG = {
   // Base du cabinet (Supabase). Vide : l'espace s'ouvre en mode essai, avec des données fictives gardées dans le navigateur.
   // Mettez ici l'adresse du projet et sa clé « publishable », jamais une clé secrète.

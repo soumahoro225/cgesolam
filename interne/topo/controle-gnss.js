@@ -275,7 +275,7 @@ function run() {
         if (!isFinite(qz) || Math.abs(qz) < 1e-9) { z0.push(p); defect(p.name, 'Altitude nulle dans le plan', 'terrain ' + fr(p.z, 3) + ' m · plan 0'); }
         else if (Math.abs(qz - p.z) * 1000 > T.dxf + 1e-9) { zdiff.push(p); defect(p.name, 'Altitude modifiée dans le plan', 'Δz ' + fr((qz - p.z) * 1000, 1) + ' mm'); }
       }
-      var want = cl[p.code.toUpperCase()]; if (want && q.layer.toUpperCase() !== want) { layerBad.push(p); defect(p.name, 'Calque incohérent avec le code', p.code + ' → ' + esc(q.layer) + ' (attendu ' + want + ')'); }
+      var want = cl[p.code.toUpperCase()]; if (want && q.layer.toUpperCase() !== want) { layerBad.push(p); defect(p.name, 'Calque incohérent avec le code', esc(p.code) + ' → ' + esc(q.layer) + ' (attendu ' + esc(want) + ')'); }
     });
     var added = [];
     var gRaw = new Grid(P.map(function (p) { return { x: p.e, y: p.n }; }), Math.max(T.search, 0.5));
@@ -304,8 +304,8 @@ function render(C, D, ctl, P, detail, refs, unitP) {
   var now = new Date();
   $('repSub').textContent = 'Contrôle du ' + now.toLocaleDateString('fr-FR') + ' à ' + now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) + '';
   var e = P.map(function (p) { return p.e; }), n = P.map(function (p) { return p.n; });
-  var meta = [['Dossier', $('dDossier').value || '—'], ['Client', $('dClient').value || '—'], ['Chantier', $('dChantier').value || '—'], ['Technicien', $('dTech').value || '—'], ['Contrôleur', $('dCtrl').value || '—'], ['Système de coordonnées', $('dEpsg').selectedOptions[0].text], ['Levé', esc(state.csvName) + ' · ' + P.length + ' points (' + detail.length + ' de détail, ' + (P.length - detail.length) + ' de contrôle)'], ['Emprise du levé', 'X ' + fr(Math.min.apply(null, e), 2) + ' à ' + fr(Math.max.apply(null, e), 2) + ' · Y ' + fr(Math.min.apply(null, n), 2) + ' à ' + fr(Math.max.apply(null, n), 2)], ['Plan', state.dxf ? esc(state.dxfName) : 'non fourni'], ['Unité des précisions', unitP === 100 ? 'mètres dans le fichier, converties en cm' : 'centimètres dans le fichier']];
-  $('repMeta').innerHTML = meta.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('');
+  var meta = [['Dossier', $('dDossier').value || '—'], ['Client', $('dClient').value || '—'], ['Chantier', $('dChantier').value || '—'], ['Technicien', $('dTech').value || '—'], ['Contrôleur', $('dCtrl').value || '—'], ['Système de coordonnées', $('dEpsg').selectedOptions[0].text], ['Levé', state.csvName + ' · ' + P.length + ' points (' + detail.length + ' de détail, ' + (P.length - detail.length) + ' de contrôle)'], ['Emprise du levé', 'X ' + fr(Math.min.apply(null, e), 2) + ' à ' + fr(Math.max.apply(null, e), 2) + ' · Y ' + fr(Math.min.apply(null, n), 2) + ' à ' + fr(Math.max.apply(null, n), 2)], ['Plan', state.dxf ? state.dxfName : 'non fourni'], ['Unité des précisions', unitP === 100 ? 'mètres dans le fichier, converties en cm' : 'centimètres dans le fichier']];
+  $('repMeta').innerHTML = meta.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('');
   $('tblChecks').innerHTML = '<tr><th>Contrôle</th><th>Élément · sous-élément</th><th>Mesure</th><th>Méthode</th><th>Résultat</th><th>Niveau accepté</th><th>Verdict</th></tr>' + C.map(function (c) { return '<tr><td><strong>' + c.nom + '</strong><br><span class="muted">' + c.id + (c.blq ? ' · bloquant' : '') + '</span></td><td>' + c.el + '</td><td>' + c.mes + '</td><td>' + c.meth + '</td><td>' + c.res + '</td><td>' + c.seuil + '</td><td>' + pill(c.v) + '</td></tr>'; }).join('');
   $('defSub').textContent = D.length ? D.length + ' défaut(s) à reprendre ou à justifier.' : 'Aucun défaut détecté.';
   $('tblDefects').innerHTML = D.length ? '<tr><th>Point</th><th>Contrôle</th><th>Valeur constatée</th></tr>' + D.map(function (d) { return '<tr><td><strong>' + esc(d.pt) + '</strong></td><td>' + d.ctl + '</td><td>' + d.val + '</td></tr>'; }).join('') : '';
