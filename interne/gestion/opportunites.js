@@ -1,5 +1,5 @@
 /* CGE SOLAM · Appels d'offres et prospects : dates limites, pièces à fournir, résultat */
-import { $, esc, dfr, today, fcfa, jours, opts } from './comptoir.js?v=9fdc5d668b';
+import { $, esc, dfr, today, fcfa, jours, opts } from './comptoir.js?v=12e6d611d9';
 
 const sb = () => window.gpSB, G = () => window.gpG;
 const TYPE = { appel_offres: 'Appel d’offres', prospect: 'Prospect' };
@@ -79,11 +79,11 @@ function fiche(o) {
     + champ('opMt', ao ? 'Montant de l’offre (FCFA)' : 'Montant estimé (FCFA)', o.montant, 'number')
     + champ('opContact', 'Personne à contacter', o.contact) + champ('opTel', 'Téléphone', o.telephone) + champ('opMail', 'E-mail', o.email, 'email') + champ('opCom', 'Commune', o.commune)
     + champ('opSrc', ao ? 'Où l’avis a été trouvé' : 'Origine du contact', o.source)
-    + '<div><label class="lbl" for="opResp">Responsable</label><select id="opResp"><option value="">—</option>' + G().team.filter(p => p.actif !== false || p.id === o.responsable_id).map(p => '<option value="' + esc(p.id) + '"' + (p.id === o.responsable_id ? ' selected' : '') + '>' + esc(p.nom) + '</option>').join('') + '</select></div>'
+    + '<div><label class="lbl" for="opResp">Responsable</label><select id="opResp"><option value="">—</option>' + gardee(o.responsable_id, G().team, 'Autre membre') + G().team.filter(p => p.actif !== false || p.id === o.responsable_id).map(p => '<option value="' + esc(p.id) + '"' + (p.id === o.responsable_id ? ' selected' : '') + '>' + esc(p.nom) + '</option>').join('') + '</select></div>'
     + '<div><label class="lbl" for="opStatut">Statut</label><select id="opStatut">' + opts(STATUTS[o.type], o.statut) + '</select></div></div>'
     + '<label class="lbl" for="opNotes">Notes</label><input type="text" id="opNotes" value="' + esc(o.notes) + '">'
     + '<div id="opRes"><h3 class="fmh">Résultat</h3><div class="params">' + champ('opDateRes', 'Date du résultat', o.date_resultat, 'date') + '<div id="opAttrB"><label class="lbl" for="opAttr">Attribué à</label><input type="text" id="opAttr" value="' + esc(o.attributaire) + '"></div>' + champ('opMtAttr', 'Montant attribué (FCFA)', o.montant_attribue, 'number') + champ('opMotif', 'Motif ou enseignement', o.motif)
-    + '<div id="opAffB"><label class="lbl" for="opAff">Affaire liée</label><select id="opAff"><option value="">—</option>' + G().dossiers.filter(d => d.statut !== 'annule' || d.id === o.dossier_id).map(d => '<option value="' + d.id + '"' + (d.id === o.dossier_id ? ' selected' : '') + '>' + esc(G().refTxt(d) + ' · ' + d.client_nom) + '</option>').join('') + '</select></div></div></div>'
+    + '<div id="opAffB"><label class="lbl" for="opAff">Affaire liée</label><select id="opAff"><option value="">—</option>' + gardee(o.dossier_id, G().dossiers, 'Affaire non accessible à ce compte') + G().dossiers.filter(d => d.statut !== 'annule' || d.id === o.dossier_id).map(d => '<option value="' + d.id + '"' + (d.id === o.dossier_id ? ' selected' : '') + '>' + esc(G().refTxt(d) + ' · ' + d.client_nom) + '</option>').join('') + '</select></div></div></div>'
     + '<p id="opErr" role="alert" style="color:#b3261e;font-size:14px;min-height:20px"></p><div class="row"><button class="btn" type="submit" id="opSave">Enregistrer</button>'
     + (o.id && o.statut === 'gagne' && !o.dossier_id && G().isAdmin() ? '<button class="btn sec" type="button" id="opCreer">Créer l’affaire</button>' : '')
     + (o.id ? '<button class="btn small sec" type="button" id="opDel" style="border-color:#b3261e;color:#b3261e">Supprimer</button>' : '') + '</div></fieldset></form><div id="opPieces"></div>';
@@ -99,6 +99,8 @@ function fiche(o) {
   $('opPanel').classList.remove('hide'); $('opPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
   if (!o.id) $('opObj').focus({ preventScroll: true });
 }
+// Une valeur que ce compte n'a pas le droit de lire reste dans la liste : sinon l'enregistrement l'effacerait.
+const gardee = (id, connues, texte) => id && !connues.some(x => x.id === id) ? '<option value="' + esc(id) + '" selected>' + texte + '</option>' : '';
 function fermer() { cur = null; $('opPanel').classList.add('hide'); }
 function confirmer(b, texte, oui) {
   const s = document.createElement('span'); b.disabled = true;
