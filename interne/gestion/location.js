@@ -1,5 +1,5 @@
 /* CGE SOLAM · Location de matériel : réservation, sortie, retour, caution, bon de location */
-import { $, esc, dfr, today, fcfa, jours, MODES, opts, champClient, brancherClient, clientOuCreer, imprimer } from './comptoir.js';
+import { $, esc, dfr, today, fcfa, jours, MODES, opts, champClient, brancherClient, clientOuCreer, imprimer } from './comptoir.js?v=8578f22ec9';
 
 const STAT = { reservee: ['Réservée', 'info'], en_cours: ['En cours', 'warn'], rendue: ['Rendue', 'ok'], annulee: ['Annulée', 'na'] };
 const CAUT = { aucune: 'Aucune', encaissee: 'Encaissée', rendue: 'Rendue', retenue: 'Retenue' };

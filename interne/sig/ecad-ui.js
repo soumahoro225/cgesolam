@@ -1,6 +1,7 @@
 // e-cadastre : cartothèque des localités et SIG web (Leaflet + Supabase)
-import * as D from '../dt/dt-core.js';
-import * as G from './sig-core.js';
+import * as D from '../dt/dt-core.js?v=8578f22ec9';
+import * as G from './sig-core.js?v=8578f22ec9';
+import { leaflet, fonds } from './leaflet.js?v=8578f22ec9';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -9,17 +10,6 @@ const E = { locs: [], couches: [], cur: null, map: null, layers: {}, data: {}, h
 const sb = () => window.gpSB;
 const msg = (t, w) => { const e = $('ecMsg'); e.textContent = t; e.style.color = w ? '#b3261e' : ''; };
 if (!$('ecCards')) throw new Error('panneau absent');
-
-// ------------------------------------------------------------ chargement de Leaflet
-let LL = null;
-function leaflet() {
-  if (LL) return LL;
-  LL = new Promise((ok, ko) => {
-    const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = new URL('../vendor/leaflet/leaflet.css', import.meta.url).href; document.head.appendChild(c);
-    const s = document.createElement('script'); s.src = new URL('../vendor/leaflet/leaflet.js', import.meta.url).href; s.onload = () => ok(window.L); s.onerror = () => ko(new Error('carte indisponible (pas de réseau ?)')); document.head.appendChild(s);
-  });
-  return LL;
-}
 
 // ------------------------------------------------------------ cartothèque
 async function loadList() {
@@ -55,8 +45,7 @@ async function open(id) {
   let L; try { L = await leaflet(); } catch (e) { $('ecStats').textContent = e.message; return; }
   if (!E.map) {
     E.map = L.map('ecMap', { zoomControl: true, preferCanvas: true });
-    const plan = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 20, maxNativeZoom: 19, attribution: '&copy; OpenStreetMap' });
-    const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 20, maxNativeZoom: 19, attribution: 'Imagerie &copy; Esri, Maxar, Earthstar Geographics' });
+    const { Plan: plan, Satellite: sat } = fonds(L);
     sat.addTo(E.map); E.base = { 'Satellite': sat, 'Plan': plan };
     E.ctl = L.control.layers(E.base, {}, { collapsed: true }).addTo(E.map);
     L.control.scale({ imperial: false }).addTo(E.map);

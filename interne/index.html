@@ -10,10 +10,10 @@
 <link rel="icon" type="image/svg+xml" href="images/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=Orbitron:wght@800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=8578f22ec9">
 </head>
 <body>
-<script src="config.js"></script>
+<script src="config.js?v=8578f22ec9"></script>
 <div id="gate">
 <form id="gateForm">
 <div class="logo" style="color:var(--navy)"><img src="images/logo.svg" alt=""><span><strong>CGE SOLAM</strong><small>Cabinet de géomètre-expert agréé</small></span></div>
@@ -60,7 +60,9 @@
 <button type="button" role="tab" data-fam="adm" aria-selected="false">Administration</button>
 </div>
 <div class="subtabs sous" role="tablist" aria-label="Production" data-famille="prod">
-<button type="button" role="tab" data-sub="aff" data-grp="gest" aria-selected="true">Affaires</button>
+<button type="button" role="tab" data-sub="acc" data-grp="gest" aria-selected="true">Tableau de bord</button>
+<button type="button" role="tab" data-sub="aff" data-grp="gest" aria-selected="false">Affaires</button>
+<button type="button" role="tab" data-sub="carte" data-grp="gest" aria-selected="false">Carte</button>
 <button type="button" role="tab" data-sub="plan" data-grp="gest" aria-selected="false">Planning</button>
 <button type="button" role="tab" data-sub="proc" data-grp="gest" aria-selected="false">Procédures</button>
 <button type="button" role="tab" data-sub="docs" data-grp="gest" aria-selected="false">Documents</button>
@@ -71,6 +73,7 @@
 <button type="button" role="tab" data-sub="fac" data-grp="gest" aria-selected="false" class="factu-only">Facturation</button>
 <button type="button" role="tab" data-sub="ach" data-grp="gest" aria-selected="false" class="factu-only">Achats</button>
 <button type="button" role="tab" data-sub="compta" data-grp="gest" aria-selected="false" class="factu-only">Comptabilité</button>
+<button type="button" role="tab" data-sub="renta" data-grp="gest" aria-selected="false" class="admin-only">Rentabilité</button>
 <button type="button" role="tab" data-sub="loc" data-grp="gest" aria-selected="false" class="comptoir-only">Location</button>
 <button type="button" role="tab" data-sub="imp" data-grp="gest" aria-selected="false" class="comptoir-only">Impressions</button>
 </div>
@@ -86,7 +89,67 @@
 <p class="msg lect-only" style="margin:12px 0 0">Votre compte est en lecture seule : vous pouvez consulter, mais pas modifier.</p>
 </section>
 
-<div id="sub-aff" class="subpanel gest">
+<div id="sub-acc" class="subpanel gest">
+<section class="card">
+<div class="row" style="justify-content:space-between;align-items:flex-start">
+<div><h2>Tableau de bord</h2><p class="sub" id="tbDate" style="margin:0"></p></div>
+<button class="btn small sec" type="button" id="tbMaj">Actualiser</button>
+</div>
+<div class="kpis" id="tbKpi" style="margin-bottom:0"><p class="muted">Chargement…</p></div>
+</section>
+<section class="card" id="tbIvC">
+<div class="row tb-h"><h2>Interventions du jour</h2><button class="lien" type="button" id="tbPlan">Voir le planning</button></div>
+<div class="tw" id="tbIv"></div>
+</section>
+<section class="card" id="tbReC">
+<div class="row tb-h"><h2>Affaires en retard</h2><button class="lien" type="button" id="tbAff">Voir les affaires</button></div>
+<div class="tw" id="tbRe"></div>
+</section>
+<section class="card factu-only" id="tbImC">
+<div class="row tb-h"><h2>Impayés</h2><button class="lien" type="button" id="tbFac">Relancer les clients</button></div>
+<div class="tw" id="tbIm"></div>
+</section>
+<section class="card" id="tbEtC">
+<div class="row tb-h"><h2>Étalonnages à prévoir</h2><button class="lien" type="button" id="tbMat">Voir le matériel</button></div>
+<div class="tw" id="tbEt"></div>
+</section>
+</div>
+
+<div id="sub-carte" class="subpanel gest hide">
+<section class="card">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Carte des affaires</h2><p class="sub" style="margin:0">Cliquez sur un statut pour l’afficher ou le masquer.</p></div><span class="muted" id="caNb" role="status"></span></div>
+<div class="row ca-legs" id="caLeg" role="group" aria-label="Statuts affichés"></div>
+<div class="gd-acts hide" id="caPose"><p id="caPoseT" role="status" style="margin:0;flex:3 1 300px"></p><button class="btn small" type="button" id="caOk" disabled>Enregistrer la position</button><button class="btn small sec" type="button" id="caNon">Annuler</button></div>
+<p class="msg hide" id="caMsg"></p>
+<div id="caMap" role="region" aria-label="Carte des affaires"></div>
+</section>
+<section class="card hide" id="caSansC">
+<h2>Positions à compléter</h2><p class="sub">Une affaire se place avec des coordonnées (5.3481, -3.9235, degrés-minutes-secondes, ou UTM avec la zone, par exemple « 30N 404000 592000 ») ou avec un lien qui les contient. Les liens courts (maps.app.goo.gl) ne les contiennent pas.</p>
+<div class="tw" id="caSans"></div>
+</section>
+</div>
+
+<div id="sub-renta" class="subpanel gest hide">
+<section class="card">
+<h2>Rentabilité par affaire</h2><p class="sub">Marge = facturé hors taxes, avoirs déduits, moins le temps passé, les achats et les dépenses des feuilles d’activité. Un achat dont la TVA n’est pas récupérable compte TTC. Un même achat saisi à la fois dans Achats et dans une feuille d’activité serait compté deux fois.</p>
+<p class="msg hide" id="reAlerte" role="status"></p>
+<div class="kpis" id="reKpi"></div>
+<div class="filters">
+<div><label class="lbl" for="reQ">Rechercher</label><input type="text" id="reQ" placeholder="Référence, client, objet…"></div>
+<div><label class="lbl" for="reS">Affaires</label><select id="reS"><option value="">Toutes</option><option value="encours">En cours</option><option value="livre">Livrées</option></select></div>
+<div><label class="lbl" for="reT">Trier par</label><select id="reT"><option value="bas">Marge la plus faible</option><option value="haut">Marge la plus forte</option><option value="facture">Montant facturé</option></select></div>
+</div>
+<label class="task" style="border:0;padding:10px 0 0"><input type="checkbox" id="reVal"> <span>Feuilles d’activité validées seulement</span></label>
+<div class="tw" id="reList" style="margin-top:12px"><p class="muted">Chargement…</p></div>
+<p class="muted" id="reHors" style="margin:12px 0 0"></p>
+</section>
+<section class="card">
+<h2>Coût horaire des agents</h2><p class="sub">Salaire et charges du mois, divisés par les heures travaillées dans le mois. Visible par la direction seulement. Un changement s’applique à toutes les affaires, y compris passées.</p>
+<div id="reCouts"></div>
+</section>
+</div>
+
+<div id="sub-aff" class="subpanel gest hide">
 <section class="card" id="ivCard">
 <div class="row" style="justify-content:space-between"><h2 style="font-size:18px;margin:0" id="ivTitle">Interventions à venir</h2><span class="muted" id="ivCount"></span></div>
 <div class="tw" id="ivList" style="margin-top:10px"><p class="muted">Chargement…</p></div>
@@ -1076,32 +1139,35 @@
 </div>
 </main>
 
-<script src="topo/controle-gnss.js"></script>
-<script src="onglets.js"></script>
+<script src="topo/controle-gnss.js?v=8578f22ec9"></script>
+<script src="onglets.js?v=8578f22ec9"></script>
 <script src="vendor/supabase.js"></script>
-<script src="essai/base-fictive.js"></script>
-<script src="gestion.js"></script>
-<script type="module" src="reglages-metier.js"></script>
-<script type="module" src="dt/dt-ui.js"></script>
-<script type="module" src="sig/sig-ui.js"></script>
-<script type="module" src="topo/dwg-audit.js"></script>
-<script type="module" src="cl/cl-ui.js"></script>
-<script type="module" src="foncier-ogeci.js"></script>
-<script type="module" src="photo/photo-ui.js"></script>
-<script type="module" src="sig/ecad-ui.js"></script>
-<script type="module" src="sig/adr-ui.js"></script>
-<script type="module" src="gestion/planning.js"></script>
-<script type="module" src="gestion/materiel.js"></script>
-<script type="module" src="gestion/activite.js"></script>
-<script type="module" src="gestion/securite.js"></script>
-<script type="module" src="gestion/location.js"></script>
-<script type="module" src="gestion/impression.js"></script>
-<script type="module" src="gestion/facturation.js"></script>
-<script type="module" src="gestion/procedures.js"></script>
-<script type="module" src="gestion/comptabilite.js"></script>
-<script type="module" src="gestion/achats.js"></script>
-<script type="module" src="gestion/opportunites.js"></script>
-<script type="module" src="ged/ged-ui.js"></script>
-<script type="module" src="gestion/suivi.js"></script>
+<script src="essai/base-fictive.js?v=8578f22ec9"></script>
+<script src="gestion.js?v=8578f22ec9"></script>
+<script type="module" src="reglages-metier.js?v=8578f22ec9"></script>
+<script type="module" src="dt/dt-ui.js?v=8578f22ec9"></script>
+<script type="module" src="sig/sig-ui.js?v=8578f22ec9"></script>
+<script type="module" src="topo/dwg-audit.js?v=8578f22ec9"></script>
+<script type="module" src="cl/cl-ui.js?v=8578f22ec9"></script>
+<script type="module" src="foncier-ogeci.js?v=8578f22ec9"></script>
+<script type="module" src="photo/photo-ui.js?v=8578f22ec9"></script>
+<script type="module" src="sig/ecad-ui.js?v=8578f22ec9"></script>
+<script type="module" src="sig/adr-ui.js?v=8578f22ec9"></script>
+<script type="module" src="gestion/planning.js?v=8578f22ec9"></script>
+<script type="module" src="gestion/materiel.js?v=8578f22ec9"></script>
+<script type="module" src="gestion/activite.js?v=8578f22ec9"></script>
+<script type="module" src="gestion/securite.js?v=8578f22ec9"></script>
+<script type="module" src="gestion/location.js?v=8578f22ec9"></script>
+<script type="module" src="gestion/impression.js?v=8578f22ec9"></script>
+<script type="module" src="gestion/facturation.js?v=8578f22ec9"></script>
+<script type="module" src="gestion/procedures.js?v=8578f22ec9"></script>
+<script type="module" src="gestion/comptabilite.js?v=8578f22ec9"></script>
+<script type="module" src="gestion/achats.js?v=8578f22ec9"></script>
+<script type="module" src="gestion/accueil.js?v=8578f22ec9"></script>
+<script type="module" src="gestion/carte.js?v=8578f22ec9"></script>
+<script type="module" src="gestion/rentabilite.js?v=8578f22ec9"></script>
+<script type="module" src="gestion/opportunites.js?v=8578f22ec9"></script>
+<script type="module" src="ged/ged-ui.js?v=8578f22ec9"></script>
+<script type="module" src="gestion/suivi.js?v=8578f22ec9"></script>
 </body>
 </html>
