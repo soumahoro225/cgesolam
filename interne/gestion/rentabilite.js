@@ -1,7 +1,7 @@
 /* CGE SOLAM · Rentabilité par affaire et coût horaire des agents (direction seulement) */
-import { $, esc, fcfa } from './comptoir.js?v=12e6d611d9';
-import { rentabilite } from './calculs.js?v=12e6d611d9';
-import { aLOuverture, tout, brancherAffaires } from './onglet.js?v=12e6d611d9';
+import { $, esc, fcfa } from './comptoir.js?v=fc6f3cf63d';
+import { rentabilite } from './calculs.js?v=fc6f3cf63d';
+import { aLOuverture, tout, brancherAffaires } from './onglet.js?v=fc6f3cf63d';
 
 const G = () => window.gpG;
 const h2 = n => (Math.round(n * 100) / 100).toLocaleString('fr-FR') + ' h';
