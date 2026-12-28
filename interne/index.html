@@ -67,6 +67,7 @@
 </div>
 <div class="subtabs sous hide" role="tablist" aria-label="Commercial et finances" data-famille="com">
 <button type="button" role="tab" data-sub="cli" data-grp="gest" aria-selected="false" class="admin-only">Clients</button>
+<button type="button" role="tab" data-sub="opp" data-grp="gest" aria-selected="false" class="factu-only">Appels d’offres et prospects</button>
 <button type="button" role="tab" data-sub="fac" data-grp="gest" aria-selected="false" class="factu-only">Facturation</button>
 <button type="button" role="tab" data-sub="ach" data-grp="gest" aria-selected="false" class="factu-only">Achats</button>
 <button type="button" role="tab" data-sub="compta" data-grp="gest" aria-selected="false" class="factu-only">Comptabilité</button>
@@ -322,6 +323,22 @@
 <section class="card hide" id="faPanel">
 <div class="row" style="justify-content:space-between;align-items:flex-start"><h2 id="faTitle" style="margin:0"></h2><button class="btn small sec" type="button" id="faClose">Fermer</button></div>
 <div id="faBody" style="margin-top:12px"></div>
+</section>
+</div>
+
+<div id="sub-opp" class="subpanel gest hide">
+<section class="card">
+<div class="row" style="justify-content:space-between;align-items:flex-start">
+<div><h2>Appels d’offres et prospects</h2><p class="sub">Dates limites de dépôt et relances, pièces à fournir, puis résultat. Les échéances les plus proches sont en haut.</p></div>
+<div class="row"><button class="btn sec" type="button" id="opNewPr">+ Prospect</button><button class="btn" type="button" id="opNewAo">+ Appel d’offres</button></div>
+</div>
+<div class="kpis" id="opKpi"></div>
+<div class="filters"><div><label class="lbl" for="opQ">Rechercher</label><input type="text" id="opQ" placeholder="N°, objet, organisme, référence…"></div><div><label class="lbl" for="opT">Type</label><select id="opT"><option value="">Tous</option><option value="appel_offres">Appels d’offres</option><option value="prospect">Prospects</option></select></div><div><label class="lbl" for="opF">Afficher</label><select id="opF"><option value="encours">En cours</option><option value="proches">Échéances proches ou dépassées</option><option value="gagne">Gagnés</option><option value="perdu">Perdus</option><option value="abandonne">Abandonnés</option><option value="">Tous</option></select></div></div>
+<div class="tw" id="opList" style="margin-top:12px"></div>
+</section>
+<section class="card hide" id="opPanel">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><h2 id="opTitle" style="margin:0"></h2><button class="btn small sec" type="button" id="opClose">Fermer</button></div>
+<div id="opBody" style="margin-top:12px"></div>
 </section>
 </div>
 
@@ -1081,6 +1098,7 @@
 <script type="module" src="gestion/procedures.js"></script>
 <script type="module" src="gestion/comptabilite.js"></script>
 <script type="module" src="gestion/achats.js"></script>
+<script type="module" src="gestion/opportunites.js"></script>
 <script type="module" src="ged/ged-ui.js"></script>
 </body>
 </html>
