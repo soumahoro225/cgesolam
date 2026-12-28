@@ -5,9 +5,9 @@
   'use strict';
   if (window.CGE_CONFIG.base.url) return;
 
-  var CLE = 'cge_essai_3', SESSION = 'cge_essai_compte', $ = function (id) { return document.getElementById(id); };
+  var CLE = 'cge_essai_4', SESSION = 'cge_essai_compte', $ = function (id) { return document.getElementById(id); };
   var COMPTOIR = ['locations', 'location_lignes', 'impressions', 'impression_lignes', 'tarifs_impression'];
-  var FACTURATION = ['devis', 'devis_lignes', 'factures', 'facture_lignes', 'paiements', 'relances', 'achats', 'achat_paiements', 'fournisseurs', 'categories_achat', 'comptes', 'ecritures', 'ecriture_lignes'];
+  var FACTURATION = ['devis', 'devis_lignes', 'factures', 'facture_lignes', 'paiements', 'relances', 'achats', 'achat_paiements', 'fournisseurs', 'categories_achat', 'comptes', 'ecritures', 'ecriture_lignes', 'opportunites', 'opportunite_pieces'];
   var ADMIN_SEUL = ['materiel', 'profils', 'parametres', 'procedure_modeles', 'alertes', 'absences', 'dossiers', 'clients', 'intervention_materiel', 'tarifs_impression', 'categories_achat', 'comptes'];
   var CLES = { parametres: ['cle'], tarifs_impression: ['format', 'couleur', 'support'] };
   var fichiers = {}, B = null, compte = null;
@@ -60,6 +60,8 @@
     fournisseurs: function () { return { numero: 'FO-' + String(suivant('fournisseurs')).padStart(4, '0'), contact: '', telephone: '', email: '', adresse: '', ncc: '', categorie: null, notes: '' }; },
     achats: function (v) { return { numero: numero('achats', 'ACH'), statut: 'a_payer', paye: 0, total_ttc: v.total_ht + v.total_tva, ref_fournisseur: '', objet: '', notes: '', dossier_id: null, justificatif: null, justificatif_nom: '' }; },
     achat_paiements: function () { return { date_paiement: jour(0), reference: '' }; },
+    opportunites: function () { return { numero: 'OPP-' + String(suivant('opportunites')).padStart(4, '0'), type: 'appel_offres', statut: 'a_etudier', client_id: null, contact: '', telephone: '', email: '', commune: '', reference: '', source: '', lieu_depot: '', echeance: null, heure_limite: null, montant: null, responsable_id: null, date_resultat: null, attributaire: '', montant_attribue: null, motif: '', dossier_id: null, notes: '' }; },
+    opportunite_pieces: function () { return { ordre: 0, prete: false, prete_le: null }; },
     pointages: function () { return { statut: 'brouillon', remarque_agent: '', remarque_admin: '', soumis_le: null, valide_le: null }; }
   };
   function totaux(t, tl, fk, id) {
@@ -129,6 +131,7 @@
     if (t === 'paiements') { var f = trouver('factures', v.facture_id); if (v.montant > f.total_ttc - f.paye) non('le montant dépasse le reste à payer.'); }
     if (t === 'pointages' && avant && v.statut !== avant.statut) { if (v.statut === 'soumis') v.soumis_le = heure(0); if (v.statut === 'valide') { if (!estAdmin()) non('réservé à la direction.'); v.valide_le = heure(0); } }
     if (t === 'documents') v.modifie_le = heure(0);
+    if (t === 'opportunites') v.date_resultat = ['gagne', 'perdu', 'abandonne'].indexOf(v.statut) >= 0 ? v.date_resultat || jour(0) : null;
     if (!estAdmin()) {
       if (t === 'documents' && avant && avant.verrouille && !v.verrouille) non('seule la direction déverrouille un document.');
       if (t === 'documents' && avant && v.etat === 'valide' && avant.etat !== 'valide') non('seule la direction valide un document.');
@@ -145,7 +148,7 @@
     if (t === 'document_versions') { var d = trouver('documents', v.document_id); d.version = v.version; d.verrouille = true; d.modifie_le = heure(0); if (v.version > 1) d.etat = 'nouvelle_version'; }
     ecrituresDe(t, v, avant);
   }
-  var ENFANTS = { dossiers: [['taches', 'dossier_id'], ['journal', 'dossier_id'], ['interventions', 'dossier_id'], ['documents', 'dossier_id'], ['procedures', 'dossier_id']], interventions: [['intervention_materiel', 'intervention_id']], documents: [['document_versions', 'document_id']], devis: [['devis_lignes', 'devis_id']], factures: [['facture_lignes', 'facture_id']], procedures: [['procedure_etapes', 'procedure_id'], ['procedure_pieces', 'procedure_id']], pointages: [['pointage_temps', 'pointage_id'], ['pointage_depenses', 'pointage_id']] };
+  var ENFANTS = { opportunites: [['opportunite_pieces', 'opportunite_id']], dossiers: [['taches', 'dossier_id'], ['journal', 'dossier_id'], ['interventions', 'dossier_id'], ['documents', 'dossier_id'], ['procedures', 'dossier_id']], interventions: [['intervention_materiel', 'intervention_id']], documents: [['document_versions', 'document_id']], devis: [['devis_lignes', 'devis_id']], factures: [['facture_lignes', 'facture_id']], procedures: [['procedure_etapes', 'procedure_id'], ['procedure_pieces', 'procedure_id']], pointages: [['pointage_temps', 'pointage_id'], ['pointage_depenses', 'pointage_id']] };
   function effacer(t, id) {
     if (t === 'dossiers' && B.factures.some(function (f) { return f.dossier_id === id; })) non('cette affaire a des factures.');
     if (t === 'factures' && trouver(t, id).statut !== 'brouillon') non('une facture émise ne se supprime pas.');
@@ -411,6 +414,11 @@
     var ac = ajout('achats', { fournisseur_id: fo[0].id, date_achat: jour(-2), echeance: jour(-2), categorie: 'carburant', dossier_id: d1.id, objet: 'Carburant de mission (montant fictif)', total_ht: 40000, tva_taux: 18, total_tva: 7200, tva_deductible: true });
     ajout('achat_paiements', { achat_id: ac.id, montant: 47200, mode: 'especes' });
     ajout('achats', { fournisseur_id: fo[1].id, date_achat: jour(-1), echeance: jour(20), categorie: 'bornes', dossier_id: d3.id, objet: '50 bornes (montant fictif)', total_ht: 150000, tva_taux: 18, total_tva: 27000, tva_deductible: true });
+    var op = ajout('opportunites', [
+      { objet: 'Levé topographique d’une voie communale (exemple)', organisme: c[2].nom, client_id: c[2].id, commune: c[2].commune, reference: 'AO-FICTIF-01', source: 'Journal (exemple)', lieu_depot: 'Service fictif', echeance: jour(5), heure_limite: '10:00', montant: 4500000, statut: 'preparation', responsable_id: D }]);
+    ajout('opportunites', { type: 'prospect', objet: 'Bornage de dix lots (exemple)', organisme: 'Promoteur Exemple', telephone: '00 00 00 00 05', commune: 'Bingerville', source: 'Recommandation (exemple)', echeance: jour(-2), montant: 1500000, statut: 'preparation', responsable_id: D });
+    ajout('opportunites', { objet: 'Plan de lotissement (exemple)', organisme: 'Commune Démonstration', reference: 'AO-FICTIF-02', echeance: jour(-30), montant: 3200000, statut: 'perdu', date_resultat: jour(-10), attributaire: 'Cabinet Exemple', montant_attribue: 2900000, motif: 'Offre moins-disante (exemple)' });
+    ajout('opportunite_pieces', ['Registre du commerce', 'Attestation de régularité fiscale', 'Offre technique', 'Offre financière'].map(function (l, i) { return { opportunite_id: op[0].id, libelle: l, ordre: i, prete: i < 2, prete_le: i < 2 ? jour(-1) : null }; }));
     [[d1, 'Affaire créée en projet (exemple).'], [d2, 'Levé terminé, plan en cours de dessin (exemple).'], [d3, 'Implantation programmée avec la commune (exemple).']].forEach(function (x) { ajout('journal', { dossier_id: x[0].id, message: x[1] }); });
     var pf = planFictif(), lieu = 'Lotissement fictif';
     B.parcelles = pf.lots.map(function (l, i) { return { id: crypto.randomUUID(), import_id: null, geometry: l.geometry, reference: 'DÉMO-I' + l.ilot + '-L' + l.lot, ilot: l.ilot, lot: l.lot, localite: lieu, surface: l.surface, statut: ['Bornée', 'Validée', 'En étude'][i % 3], occupation: 'Habitation (exemple)', operation: 'Exemple', approuve: i % 3 === 1 ? 'OUI' : 'NON' }; });
@@ -430,5 +438,5 @@
   ['gUser', 'gPass', 'gBtn', 'gForgot'].forEach(function (id) { var e = $(id), l = document.querySelector('label[for=' + id + ']'); e.classList.add('hide'); if (l) l.classList.add('hide'); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-essai]'), function (b) { b.addEventListener('click', function () { $('gUser').value = b.dataset.essai; $('gPass').value = 'essai'; $('gateForm').requestSubmit(); }); });
   $('btnPwd').classList.add('hide');
-  $('essaiRaz').addEventListener('click', function () { try { localStorage.removeItem(CLE); localStorage.removeItem('cge_essai_2'); } catch (e) { /* rien */ } auth.signOut().then(function () { location.reload(); }); });
+  $('essaiRaz').addEventListener('click', function () { try { localStorage.removeItem(CLE); localStorage.removeItem('cge_essai_3'); } catch (e) { /* rien */ } auth.signOut().then(function () { location.reload(); }); });
 })();
