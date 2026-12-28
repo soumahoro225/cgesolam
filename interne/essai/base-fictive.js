@@ -8,7 +8,7 @@
   var CLE = 'cge_essai_4', SESSION = 'cge_essai_compte', $ = function (id) { return document.getElementById(id); };
   var COMPTOIR = ['locations', 'location_lignes', 'impressions', 'impression_lignes', 'tarifs_impression'];
   var FACTURATION = ['devis', 'devis_lignes', 'factures', 'facture_lignes', 'paiements', 'relances', 'achats', 'achat_paiements', 'fournisseurs', 'categories_achat', 'comptes', 'ecritures', 'ecriture_lignes', 'opportunites', 'opportunite_pieces'];
-  var ADMIN_SEUL = ['materiel', 'profils', 'parametres', 'procedure_modeles', 'alertes', 'absences', 'dossiers', 'clients', 'intervention_materiel', 'tarifs_impression', 'categories_achat', 'comptes'];
+  var ADMIN_SEUL = ['suivi_liens', 'suivi_documents', 'materiel', 'profils', 'parametres', 'procedure_modeles', 'alertes', 'absences', 'dossiers', 'clients', 'intervention_materiel', 'tarifs_impression', 'categories_achat', 'comptes'];
   var CLES = { parametres: ['cle'], tarifs_impression: ['format', 'couleur', 'support'] };
   var fichiers = {}, B = null, compte = null;
 
@@ -35,6 +35,7 @@
   function codeVerification() { var a = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ', c = ''; crypto.getRandomValues(new Uint8Array(8)).forEach(function (n) { c += a[n % 32]; }); return c.slice(0, 4) + '-' + c.slice(4); }
   var DEFAUT = {
     dt_registre: function () { return { numero: 'DT-' + jour(0).slice(0, 4) + '-' + String(suivant('dt_registre')).padStart(4, '0'), code: codeVerification(), genere_le: heure(0), genere_par: compte.id, annule_le: null, motif_annulation: null, nb_verifications: 0 }; },
+    suivi_liens: function () { return { empreinte: null, expire_le: null, message: '', montrer_demarches: false, nb_visites: 0, derniere_visite: null }; },
     ecad_localites: uuid,
     ecad_couches: uuid,
     donnees_experts: function () { return { id: crypto.randomUUID(), depose_par: compte.id, depose_le: heure(0), nb_telechargements: 0 }; },
@@ -148,7 +149,7 @@
     if (t === 'document_versions') { var d = trouver('documents', v.document_id); d.version = v.version; d.verrouille = true; d.modifie_le = heure(0); if (v.version > 1) d.etat = 'nouvelle_version'; }
     ecrituresDe(t, v, avant);
   }
-  var ENFANTS = { opportunites: [['opportunite_pieces', 'opportunite_id']], dossiers: [['taches', 'dossier_id'], ['journal', 'dossier_id'], ['interventions', 'dossier_id'], ['documents', 'dossier_id'], ['procedures', 'dossier_id']], interventions: [['intervention_materiel', 'intervention_id']], documents: [['document_versions', 'document_id']], devis: [['devis_lignes', 'devis_id']], factures: [['facture_lignes', 'facture_id']], procedures: [['procedure_etapes', 'procedure_id'], ['procedure_pieces', 'procedure_id']], pointages: [['pointage_temps', 'pointage_id'], ['pointage_depenses', 'pointage_id']] };
+  var ENFANTS = { opportunites: [['opportunite_pieces', 'opportunite_id']], dossiers: [['suivi_liens', 'dossier_id'], ['taches', 'dossier_id'], ['journal', 'dossier_id'], ['interventions', 'dossier_id'], ['documents', 'dossier_id'], ['procedures', 'dossier_id']], interventions: [['intervention_materiel', 'intervention_id']], documents: [['suivi_documents', 'document_id'], ['document_versions', 'document_id']], devis: [['devis_lignes', 'devis_id']], factures: [['facture_lignes', 'facture_id']], procedures: [['procedure_etapes', 'procedure_id'], ['procedure_pieces', 'procedure_id']], pointages: [['pointage_temps', 'pointage_id'], ['pointage_depenses', 'pointage_id']] };
   function effacer(t, id) {
     if (t === 'dossiers' && B.factures.some(function (f) { return f.dossier_id === id; })) non('cette affaire a des factures.');
     if (t === 'factures' && trouver(t, id).statut !== 'brouillon') non('une facture émise ne se supprime pas.');
@@ -179,7 +180,7 @@
     if (t === 'pointage_temps' || t === 'pointage_depenses') return par('pointage_id', ids('pointages'));
     if (FACTURATION.indexOf(t) >= 0) return compte && compte.acces_facturation ? rows : [];
     if (COMPTOIR.indexOf(t) >= 0) return compte && compte.acces_comptoir ? rows : [];
-    if (t === 'connexions' || t === 'alertes') return [];
+    if (['connexions', 'alertes', 'suivi_liens', 'suivi_documents'].indexOf(t) >= 0) return [];
     return rows;
   }
 
@@ -293,6 +294,14 @@
       var c8 = p.p_code.toUpperCase().replace(/[^0-9A-Z]/g, ''), dt = B.dt_registre.filter(function (x) { return x.code.replace('-', '') === c8; })[0];
       if (dt) { dt.nb_verifications++; garder(); data = [Object.assign({}, dt, { annule: !!dt.annule_le, demandeurs: undefined })]; } else data = [];
     }
+    if (nom === 'suivi_creer' || nom === 'suivi_fermer') {
+      if (!estAdmin()) return Promise.resolve({ data: null, error: { message: 'réservé à la direction.' } });
+      var ls = B.suivi_liens.filter(function (x) { return x.dossier_id === p.p_dossier; })[0];
+      if (!ls) B.suivi_liens.push(ls = Object.assign({ id: suivant('suivi_liens'), dossier_id: p.p_dossier }, DEFAUT.suivi_liens()));
+      // L'essai garde le code tel quel ; la vraie base n'en garde que l'empreinte.
+      data = nom === 'suivi_creer' ? (crypto.randomUUID() + crypto.randomUUID()).replace(/-/g, '') : null;
+      Object.assign(ls, { empreinte: data, expire_le: data && jour(p.p_jours), nb_visites: 0, derniere_visite: null }); garder();
+    }
     if (nom === 'saisir_ecriture') {
       var inconnu = p.p_lignes.filter(function (l) { return !B.comptes.some(function (c) { return c.numero === l.compte; }); })[0];
       if (!compte || !(estAdmin() || compte.acces_facturation)) return Promise.resolve({ data: null, error: { message: 'réservé à la facturation.' } });
@@ -307,6 +316,27 @@
       });
     }
     return Promise.resolve({ data: data, error: null });
+  }
+  // Même réponse que base/suivi.sql : ce que voit le client avec son lien.
+  function suivi(b) {
+    var l = B.suivi_liens.filter(function (x) { return b.jeton && x.empreinte === b.jeton && x.expire_le >= jour(0); })[0], d = l && trouver('dossiers', l.dossier_id);
+    if (!d) return Promise.resolve({ etat: 'inconnu' });
+    var ds = B.suivi_documents.map(function (s) { return { o: trouver('documents', s.document_id), v: trouver('document_versions', s.version_id) }; }).filter(function (x) { return x.o && x.v && x.o.dossier_id === d.id && !x.o.archive_le; });
+    if (b.document !== undefined) {
+      var f = ds.filter(function (x) { return x.o.id === b.document; })[0];
+      return f ? stockage().createSignedUrl(f.v.chemin).then(function (r) { return r.error ? { erreur: r.error.message } : { etat: 'ouvert', url: r.data.signedUrl }; }) : Promise.resolve({ etat: 'inconnu' });
+    }
+    l.nb_visites++; l.derniere_visite = heure(0); garder();
+    return Promise.resolve({ etat: 'ouvert', suivi: {
+      reference: d.numero || 'Demande n° ' + d.id, prestation: d.prestation, objet: d.objet, lieu: [d.commune, d.quartier].filter(Boolean).join(', '), statut: d.statut,
+      ouverte_le: d.date_ouverture || jour(0), prevue_le: d.date_prevue, message: l.message, expire_le: l.expire_le,
+      demarches: !l.montrer_demarches ? [] : B.procedures.filter(function (p) { return p.dossier_id === d.id && p.statut !== 'abandonnee'; }).map(function (p) {
+        return { titre: p.titre, administration: p.administration, statut: p.statut,
+          etapes: B.procedure_etapes.filter(function (e) { return e.procedure_id === p.id; }).sort(function (x, y) { return x.ordre - y.ordre; }).map(function (e) { return { libelle: e.libelle, faite_le: e.date_faite }; }),
+          pieces: B.procedure_pieces.filter(function (x) { return x.procedure_id === p.id; }).map(function (x) { return { libelle: x.libelle, recue: x.recue }; }) };
+      }),
+      documents: ds.map(function (x) { return { id: x.o.id, titre: x.o.titre, fichier: x.v.nom_fichier, taille: x.v.taille, depose_le: x.v.cree_le }; })
+    } });
   }
   function equipe(b) {
     if (!estAdmin()) return { erreur: 'Réservé à la direction.' };
@@ -354,7 +384,7 @@
     var D = 'essai-direction', T = 'essai-technicien', C = 'essai-cartographe';
     var profil = function (id, nom, ini, email, role, plus) { return Object.assign({ id: id, nom: nom, initiales: ini, email: email, role: role, actif: true, acces_dossiers: true, acces_archives: false, acces_comptoir: false, acces_facturation: false, outils_metier: true, lecture_seule: false }, plus); };
     B = {};
-    ['dt_registre', 'ecad_localites', 'ecad_couches', 'donnees_experts', 'spatial_imports', 'parcelles', 'ilots', 'profiles', 'clients', 'dossiers', 'taches', 'journal', 'interventions', 'materiel', 'intervention_materiel', 'absences', 'documents', 'document_versions', 'pointages', 'pointage_temps', 'pointage_depenses', 'devis', 'devis_lignes', 'factures', 'facture_lignes', 'paiements', 'relances', 'procedure_modeles', 'procedures', 'procedure_etapes', 'procedure_pieces', 'connexions', 'alertes', 'parametres'].concat(COMPTOIR, FACTURATION.slice(6)).forEach(function (t) { B[t] = []; });
+    ['dt_registre', 'ecad_localites', 'ecad_couches', 'donnees_experts', 'spatial_imports', 'parcelles', 'ilots', 'profiles', 'clients', 'dossiers', 'taches', 'journal', 'interventions', 'materiel', 'intervention_materiel', 'absences', 'documents', 'document_versions', 'suivi_liens', 'suivi_documents', 'pointages', 'pointage_temps', 'pointage_depenses', 'devis', 'devis_lignes', 'factures', 'facture_lignes', 'paiements', 'relances', 'procedure_modeles', 'procedures', 'procedure_etapes', 'procedure_pieces', 'connexions', 'alertes', 'parametres'].concat(COMPTOIR, FACTURATION.slice(6)).forEach(function (t) { B[t] = []; });
     B.profils = [profil(D, 'Direction (démo)', 'DIR', 'direction@demo.example', 'admin'), profil(T, 'Technicien terrain (démo)', 'TT', 'technicien@demo.example', 'technicien'), profil(C, 'Cartographe (démo)', 'CA', 'cartographe@demo.example', 'technicien')];
     B.parametres = [['inactivite_min', '30'], ['seuil_echecs', '5'], ['duree_mdp_jours', '90'], ['longueur_mdp', '10'], ['tva_taux', '18'], ['devis_validite', '30'], ['echeance_jours', '30'], ['compta_tva_comptoir', 'oui'], ['conditions_location', 'Conditions à rédiger par le cabinet (exemple).'], ['cpt_clients', '411'], ['cpt_tva_collectee', '4431'], ['cpt_ventes', '706'], ['cpt_ventes_location', '7083'], ['cpt_ventes_impression', '7071'], ['cpt_caisse', '571'], ['cpt_banque', '521'], ['cpt_mobile_money', '5215'], ['cpt_fournisseurs', '401'], ['cpt_tva_deductible', '4452'], ['cpt_tva_deductible_immo', '4451']].map(function (x) { return { cle: x[0], valeur: x[1] }; });
     // Numéros donnés pour l'exemple : le plan comptable est à valider par le comptable du cabinet.
@@ -430,8 +460,9 @@
 
   try { B = JSON.parse(localStorage.getItem(CLE)); } catch (e) { B = null; }
   if (!B || !B.profils) depart();
+  ['suivi_liens', 'suivi_documents'].forEach(function (t) { B[t] = B[t] || []; }); // essai commencé avant l'arrivée du suivi client
 
-  window.supabase = { createClient: function () { return { auth: auth, from: function (t) { return new Requete(t); }, rpc: rpc, storage: { from: stockage }, functions: { invoke: function (n, o) { return Promise.resolve({ data: equipe(o.body), error: null }); } } }; } };
+  window.supabase = { createClient: function () { return { auth: auth, from: function (t) { return new Requete(t); }, rpc: rpc, storage: { from: stockage }, functions: { invoke: function (n, o) { return Promise.resolve(n === 'suivi' ? suivi(o.body) : equipe(o.body)).then(function (d) { return { data: d, error: null }; }); } } }; } };
 
   if (!$('essai')) return; // carte foncière, levé et vérification : seule la base fictive est utile
   $('essai').classList.remove('hide'); $('gateEssai').classList.remove('hide');

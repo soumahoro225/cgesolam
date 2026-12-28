@@ -188,6 +188,8 @@
 <div style="align-self:flex-end"><button class="btn small" type="submit" id="gdGo">Déposer</button></div>
 <p class="muted" id="gdStatus" role="status" style="flex:1 1 100%;margin:0;font-size:13px">Chaque fichier déposé est verrouillé : il ne peut plus être modifié. Une nouvelle version n’est possible qu’après déverrouillage par l’administrateur.</p>
 </form>
+<div class="admin-only"><h3 style="margin:20px 0 8px;font-size:16px;color:var(--navy)">Suivi client</h3>
+<div class="card" id="svBody" style="margin:0;box-shadow:none"></div></div>
 <h3 style="margin:20px 0 8px;font-size:16px;color:var(--navy)">Journal de l'affaire</h3>
 <form id="dtNoteForm" class="row"><input type="text" id="dtNote" placeholder="Ajouter une note (visite, échange avec le client…)" aria-label="Nouvelle note" style="flex:1 1 260px"><button class="btn small" type="submit">Ajouter</button></form>
 <ul id="dtLog" class="log"></ul>
@@ -1100,5 +1102,6 @@
 <script type="module" src="gestion/achats.js"></script>
 <script type="module" src="gestion/opportunites.js"></script>
 <script type="module" src="ged/ged-ui.js"></script>
+<script type="module" src="gestion/suivi.js"></script>
 </body>
 </html>
