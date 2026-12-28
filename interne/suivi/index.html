@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Seuls les scripts de ce site peuvent s'exécuter. Si l'adresse de la base change dans config.js, la changer aussi ici. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' blob: https://dsbzcvdiuqtzxedladks.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suivi de votre dossier – CGE SOLAM</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="../images/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=Orbitron:wght@800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0a4180;--ink:#0b2747;--soft:#47607c;--line:#cfe0ea;--tint:#e6f4fa;--or:#fa8041;--alerte:#a83c06;--ok:#1b6b45;--g:max(18px,5vw,calc((100% - 1040px)/2))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Public Sans",system-ui,sans-serif;overflow-wrap:anywhere}
+h1,h2,h3{font-family:Archivo,"Arial Black",sans-serif;font-stretch:112%;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,4.4vw,44px);font-weight:800}h2{font-size:clamp(21px,2.4vw,27px);font-weight:800;margin-bottom:16px}h3{font-size:18px;font-weight:700}
+p{margin:0;max-width:64ch}a{color:var(--navy)}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #c9500f;outline-offset:2px}
+header{display:flex;align-items:center;gap:12px;padding:10px var(--g);border-bottom:1px solid var(--line)}
+header img{width:50px}header b{font:800 20px/1.15 Orbitron,Archivo,sans-serif;color:var(--navy);display:inline-block;border-bottom:3px solid var(--or);padding-bottom:3px}header small{display:block;color:var(--soft);font-size:14px;margin-top:3px}
+#noteEssai{background:#ffd23f;padding:8px var(--g);max-width:none;font-size:15px}
+.haut{background:#06264a url(../images/parcelles-pale.svg) -300px -200px/2000px 1500px;color:#fff;padding:clamp(30px,5vw,56px) var(--g)}
+.haut p{color:#d5e8f3;margin-top:12px}.haut .ref{margin:0 0 10px;font-weight:600}.haut .etat{color:#fff;font-size:20px;font-weight:700;margin-top:20px}
+section{padding:clamp(28px,4vw,46px) var(--g) 0}section:last-of-type{padding-bottom:clamp(28px,4vw,46px)}
+.etapes{list-style:none;margin:24px 0 0;padding:0;display:flex}
+.etapes li{flex:1;position:relative;border-top:3px solid var(--navy);padding:20px 12px 0 0;font-weight:600;font-size:15.5px;line-height:1.35}
+.etapes li::before{content:"";position:absolute;top:-12px;left:0;width:18px;height:20px;border-radius:3px;border:2px solid var(--navy);background:var(--navy)}
+.etapes small{display:block;font-weight:400;font-size:14.5px;color:var(--soft)}
+.etapes .c{border-top:3px dashed var(--soft)}.etapes .c::before{background:var(--or);border-color:var(--ink)}
+.etapes .v{border-top:3px dashed var(--soft);color:var(--soft)}.etapes .v::before{background:#fff;border-color:var(--soft)}
+.etapes.col{display:block}.etapes.col li,.etapes.col li.c,.etapes.col li.v{border-top:0;border-left:3px solid var(--navy);margin-left:10px;padding:0 0 18px 24px}
+.etapes.col li.c,.etapes.col li.v{border-left:3px dashed var(--soft)}.etapes.col li:last-child{border-color:transparent;padding-bottom:0}.etapes.col li::before{top:0;left:-11px}
+.mot{background:var(--tint);border-radius:6px;padding:18px 20px;white-space:pre-line;max-width:none}
+.liste{list-style:none;margin:0;padding:0}.liste li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.liste li:last-child{border-bottom:1px solid var(--line)}.liste small{display:block;color:var(--soft);font-size:15px}
+.btn{min-height:46px;padding:9px 20px;border:0;border-radius:6px;background:var(--navy);color:#fff;font:700 16px "Public Sans",system-ui,sans-serif;cursor:pointer}.btn:hover{background:#073160}.btn:disabled{opacity:.6;cursor:default}
+.dem+.dem{margin-top:34px}.dem>p{color:var(--soft);margin:4px 0 16px}.dem h4{margin:20px 0 6px;font-size:16px}
+.a{font-weight:700;color:var(--alerte)}.k{font-weight:700;color:var(--ok)}
+.err{color:var(--alerte);font-weight:600;margin-top:12px}.err:empty{display:none}
+footer{background:#062648;color:#eaf4fa;padding:26px var(--g);font-size:15.5px}footer a{color:#bde3f1}footer p+p{margin-top:10px}
+@media(max-width:760px){.etapes{display:block}.etapes li,.etapes li.c,.etapes li.v{border-top:0;border-left:3px solid var(--navy);margin-left:10px;padding:0 0 18px 24px}.etapes li.c,.etapes li.v{border-left:3px dashed var(--soft)}.etapes li:last-child{border-color:transparent;padding-bottom:0}.etapes li::before{top:0;left:-11px}}
+@media(max-width:480px){.liste.docs li{grid-template-columns:minmax(0,1fr)}.liste.docs .btn{justify-self:start;margin-top:6px}}
+</style>
+</head>
+<body>
+<header><img src="../images/logo.svg" alt=""><div><b>CGE SOLAM</b><small>Cabinet de géomètre-expert agréé</small></div></header>
+<p id="noteEssai" hidden><strong>Essai :</strong> données fictives, gardées dans ce navigateur.</p>
+<main id="m" aria-live="polite"><div class="haut"><h1>Votre dossier</h1><p>Chargement…</p></div></main>
+<footer><p>Une question sur votre dossier ? <span id="contact"></span></p><p>Ce lien vous est personnel : toute personne qui l’a peut voir cette page. Pour le faire couper ou remplacer, contactez le cabinet.</p></footer>
+<script src="../config.js?v=f9d965a2e5"></script>
+<script src="../vendor/supabase.js"></script>
+<script src="../essai/base-fictive.js?v=f9d965a2e5"></script>
+<script src="suivi.js?v=f9d965a2e5"></script>
+</body>
+</html>
