@@ -53,19 +53,31 @@
 <div class="tab-panel" id="panel-dossiers">
 <section class="card noprint">
 <h2>Gestion du cabinet</h2>
-<div class="subtabs" role="tablist" aria-label="Gestion">
+<div class="familles" id="familles" role="tablist" aria-label="Familles">
+<button type="button" role="tab" data-fam="prod" aria-selected="true">Production</button>
+<button type="button" role="tab" data-fam="com" aria-selected="false">Commercial et finances</button>
+<button type="button" role="tab" data-fam="res" aria-selected="false">Ressources</button>
+<button type="button" role="tab" data-fam="adm" aria-selected="false">Administration</button>
+</div>
+<div class="subtabs sous" role="tablist" aria-label="Production" data-famille="prod">
 <button type="button" role="tab" data-sub="aff" data-grp="gest" aria-selected="true">Affaires</button>
 <button type="button" role="tab" data-sub="plan" data-grp="gest" aria-selected="false">Planning</button>
 <button type="button" role="tab" data-sub="proc" data-grp="gest" aria-selected="false">Procédures</button>
-<button type="button" role="tab" data-sub="loc" data-grp="gest" aria-selected="false" class="comptoir-only">Location</button>
-<button type="button" role="tab" data-sub="imp" data-grp="gest" aria-selected="false" class="comptoir-only">Impressions</button>
+<button type="button" role="tab" data-sub="docs" data-grp="gest" aria-selected="false">Documents</button>
+</div>
+<div class="subtabs sous hide" role="tablist" aria-label="Commercial et finances" data-famille="com">
+<button type="button" role="tab" data-sub="cli" data-grp="gest" aria-selected="false" class="admin-only">Clients</button>
 <button type="button" role="tab" data-sub="fac" data-grp="gest" aria-selected="false" class="factu-only">Facturation</button>
 <button type="button" role="tab" data-sub="ach" data-grp="gest" aria-selected="false" class="factu-only">Achats</button>
 <button type="button" role="tab" data-sub="compta" data-grp="gest" aria-selected="false" class="factu-only">Comptabilité</button>
-<button type="button" role="tab" data-sub="act" data-grp="gest" aria-selected="false">Activité</button>
-<button type="button" role="tab" data-sub="docs" data-grp="gest" aria-selected="false">Documents</button>
+<button type="button" role="tab" data-sub="loc" data-grp="gest" aria-selected="false" class="comptoir-only">Location</button>
+<button type="button" role="tab" data-sub="imp" data-grp="gest" aria-selected="false" class="comptoir-only">Impressions</button>
+</div>
+<div class="subtabs sous hide" role="tablist" aria-label="Ressources" data-famille="res">
 <button type="button" role="tab" data-sub="mat" data-grp="gest" aria-selected="false">Matériel</button>
-<button type="button" role="tab" data-sub="cli" data-grp="gest" aria-selected="false" class="admin-only">Clients</button>
+<button type="button" role="tab" data-sub="act" data-grp="gest" aria-selected="false">Activité</button>
+</div>
+<div class="subtabs sous hide" role="tablist" aria-label="Administration" data-famille="adm">
 <button type="button" role="tab" data-sub="equipe" data-grp="gest" aria-selected="false" class="admin-only">Équipe</button>
 <button type="button" role="tab" data-sub="secu" data-grp="gest" aria-selected="false" class="admin-only">Sécurité</button>
 </div>
