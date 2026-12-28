@@ -121,8 +121,17 @@
   }
 
   // ---------- data ----------
+  // La base ne rend que 1 000 lignes à la fois : lire la suite, sinon des affaires ou des interventions manqueraient sans avertissement.
+  function tous(requete, lues) {
+    lues = lues || [];
+    return requete().range(lues.length, lues.length + 999).then(function (r) {
+      if (r.error) return r;
+      lues = lues.concat(r.data || []);
+      return (r.data || []).length < 1000 ? { data: lues, error: null } : tous(requete, lues);
+    });
+  }
   function loadAll() {
-    Promise.all([sb.from('profils').select('*').order('nom'), sb.from('dossiers').select('*').order('id', { ascending: false }), sb.from('clients').select('*').order('nom'), sb.from('interventions').select('*').order('jour').order('heure_debut'), sb.from('materiel').select('*').order('code'), sb.from('intervention_materiel').select('*'), sb.from('absences').select('*').order('du'), sb.from('locations').select('*').order('id', { ascending: false }), sb.from('location_lignes').select('*')]).then(function (rs) {
+    Promise.all([tous(function () { return sb.from('profils').select('*').order('nom').order('id'); }), tous(function () { return sb.from('dossiers').select('*').order('id', { ascending: false }); }), tous(function () { return sb.from('clients').select('*').order('nom').order('id'); }), tous(function () { return sb.from('interventions').select('*').order('jour').order('heure_debut').order('id'); }), tous(function () { return sb.from('materiel').select('*').order('code').order('id'); }), tous(function () { return sb.from('intervention_materiel').select('*').order('intervention_id').order('materiel_id'); }), tous(function () { return sb.from('absences').select('*').order('du').order('id'); }), tous(function () { return sb.from('locations').select('*').order('id', { ascending: false }); }), tous(function () { return sb.from('location_lignes').select('*').order('location_id').order('materiel_id'); })]).then(function (rs) {
       team = rs[0].data || []; dossiers = rs[1].data || []; clients = rs[2].data || []; interv = rs[3].data || [];
       materiel = rs[4].data || []; affect = rs[5].data || []; absences = rs[6].data || []; locations = rs[7].data || []; locLignes = rs[8].data || [];
       if (rs[4].error) toast('Base à mettre à jour : vérifiez que toute la structure a été installée (voir base/LISEZMOI.md).');
