@@ -10,7 +10,7 @@
   addEventListener('hashchange', show); addEventListener('gp-acces', show); show();
 }
 (function () {
-  var def = { gest: 'aff', topo: 'audit', fon: 'dt', sig: 'ecad' };
+  var def = { gest: 'acc', topo: 'audit', fon: 'dt', sig: 'ecad' };
   // Gestion : les onglets sont rangés en familles. Seules celles qui ont un onglet ouvert à ce compte s'affichent.
   var fams = document.querySelectorAll('#familles button'), rangs = document.querySelectorAll('[data-famille]');
   function ouverts(f) { return [].filter.call(document.querySelectorAll('[data-famille="' + f + '"] button'), function (x) { return getComputedStyle(x).display !== 'none'; }); }
@@ -34,5 +34,7 @@
     if ((g === 'fon' && k === 'dt') || g === 'sig') dispatchEvent(new Event('resize'));
   }
   document.querySelectorAll('.subtabs button[data-grp]').forEach(function (x) { x.addEventListener('click', function () { show(x.dataset.grp, x.dataset.sub); }); });
-  Object.keys(def).forEach(function (g) { var k = def[g]; try { k = localStorage.getItem('cge_sub_' + g) || k; } catch (e) {} if (!document.getElementById('sub-' + k) || document.body.classList.contains('sans-' + k)) k = def[g]; show(g, k); });
+  // Gestion s'ouvre sur le tableau de bord ; un simple rechargement de la page garde l'onglet en cours.
+  var ouvert = false; try { ouvert = !!sessionStorage.getItem('cge_ouvert'); } catch (e) {}
+  Object.keys(def).forEach(function (g) { var k = def[g]; if (g !== 'gest' || ouvert) try { k = localStorage.getItem('cge_sub_' + g) || k; } catch (e) {} if (!document.getElementById('sub-' + k) || document.body.classList.contains('sans-' + k)) k = def[g]; show(g, k); });
 })();

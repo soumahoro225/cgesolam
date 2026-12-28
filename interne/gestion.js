@@ -115,7 +115,7 @@
       if (sansDos && !compt && me.outils_metier === false) { document.querySelector('main').innerHTML = '<p class="msg" style="margin:40px auto;max-width:600px">Aucun accès n\u2019est encore ouvert pour ce compte. Contactez la direction.</p>'; return; }
       if (sansDos && !compt) return;
       if (sansDos) { var bl = document.querySelector('.subtabs [data-sub=loc]'); if (bl) bl.click(); location.hash = '#dossiers'; }
-      else if (!isAdmin()) { var b = document.querySelector('.subtabs [data-sub=aff]'); if (b && !/^(loc|imp|plan|act|docs|mat)$/.test(localStorage.getItem('cge_sub_gest') || '')) b.click(); }
+      else if (!isAdmin()) { var b = document.querySelector('.subtabs [data-sub=acc]'); if (b && !/^(acc|aff|carte|loc|imp|plan|act|docs|mat)$/.test(localStorage.getItem('cge_sub_gest') || '')) b.click(); }
       loadAll();
     });
   }
@@ -129,7 +129,7 @@
       if (rs[1].error) { $('dList').innerHTML = '<p class="msg">Lecture des affaires impossible : ' + esc(rs[1].error.message) + '</p>'; return; }
       if (rs[2].error || rs[3].error) { toast('Base à mettre à jour : vérifiez que toute la structure a été installée (voir base/LISEZMOI.md).'); }
       renderFilters(); renderList(); renderIv(); renderTeam(); renderClients();
-      window.gpG = { me: me, team: team, dossiers: dossiers, interv: interv, materiel: materiel, affect: affect, absences: absences, locations: locations, locLignes: locLignes, clients: clients, enLocation: enLocation, loueSur: loueSur, techName: techName, journal: journal, toast: toast, openDossier: openDossier, reload: loadAll, planifier: planifier, matPick: matPick, matOf: matOf, isAdmin: isAdmin, refTxt: function (d) { return d.numero || 'Demande n° ' + d.id; } };
+      window.gpG = { STATUT: STATUT, STATUT_CLS: STATUT_CLS, PRESTA: PRESTA, me: me, team: team, dossiers: dossiers, interv: interv, materiel: materiel, affect: affect, absences: absences, locations: locations, locLignes: locLignes, clients: clients, enLocation: enLocation, loueSur: loueSur, techName: techName, journal: journal, toast: toast, openDossier: openDossier, reload: loadAll, planifier: planifier, matPick: matPick, matOf: matOf, isAdmin: isAdmin, refTxt: function (d) { return d.numero || 'Demande n° ' + d.id; } };
       dispatchEvent(new Event('gp-data'));
       if (cur) { var c = dossiers.filter(function (d) { return d.id === cur; })[0]; if (c) openDossier(c.id, true); }
     });
