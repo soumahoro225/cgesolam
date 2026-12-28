@@ -1,7 +1,7 @@
 // Adressage : interface (SIG)
-import * as D from '../dt/dt-core.js';
-import * as G from './sig-core.js';
-import * as A from './adr-core.js';
+import * as D from '../dt/dt-core.js?v=d2f888b172';
+import * as G from './sig-core.js?v=d2f888b172';
+import * as A from './adr-core.js?v=d2f888b172';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

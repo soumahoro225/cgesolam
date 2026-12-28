@@ -1,5 +1,5 @@
 // Conversion DWG/DXF vers formats SIG (cœur sans DOM, testable sous Node)
-import * as D from '../dt/dt-core.js';
+import * as D from '../dt/dt-core.js?v=d2f888b172';
 
 // ---------------------------------------------------------------- projections
 export const CRS = {
