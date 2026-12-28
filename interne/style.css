@@ -48,7 +48,7 @@ body:not(.is-admin) .plus{display:none}
 .ac-tot{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0;font-size:15px}.ac-tot strong{color:var(--navy);font-size:20px}
 .lect-only{display:none}body.lecture-seule .lect-only{display:block}body.lecture-seule .ivf,body.lecture-seule #gdForm,body.lecture-seule #dtNoteForm,body.lecture-seule .gd-acts,body.lecture-seule #acSub{display:none!important}
 body:not(.comptoir) .comptoir-only{display:none!important}
-body.comptoir-seul .subtabs [data-grp=gest]:not([data-sub=loc]):not([data-sub=imp]),body.comptoir-seul #sub-aff{display:none!important}
+body.comptoir-seul .subtabs [data-grp=gest]:not([data-sub=loc]):not([data-sub=imp]),body.comptoir-seul #sub-aff,body.comptoir-seul #sub-acc{display:none!important}
 .lgn{width:100%;border-collapse:collapse}.lgn td,.lgn th{padding:6px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}.lgn input,.lgn select{padding:6px 8px;font-size:14px}
 .tot{font-size:18px;color:var(--navy);font-weight:800}
 body:not(.factu) .factu-only{display:none!important}
@@ -123,7 +123,7 @@ details.adv summary{cursor:pointer;font-weight:700;color:var(--navy);padding:6px
 .tabs a:hover{color:#fff}
 .tabs a[aria-selected=true]{color:#fff;border-bottom-color:var(--orange)}
 body.dossiers-seul .tabs a:not([data-tab=dossiers]),body.dossiers-seul #dtCtl,body.sans-dossiers .tabs a[data-tab=dossiers]{display:none}
-body.comptoir-seul .subtabs [data-grp=gest]:not([data-sub=loc]):not([data-sub=imp]),body.comptoir-seul #sub-aff,body.comptoir-seul .tabs a:not([data-tab=dossiers]){display:none!important}
+body.comptoir-seul .subtabs [data-grp=gest]:not([data-sub=loc]):not([data-sub=imp]),body.comptoir-seul #sub-aff,body.comptoir-seul #sub-acc,body.comptoir-seul .tabs a:not([data-tab=dossiers]){display:none!important}
 .ec-wrap{display:grid;grid-template-columns:1fr 300px;gap:12px;margin-top:12px}
 #ecMap{height:640px;border-radius:12px;border:1px solid var(--line);z-index:0}
 .ec-side{display:flex;flex-direction:column;gap:10px;max-height:640px;overflow:auto}
@@ -160,3 +160,16 @@ body.comptoir-seul .subtabs [data-grp=gest]:not([data-sub=loc]):not([data-sub=im
 .dt-prev{border:1px solid var(--line);border-radius:12px;overflow:auto;background:#fff}
 .dt-prev svg{display:block;width:100%;height:auto;min-width:640px}
 .dt-chip{display:inline-block;background:#e6f4fa;color:var(--navy);border-radius:999px;padding:4px 12px;font-weight:600;font-size:13px;margin:2px 6px 2px 0}
+/* Tableau de bord, carte et rentabilité */
+button.kpi{border:0;font:inherit;text-align:left;cursor:pointer}button.kpi:hover{background:#dfeff6}
+.tb-h{justify-content:space-between;margin-bottom:10px}.tb-h h2{margin:0}.tb-h .lien{padding:4px 0}
+#caMap{height:600px;margin-top:12px;border-radius:12px;border:1px solid var(--line);z-index:0}#caMap.pose{cursor:crosshair}
+.ca-legs{gap:6px;margin-top:12px}
+.ca-leg{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:4px 12px 4px 5px;min-height:36px;font:600 13.5px "Public Sans",system-ui,sans-serif;cursor:pointer}
+.ca-leg[aria-pressed=false]{background:var(--na-bg);color:var(--muted);text-decoration:line-through}.ca-leg[aria-pressed=false] .ca-pt{opacity:.35}
+.ca-pt{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--c);border:2px solid var(--c);color:#fff;font:800 13px/1 "Public Sans",system-ui,sans-serif;flex:none}
+.ca-pt.vide{background:#fff;color:var(--c)}
+.ca-ic .ca-pt{width:28px;height:28px;box-shadow:0 0 0 2px #fff,0 1px 5px 2px rgba(0,0,0,.35)}.ca-ic .ca-pt.neuf{width:34px;height:34px;background:var(--navy);border-color:var(--orange);font-size:20px}
+.ca-txt{overflow-wrap:anywhere}
+.leaflet-popup-content{font:14px/1.5 "Public Sans",system-ui,sans-serif}.leaflet-popup-content .btn{color:var(--sur-orange)}
+@media(max-width:640px){#caMap{height:420px}.re-t .num{text-align:left}.re-t td[data-l]:before{content:attr(data-l) " : ";color:var(--muted)}}
