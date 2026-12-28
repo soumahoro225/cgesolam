@@ -11,8 +11,24 @@
 }
 (function () {
   var def = { gest: 'aff', topo: 'audit', fon: 'dt', sig: 'ecad' };
+  // Gestion : les onglets sont rangés en familles. Seules celles qui ont un onglet ouvert à ce compte s'affichent.
+  var fams = document.querySelectorAll('#familles button'), rangs = document.querySelectorAll('[data-famille]');
+  function ouverts(f) { return [].filter.call(document.querySelectorAll('[data-famille="' + f + '"] button'), function (x) { return getComputedStyle(x).display !== 'none'; }); }
+  function famille(k) {
+    rangs.forEach(function (r) {
+      var ici = !!r.querySelector('[data-sub="' + k + '"]'); r.classList.toggle('hide', !ici);
+      fams.forEach(function (x) { if (x.dataset.fam === r.dataset.famille) x.setAttribute('aria-selected', ici ? 'true' : 'false'); });
+    });
+  }
+  function droits() {
+    var n = 0; fams.forEach(function (x) { var o = ouverts(x.dataset.fam).length > 0; x.classList.toggle('hide', !o); if (o) n++; });
+    document.getElementById('familles').classList.toggle('hide', n < 2);
+  }
+  fams.forEach(function (x) { x.addEventListener('click', function () { var o = ouverts(x.dataset.fam); if (x.getAttribute('aria-selected') !== 'true' && o.length) o[0].click(); }); });
+  new MutationObserver(droits).observe(document.body, { attributes: true, attributeFilter: ['class'] }); droits();
   function show(g, k) {
     document.querySelectorAll('.subtabs button[data-grp="' + g + '"]').forEach(function (x) { x.setAttribute('aria-selected', x.dataset.sub === k ? 'true' : 'false'); });
+    if (g === 'gest') famille(k);
     document.querySelectorAll('.subpanel.' + g).forEach(function (p) { p.classList.toggle('hide', p.id !== 'sub-' + k); });
     try { localStorage.setItem('cge_sub_' + g, k); } catch (e) {}
     if ((g === 'fon' && k === 'dt') || g === 'sig') dispatchEvent(new Event('resize'));
