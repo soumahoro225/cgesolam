@@ -320,6 +320,8 @@
   }
   // Même réponse que base/suivi.sql : ce que voit le client avec son lien.
   function suivi(b) {
+    // L'espace interne a pu changer dans un autre onglet : repartir de ce qui est enregistré, pour ne pas l'écraser en comptant la visite.
+    try { var frais = JSON.parse(localStorage.getItem(CLE)); if (frais && frais.suivi_liens) B = frais; } catch (e) { /* mémoire seule */ }
     var l = B.suivi_liens.filter(function (x) { return b.jeton && x.empreinte === b.jeton && x.expire_le >= jour(0); })[0], d = l && trouver('dossiers', l.dossier_id);
     if (!d) return Promise.resolve({ etat: 'inconnu' });
     var ds = B.suivi_documents.map(function (s) { return { o: trouver('documents', s.document_id), v: trouver('document_versions', s.version_id) }; }).filter(function (x) { return x.o && x.v && x.o.dossier_id === d.id && !x.o.archive_le; });

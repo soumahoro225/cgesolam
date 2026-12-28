@@ -1,5 +1,5 @@
 /* CGE SOLAM · Règles du tableau de bord, de la carte et de la rentabilité (sans affichage) */
-import { utmToLonLat } from '../sig/sig-core.js?v=8578f22ec9';
+import { utmToLonLat } from '../sig/sig-core.js?v=f9d965a2e5';
 
 export const JOURS_ETALONNAGE = 30;
 export const ecart = (a, b) => Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5);
@@ -38,8 +38,10 @@ export function lirePosition(texte) {
   if (grands && grands.length === 2) {
     const zone = /(?:^|\D)(29|30)(?:\s*N)?(?!\d)/i.exec(t.replace(/\d{6,7}(?:[.,]\d{1,3}(?!\d))?/g, ' '));
     if (!zone) return { motif: 'Coordonnées UTM sans la zone (29N ou 30N)' };
-    const [x, y] = grands.map(g => +g.replace(',', '.')).sort((a, b) => a - b), ll = utmToLonLat(x, y, +zone[1]);
-    return point(ll[1], ll[0]);
+    const [x, y] = grands.map(g => +g.replace(',', '.')), place = (e, n) => { const ll = utmToLonLat(e, n, +zone[1]); return point(ll[1], ll[0]); };
+    // Ordre saisi : X puis Y. L'ordre inverse n'est essayé que si le point tombe hors du pays.
+    const p = place(x, y), q = p.motif || p.horsCI ? place(y, x) : p;
+    return q.motif || q.horsCI ? p : q;
   }
   return { motif: 'Texte sans coordonnées' };
 }
