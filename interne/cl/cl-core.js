@@ -1,5 +1,5 @@
 // Certificat de localisation : calculs et document Word (sans DOM)
-import * as D from '../dt/dt-core.js?v=5d95f42449';
+import * as D from '../dt/dt-core.js?v=7481a14dae';
 
 const MOIS = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
 const JOURS = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];

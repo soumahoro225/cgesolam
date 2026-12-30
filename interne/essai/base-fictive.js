@@ -476,7 +476,7 @@
     ajout('pointage_temps', [{ pointage_id: po[0].id, dossier_id: d2.id, jour: jour(lundi + 1), activite: 'terrain', heures: 7, notes: 'Exemple' }, { pointage_id: po[0].id, dossier_id: d1.id, jour: jour(lundi + 2), activite: 'terrain', heures: 6, notes: 'Exemple' }, { pointage_id: po[1].id, dossier_id: d2.id, jour: jour(lundi + 2), activite: 'bureau', heures: 5, notes: 'Exemple' }, { pointage_id: po[0].id, dossier_id: null, jour: jour(lundi + 3), activite: 'administratif', heures: 2, notes: 'Exemple' }]);
     ajout('pointage_depenses', { pointage_id: po[0].id, dossier_id: d2.id, jour: jour(lundi + 1), nature: 'repas', montant: 5000, notes: 'Exemple' });
     B.couts_horaires = [{ agent_id: T, cout_horaire: 3000 }];
-    B.equipe_fiches = [{ agent_id: T, date_entree: jour(-800) }];
+    B.equipe_fiches = [{ agent_id: T, poste: 'Technicien géomètre', date_entree: jour(-800) }];
     var op = ajout('opportunites', [
       { objet: 'Levé topographique d’une voie communale (exemple)', organisme: c[2].nom, client_id: c[2].id, commune: c[2].commune, reference: 'AO-FICTIF-01', source: 'Journal (exemple)', lieu_depot: 'Service fictif', echeance: jour(5), heure_limite: '10:00', montant: 4500000, statut: 'preparation', responsable_id: D }]);
     ajout('opportunites', { type: 'prospect', objet: 'Bornage de dix lots (exemple)', organisme: 'Promoteur Exemple', telephone: '00 00 00 00 05', commune: 'Bingerville', source: 'Recommandation (exemple)', echeance: jour(-2), montant: 1500000, statut: 'preparation', responsable_id: D });
