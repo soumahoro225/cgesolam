@@ -1,10 +1,10 @@
 /* CGE SOLAM · Logs et métriques en temps réel (direction seulement) */
-import { $, esc, dfr } from './comptoir.js?v=6cdd3a0955';
-import { aLOuverture, visible } from './onglet.js?v=6cdd3a0955';
+import { $, esc, dfr } from './comptoir.js?v=5d95f42449';
+import { aLOuverture, visible } from './onglet.js?v=5d95f42449';
 
 const G = () => window.gpG, sb = () => window.gpSB;
 const LOT = 200, CADENCE = 10000;
-const OBJETS = { absences: 'Absence', achat_paiements: 'Règlement d’achat', achats: 'Achat', clients: 'Client', couts_horaires: 'Coût horaire', devis: 'Devis', documents: 'Document', dossiers: 'Affaire', dt_registre: 'Dossier technique', factures: 'Facture', fournisseurs: 'Fournisseur', impressions: 'Impression', interventions: 'Intervention', locations: 'Location', materiel: 'Matériel', opportunites: 'Appel d’offres ou prospect', paiements: 'Paiement', parametres: 'Réglage', pointages: 'Feuille d’activité', procedures: 'Procédure', profils: 'Compte de l’équipe', suivi_documents: 'Document montré au client', suivi_liens: 'Suivi client' };
+const OBJETS = { absences: 'Absence', achat_paiements: 'Règlement d’achat', achats: 'Achat', clients: 'Client', couts_horaires: 'Coût horaire', devis: 'Devis', documents: 'Document', dossiers: 'Affaire', dt_registre: 'Dossier technique', equipe_fiches: 'Fiche de l’équipe', factures: 'Facture', fournisseurs: 'Fournisseur', impressions: 'Impression', interventions: 'Intervention', locations: 'Location', materiel: 'Matériel', opportunites: 'Appel d’offres ou prospect', paiements: 'Paiement', parametres: 'Réglage', pointages: 'Feuille d’activité', procedures: 'Procédure', profils: 'Compte de l’équipe', suivi_documents: 'Document montré au client', suivi_liens: 'Suivi client' };
 const ACTIONS = { ajout: ['Ajout', 'ok'], modification: ['Modification', 'info'], suppression: ['Suppression', 'ko'] };
 const CONNEXIONS = { connexion: ['Connexion', 'ok'], ouverture: ['Ouverture', 'na'], deconnexion: ['Déconnexion', 'na'], inactivite: ['Inactivité', 'warn'], echec: ['Mot de passe erroné', 'ko'], mdp_change: ['Mot de passe changé', 'info'] };
 const nb = n => (+n || 0).toLocaleString('fr-FR');
@@ -112,7 +112,7 @@ function graphe(el, tableau, J, unite, titre) {
 }
 
 function decrire({ type, x }) {
-  if (type === 'action') return { qui: nom(x.user_id), pill: ACTIONS[x.action], texte: (OBJETS[x.objet] || x.objet) + ' ' + (x.objet === 'profils' ? nom(x.ligne) : x.objet === 'couts_horaires' ? 'de ' + nom(x.ligne) : x.repere || 'n° ' + x.ligne), detail: x.champs.length ? 'Champs : ' + x.champs.join(', ').replace(/_/g, ' ') : '' };
+  if (type === 'action') return { qui: nom(x.user_id), pill: ACTIONS[x.action], texte: (OBJETS[x.objet] || x.objet) + ' ' + (x.objet === 'profils' ? nom(x.ligne) : x.objet === 'couts_horaires' || x.objet === 'equipe_fiches' ? 'de ' + nom(x.ligne) : x.repere || 'n° ' + x.ligne), detail: x.champs.length ? 'Champs : ' + x.champs.join(', ').replace(/_/g, ' ') : '' };
   if (type === 'connexion') return { qui: x.user_id ? nom(x.user_id) : x.email || '—', pill: CONNEXIONS[x.evenement] || [x.evenement, 'na'], texte: x.appareil, detail: x.ip ? 'IP ' + x.ip : '' };
   return { qui: nom(x.user_id), pill: ['Erreur' + (x.nb > 1 ? ' × ' + x.nb : ''), 'ko'], texte: x.message, detail: [x.source, x.page, x.appareil].filter(Boolean).join(' · ') };
 }

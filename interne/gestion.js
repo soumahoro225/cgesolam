@@ -563,6 +563,7 @@
     equipeFn({ action: 'supprimer', id: id }).then(function (r) {
       $('tmDlgYes').disabled = false; $('tmDlg').classList.add('hide');
       if (r.erreur) { toast(r.erreur); return; }
+      if (r.supprime) dispatchEvent(new CustomEvent('gp-membre-supprime', { detail: id }));
       toast(r.supprime ? 'Compte supprimé.' : 'Ce membre a un historique dans le cabinet : son compte est désactivé (il ne peut plus se connecter) et ses travaux sont conservés.');
       loadAll();
     });
