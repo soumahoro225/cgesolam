@@ -1,15 +1,16 @@
 /* CGE SOLAM · fiches de l'équipe : photo, CV, poste et date d'entrée de chaque membre (direction seulement) */
-import { $, esc, today } from './comptoir.js?v=7ca739e111';
-import { aLOuverture, tout } from './onglet.js?v=7ca739e111';
+import { $, esc, today } from './comptoir.js?v=ad057f9a32';
+import { aLOuverture, tout } from './onglet.js?v=ad057f9a32';
 
 const G = () => window.gpG, fichiers = () => window.gpSB.storage.from('equipe');
 const COTE = 480, MAX = 10485760;
 const TYPES = { pdf: 'application/pdf', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png' };
 const POSTES = ['Géomètre-expert', 'Ingénieur géomètre', 'Technicien géomètre', 'Assistante de direction', 'Informaticien', 'Aide topo'];
 const photos = new Map(); // chemin du fichier → adresse locale de l'image déjà lue
-let F = null, tour = 0;
+let F = null, M = [], tour = 0; // F : fiches des comptes ; M : membres sans compte
 
-const fiche = id => (F || []).find(x => x.agent_id === id) || { agent_id: id };
+const membre = id => M.find(x => x.agent_id === id);
+const fiche = id => membre(id) || (F || []).find(x => x.agent_id === id) || { agent_id: id };
 const etat = (t, ko) => { $('fiEtat').textContent = t || ''; $('fiEtat').style.color = ko ? 'var(--ko)' : ''; };
 
 function anciennete(d) {
@@ -24,7 +25,8 @@ function anciennete(d) {
 async function charger() {
   if (!G().isAdmin()) return;
   const moi = ++tour;
-  try { const l = await tout('equipe_fiches', 'agent_id'); if (moi !== tour) return; F = l; } catch (e) {
+  try { const l = await tout('equipe_fiches', 'agent_id'), m = await tout('equipe_membres', 'agent_id').catch(e => { if (e.code === 'PGRST205' || e.code === '42P01') return null; throw e; }); if (moi !== tour) return;
+    F = l; M = (m || []).sort((a, b) => a.nom.localeCompare(b.nom, 'fr')); $('fiAjout').classList.toggle('hide', !m); } catch (e) {
     if (moi !== tour) return;
     F = null;
     $('fiList').innerHTML = '<p class="msg">' + (e.code === 'PGRST205' || e.code === '42P01' ? 'Les fiches ne sont pas encore installées dans la base (fichier base/fiches-equipe.sql).' : 'Lecture impossible : ' + esc(e.message)) + '</p>';
@@ -34,14 +36,15 @@ async function charger() {
 }
 
 function rendre() {
-  $('fiList').innerHTML = G().team.map(p => {
+  const gens = [...G().team, ...M.map(m => ({ id: m.agent_id, nom: m.nom, sans: true, initiales: m.nom.split(/\s+/).slice(0, 2).map(x => x[0]).join('').toUpperCase() }))];
+  $('fiList').innerHTML = gens.map(p => {
     const f = fiche(p.id), id = esc(p.id), nom = esc(p.nom || '—');
-    return '<article class="fi" data-id="' + id + '"><div class="fi-ph" data-ph>' + esc(p.initiales || (p.nom || '?')[0]) + '</div><div class="fi-t"><strong>' + nom + '</strong><span class="muted"><span data-po>' + esc(f.poste || 'Poste à préciser') + '</span>' + (p.actif === false ? ' · compte fermé' : '') + '</span>'
+    return '<article class="fi" data-id="' + id + '"><div class="fi-ph" data-ph>' + esc(p.initiales || (p.nom || '?')[0]) + '</div><div class="fi-t"><strong>' + nom + '</strong><span class="muted"><span data-po>' + esc(f.poste || 'Poste à préciser') + '</span>' + (p.sans ? ' · sans compte' : p.actif === false ? ' · compte fermé' : '') + '</span>' + (f.a_verifier ? '<span><span class="pill warn">' + esc(f.a_verifier) + ', à vérifier</span> <button type="button" class="lien" data-ok>C’est vérifié</button></span>' : '')
       + '<div class="fi-a"><label class="lien">' + (f.photo ? 'Changer la photo' : 'Ajouter une photo') + '<input type="file" class="fi-f" data-photo accept="image/*" aria-label="Photo de ' + nom + '"></label>' + (f.photo ? '<button type="button" class="lien" data-ret="photo">Retirer</button>' : '') + '</div></div>'
       + '<div class="fi-c"><label class="lbl" for="fiP_' + id + '">Poste</label><select id="fiP_' + id + '" data-poste>' + ['', ...POSTES, ...(f.poste && !POSTES.includes(f.poste) ? [f.poste] : [])].map(x => '<option value="' + esc(x) + '"' + (x === (f.poste || '') ? ' selected' : '') + '>' + (esc(x) || 'À préciser') + '</option>').join('') + '</select></div>'
       + '<div class="fi-c"><label class="lbl" for="fiD_' + id + '">Date d’entrée</label><input type="date" id="fiD_' + id + '" min="1950-01-01" max="2100-12-31" value="' + esc(f.date_entree || '') + '"><span class="muted" data-anc>' + anciennete(f.date_entree) + '</span></div>'
       + '<div class="fi-c"><span class="lbl">CV</span>' + (f.cv ? '<button type="button" class="lien fi-n" data-cvdl title="Télécharger le CV">' + esc(f.cv_nom || 'CV') + '</button>' : '<span class="muted">Aucun CV déposé</span>')
-      + '<div class="fi-a"><label class="lien">' + (f.cv ? 'Remplacer' : 'Déposer un CV') + '<input type="file" class="fi-f" data-cv accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" aria-label="CV de ' + nom + '"></label>' + (f.cv ? '<button type="button" class="lien" data-ret="cv">Retirer</button>' : '') + '</div></div></article>';
+      + '<div class="fi-a"><label class="lien">' + (f.cv ? 'Remplacer' : 'Déposer un CV') + '<input type="file" class="fi-f" data-cv accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" aria-label="CV de ' + nom + '"></label>' + (f.cv ? '<button type="button" class="lien" data-ret="cv">Retirer</button>' : '') + '</div></div>' + (p.sans ? '<div class="fi-c"><button type="button" class="lien" data-sup>Supprimer cette fiche</button></div>' : '') + '</article>';
   }).join('');
   $('fiList').querySelectorAll('.fi').forEach(brancher);
 }
@@ -57,6 +60,13 @@ function brancher(el) {
     const k = b.dataset.ret; occuper(el, true);
     changer(id, k === 'cv' ? { cv: null, cv_nom: null } : { photo: null }, f[k]).then(ok => fini(el, ok, k === 'cv' ? 'CV retiré.' : 'Photo retirée.'));
   }));
+  const ok = el.querySelector('[data-ok]'); if (ok) ok.addEventListener('click', () => { occuper(el, true); changer(id, { a_verifier: null }).then(r => fini(el, r, 'Fiche vérifiée.')); });
+  const sup = el.querySelector('[data-sup]'); if (sup) sup.addEventListener('click', async () => {
+    if (!sup.dataset.sur) { sup.dataset.sur = '1'; sup.textContent = 'Confirmer la suppression'; sup.style.color = 'var(--ko)'; return; }
+    occuper(el, true); const r = await window.gpSB.from('equipe_membres').delete().eq('agent_id', id);
+    if (r.error) { etat('Suppression refusée : ' + r.error.message, true); occuper(el, false); return; }
+    const l = [fiche(id).photo, fiche(id).cv].filter(Boolean); M = M.filter(x => x.agent_id !== id); rendre(); if (l.length) await effacer(l); G().toast('Fiche supprimée.');
+  });
   const po = el.querySelector('[data-poste]');
   po.addEventListener('change', async () => {
     if (await changer(id, { poste: po.value || null })) { el.querySelector('[data-po]').textContent = po.value || 'Poste à préciser'; G().toast('Poste enregistré.'); }
@@ -83,9 +93,9 @@ function fini(el, ok, message) { occuper(el, false); if (ok) { G().toast(message
 // Enregistre la fiche, puis efface le fichier qu'elle remplace.
 async function changer(id, v, ancien) {
   etat('');
-  const r = await window.gpSB.from('equipe_fiches').upsert({ agent_id: id, ...v, modifie_le: new Date().toISOString() });
+  const le = new Date().toISOString(), sans = membre(id), r = await (sans ? window.gpSB.from('equipe_membres').update({ ...v, modifie_le: le }).eq('agent_id', id) : window.gpSB.from('equipe_fiches').upsert({ agent_id: id, ...v, modifie_le: le }));
   if (r.error) { etat('Enregistrement refusé : ' + r.error.message, true); return false; }
-  F = F.filter(x => x.agent_id !== id).concat({ ...fiche(id), ...v });
+  if (sans) Object.assign(sans, v); else F = F.filter(x => x.agent_id !== id).concat({ ...fiche(id), ...v });
   if (ancien) await effacer([ancien]);
   return true;
 }
@@ -139,5 +149,11 @@ addEventListener('gp-membre-supprime', async e => {
   const r = await fichiers().list(e.detail, { limit: 1000 });
   if (r.error) { etat('Compte supprimé, mais ses fichiers n’ont pas pu être effacés : ' + r.error.message, true); return; }
   if (r.data.length) await effacer(r.data.map(x => e.detail + '/' + x.name));
+});
+$('fiAjout').addEventListener('submit', async e => {
+  e.preventDefault(); const nom = $('fiNom').value.trim(), b = $('fiAjout').querySelector('button'); if (!nom) return;
+  b.disabled = true; const r = await window.gpSB.from('equipe_membres').insert({ nom }).select().single(); b.disabled = false;
+  if (r.error) { etat('Ajout refusé : ' + r.error.message, true); return; }
+  $('fiNom').value = ''; M = M.concat(r.data).sort((a, b) => a.nom.localeCompare(b.nom, 'fr')); rendre(); G().toast(nom + ' ajouté à l’équipe.');
 });
 aLOuverture('equipe', charger);
