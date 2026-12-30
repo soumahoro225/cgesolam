@@ -1,6 +1,6 @@
 /* CGE SOLAM · fiches de l'équipe : photo, CV, poste et date d'entrée de chaque membre (direction seulement) */
-import { $, esc, today } from './comptoir.js?v=ad057f9a32';
-import { aLOuverture, tout } from './onglet.js?v=ad057f9a32';
+import { $, esc, today } from './comptoir.js?v=7c693e6bb8';
+import { aLOuverture, tout } from './onglet.js?v=7c693e6bb8';
 
 const G = () => window.gpG, fichiers = () => window.gpSB.storage.from('equipe');
 const COTE = 480, MAX = 10485760;

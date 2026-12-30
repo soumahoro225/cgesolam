@@ -1,7 +1,7 @@
 /* CGE SOLAM · Tableau de bord : interventions du jour, affaires en retard, impayés, étalonnages */
-import { $, esc, dfr, today, fcfa, jours } from './comptoir.js?v=ad057f9a32';
-import { retards, etalonnages, JOURS_ETALONNAGE } from './calculs.js?v=ad057f9a32';
-import { aLOuverture, aller, tout, brancherAffaires } from './onglet.js?v=ad057f9a32';
+import { $, esc, dfr, today, fcfa, jours } from './comptoir.js?v=7c693e6bb8';
+import { retards, etalonnages, JOURS_ETALONNAGE } from './calculs.js?v=7c693e6bb8';
+import { aLOuverture, aller, tout, brancherAffaires } from './onglet.js?v=7c693e6bb8';
 
 const G = () => window.gpG, factu = () => document.body.classList.contains('factu');
 const hm = t => t ? String(t).slice(0, 5).replace(':', 'h') : '';

@@ -1,6 +1,6 @@
 // e-cadastre : table attributaire d'une couche (recherche, tri, lien avec la carte, export CSV)
-import { champs, nombre, texte } from './ecad-symbologie.js?v=ad057f9a32';
-import { toCSV } from './sig-core.js?v=ad057f9a32';
+import { champs, nombre, texte } from './ecad-symbologie.js?v=7c693e6bb8';
+import { toCSV } from './sig-core.js?v=7c693e6bb8';
 
 const $ = id => document.getElementById(id);
 const esc = s => texte(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

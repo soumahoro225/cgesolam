@@ -1,8 +1,8 @@
 /* CGE SOLAM · préparation de l'offre technique d'un appel d'offres : choix du personnel, du matériel et des références, puis document Word */
-import { $, esc, dfr } from './comptoir.js?v=ad057f9a32';
-import { tout } from './onglet.js?v=ad057f9a32';
-import { MISSIONS, deviner } from './offre-textes.js?v=ad057f9a32';
-import { construire } from './offre-word.js?v=ad057f9a32';
+import { $, esc, dfr } from './comptoir.js?v=7c693e6bb8';
+import { tout } from './onglet.js?v=7c693e6bb8';
+import { MISSIONS, deviner } from './offre-textes.js?v=7c693e6bb8';
+import { construire } from './offre-word.js?v=7c693e6bb8';
 
 const sb = () => window.gpSB, G = () => window.gpG, CAB = window.CGE_CONFIG.cabinet;
 const lecture = () => document.body.classList.contains('lecture-seule');
@@ -23,9 +23,11 @@ const equipe = () => [...G().team, ...ME.map(m => ({ id: m.agent_id, nom: m.nom 
 function lignes(genre) {
   const l = BIB.filter(b => b.genre === genre).map(b => ({ ...b, cle: 'b' + b.id })), connus = new Set(l.map(b => sansAccent(b.titre).trim()));
   if (genre === 'personne') equipe().filter(p => p.actif !== false && p.nom && !connus.has(sansAccent(p.nom).trim())).forEach(p => l.push({ cle: 'e' + p.id, titre: p.nom, donnees: { fonction: (FI.find(f => f.agent_id === p.id) || {}).poste || '' }, source: 'Équipe' }));
+  // Un compte « Facturation » ne lit pas les fiches sans compte : le nom et la fonction gardés avec l'offre évitent de perdre la personne.
+  if (genre === 'personne' && !G().isAdmin()) Object.entries(S.gens).forEach(([cle, g]) => { if (!l.some(x => x.cle === cle || sansAccent(x.titre).trim() === sansAccent(g.nom).trim())) l.push({ cle, titre: g.nom, donnees: { fonction: g.fonction }, source: 'Offre enregistrée' }); });
   if (genre === 'materiel') {
     const m = new Map();
-    G().materiel.filter(a => a.etat !== 'hors_service').forEach(a => { const t = [a.designation, a.marque, a.modele].filter(Boolean).join(' '); const e = m.get(t) || { cle: 'm' + t, titre: t, donnees: { type: CAT[a.categorie] || 'Autre', propre: 0 }, source: 'Inventaire' }; e.donnees.propre++; m.set(t, e); });
+    G().materiel.filter(a => a.etat !== 'hors_service').forEach(a => { const t = [a.designation, a.marque, a.modele].filter(Boolean).join(' '); const n = sansAccent(t).trim(), e = m.get(n) || { cle: 'm' + t, titre: t, donnees: { type: CAT[a.categorie] || 'Autre', propre: 0 }, source: 'Inventaire' }; e.donnees.propre++; m.set(n, e); });
     // Même matériel dans la bibliothèque : la quantité de l'inventaire fait foi.
     m.forEach(e => { const b = l.find(x => sansAccent(x.titre).trim() === sansAccent(e.titre).trim()); if (b) b.donnees = { ...b.donnees, propre: e.donnees.propre }; else l.push(e); });
   }
@@ -46,7 +48,7 @@ export async function ouvrirOffre(o, precedentes) {
   FI = []; ME = []; if (G().isAdmin()) try { ME = await tout('equipe_membres', 'agent_id').catch(() => []); FI = (await tout('equipe_fiches', 'agent_id')).concat(ME); } catch (e) { /* l'offre reste possible sans les CV */ }
   if ($('opOffre') !== box) return; // une autre fiche a été ouverte pendant la lecture
   const avant = precedentes.find(x => x.id !== o.id && x.offre), v = o.offre || {}, repris = o.offre || (avant && avant.offre) || {};
-  S = { o, mission: v.mission || deviner(o.objet), semaines: v.semaines || 6, chiffre: repris.chiffre || '', effectif: repris.effectif || '', personne: new Set(repris.personne || []), materiel: new Set(repris.materiel || []), reference: { ...(v.reference || {}) }, deja: !o.offre && avant ? avant.numero : '' };
+  S = { o, mission: v.mission || deviner(o.objet), semaines: v.semaines || 6, chiffre: repris.chiffre || '', effectif: repris.effectif || '', personne: new Set(repris.personne || []), materiel: new Set(repris.materiel || []), reference: { ...(v.reference || {}) }, gens: repris.gens || {}, deja: !o.offre && avant ? avant.numero : '' };
   // Une ligne de l'équipe ou de l'inventaire entrée depuis dans la bibliothèque remplace l'ancien choix.
   BIB.forEach(b => { const c = b.donnees.origine; if (c && S[b.genre] instanceof Set && S[b.genre].delete(c)) S[b.genre].add('b' + b.id); });
   dessiner();
@@ -115,7 +117,8 @@ function lire() { S.mission = $('ofMis').value; S.semaines = Math.min(104, Math.
 const identite = () => ({ ordre: $('ofOrd').value.trim(), creation: $('ofCre').value, forme: $('ofFor').value.trim() });
 async function garder() {
   lire();
-  const offre = { mission: S.mission, semaines: S.semaines, chiffre: S.chiffre, effectif: S.effectif, personne: [...S.personne], materiel: [...S.materiel], reference: S.reference };
+  S.gens = Object.fromEntries(lignes('personne').filter(r => r.cle[0] === 'e' && S.personne.has(r.cle)).map(r => [r.cle, { nom: r.titre, fonction: r.donnees.fonction || '' }]));
+  const offre = { mission: S.mission, semaines: S.semaines, chiffre: S.chiffre, effectif: S.effectif, personne: [...S.personne], materiel: [...S.materiel], reference: S.reference, gens: S.gens };
   const r = await sb().from('opportunites').update({ offre }).eq('id', S.o.id).select().single();
   if (r.error) { etat('Choix non enregistrés : ' + r.error.message, true); return false; }
   const c = cabinet(), v = identite();
