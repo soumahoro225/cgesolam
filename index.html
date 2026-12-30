@@ -285,4 +285,14 @@ $('f').addEventListener('input',msg);$('f').addEventListener('change',msg);$('f'
 addEventListener('pageshow',()=>setTimeout(msg));for(const i of ['wa','mail'])for(const e of ['pointerdown','click'])$(i).addEventListener(e,msg);
 
 }</script>
+<script>
+// Compteur de visites : anonyme, sans cookie. Les appareils de l'équipe (espace interne déjà ouvert) et les robots ne comptent pas.
+addEventListener('load',()=>{try{
+  if(location.hostname!='cge-solam.com'||navigator.webdriver||localStorage.getItem('cge_sub_gest'))return;
+  let s='';try{s=new URL(document.referrer).hostname}catch{}
+  if(s==location.hostname)s='';
+  const B='https://dsbzcvdiuqtzxedladks.supabase.co',k='sb_publishable_v4db24o0AyO5ewzqQxTo8Q_OteWmr6J';
+  fetch(B+'/rest/v1/rpc/noter_visite',{method:'POST',keepalive:true,headers:{apikey:k,'Content-Type':'application/json'},body:JSON.stringify({p_source:s,p_mobile:/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)})}).catch(()=>{});
+}catch{}});
+</script>
 </body></html>

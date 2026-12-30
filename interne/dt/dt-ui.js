@@ -1,6 +1,6 @@
 // Dossier technique : interface (onglet Foncier)
-import * as T from './dt-trace.js?v=a7bed67019';
-import * as D from './dt-core.js?v=a7bed67019';
+import * as T from './dt-trace.js?v=622f98a591';
+import * as D from './dt-core.js?v=622f98a591';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
