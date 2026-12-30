@@ -308,6 +308,7 @@
       data = { depuis: heure(-40), visites: vt, pages: Math.round(vt * 1.4), mobiles: Math.round(vt * 0.7), aujourdhui: vj[vj.length - 1].n, maintenant: 1, jours: vj, sources: [{ source: 'www.google.com', n: vg }, { source: '', n: vt - vg - vf }, { source: 'm.facebook.com', n: vf }] };
     }
     if (nom === 'mdp_expire') data = false;
+    if (nom === 'ecad_symbologie' && compte) { trouver('ecad_couches', p.p_couche).symbologie = copie(p.p_style); garder(); }
     if (nom === 'parcelles_geojson' && compte) data = carteFonciere();
     if (nom === 'import_parcelles_geojson' && estAdmin()) data = importer('parcelles', p);
     if (nom === 'import_ilots_geojson' && estAdmin()) data = importer('ilots', p);

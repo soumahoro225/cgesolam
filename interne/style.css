@@ -134,6 +134,22 @@ body.comptoir-seul .subtabs [data-grp=gest]:not([data-sub=loc]):not([data-sub=im
 .ec-lay button{border:0;background:none;cursor:pointer;color:var(--navy);font-size:15px;padding:2px 4px}
 .ec-leg{display:flex;flex-direction:column;gap:5px;font-size:13px}.ec-leg i{display:inline-block;width:16px;height:12px;border:1.5px solid;margin-right:8px;vertical-align:-1px}
 #ecWrap:fullscreen{background:#fff;padding:12px;margin:0}#ecWrap:fullscreen #ecMap,#ecWrap:fullscreen .ec-side{height:calc(100vh - 24px);max-height:none}
+.ec-pop{font-size:12.5px}.ec-pop td{padding:3px 0;overflow-wrap:anywhere}.ec-pop td:first-child{padding-right:10px;color:var(--muted);width:42%}.ec-pop td:last-child{font-weight:600}
+.ec-ph{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:8px}.ec-ph a{display:block;font-size:12px}.ec-ph img{display:block;width:100%;height:130px;object-fit:cover;border-radius:6px;background:var(--na-bg)}.ec-ph a.ko{padding:10px;border-radius:6px;background:var(--na-bg);overflow-wrap:anywhere}
+.ec-act{display:flex;gap:6px;padding:4px 0 8px}.ec-act button{flex:1;border:1px solid var(--line);border-radius:6px;background:#f6f7fb;color:var(--navy);font:600 12.5px "Public Sans",Arial,sans-serif;padding:6px 4px;cursor:pointer}.ec-act button:hover,.ec-act button[aria-expanded=true]{background:#e6f4fa}
+.ec-lay:has(+.ec-act){border-bottom:0}
+.ec-sty:not(:empty){border:1px solid var(--line);border-radius:8px;padding:4px 10px 8px;margin-bottom:8px;font-size:13px}.ec-sty p{margin:6px 0 0;font-size:12.5px}.ec-sty select{margin-top:3px;padding:6px 8px}
+.ec-sty .ec-note:empty{display:none}.ec-sty .btn.small{padding:6px 10px}
+.ec-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ec-cols{max-height:190px;overflow:auto;margin-top:8px}
+.ec-col{display:flex;align-items:center;gap:8px;padding:3px 0;cursor:pointer}.ec-col span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ec-col input[type=color]{width:34px;height:24px;padding:1px;border:1px solid #c9cbd8;border-radius:4px;background:#fff;flex:none}
+.ec-rng{display:grid;grid-template-columns:105px 1fr;align-items:center;gap:8px;padding:3px 0}.ec-rng input{width:100%;min-width:0}
+.ec-tab{grid-column:1/-1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.ec-tabs{overflow:auto;max-height:320px;margin:8px 0;border:1px solid var(--line);border-radius:8px;position:relative}
+.ec-tabs th{position:sticky;top:0;z-index:1}.ec-tabs th button{border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:0;white-space:nowrap}
+.ec-tabs th.num,.ec-tabs td.num{text-align:right}.ec-tabs td{max-width:320px;overflow:hidden;text-overflow:ellipsis}.ec-tabs td button{border:0;background:none;color:var(--navy);cursor:pointer;font-size:15px;padding:0 4px}
+.ec-tabs tr[data-i]{cursor:pointer}.ec-tabs tr[data-i]:hover td{background:#f6f7fb}.ec-tabs tr.sel td{background:#fde9dd}
+#ecWrap.avec-table:fullscreen{grid-template-rows:minmax(0,1fr) auto}#ecWrap.avec-table:fullscreen #ecMap,#ecWrap.avec-table:fullscreen .ec-side{height:100%;min-height:0}#ecWrap.avec-table:fullscreen .ec-tabs{max-height:30vh}
 .ec-card{cursor:pointer;text-align:left}.ec-card:hover{border-color:var(--navy)}
 .leaflet-tooltip.ec-tip{background:transparent;border:0;box-shadow:none;padding:0;font:700 11px "Public Sans",Arial,sans-serif;color:#16202a;text-shadow:0 0 3px #fff,0 0 3px #fff}
 .leaflet-tooltip.ec-tip:before{display:none}

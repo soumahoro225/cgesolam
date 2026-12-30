@@ -1,5 +1,5 @@
 /* CGE SOLAM · Achats et fournisseurs : factures d'achat, TVA déductible, justificatifs, règlements */
-import { $, esc, dfr, today, fcfa, jours, MODES, opts } from './comptoir.js?v=fe6c69a84a';
+import { $, esc, dfr, today, fcfa, jours, MODES, opts } from './comptoir.js?v=3180030fd8';
 
 const sb = () => window.gpSB, G = () => window.gpG;
 const ST = { a_payer: ['À payer', 'warn'], partiel: ['Payé en partie', 'info'], paye: ['Payé', 'ok'], annule: ['Annulé', 'na'] };

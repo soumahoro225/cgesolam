@@ -1,6 +1,6 @@
 // Certificat de localisation : interface (Foncier)
-import * as D from '../dt/dt-core.js?v=fe6c69a84a';
-import * as C from './cl-core.js?v=fe6c69a84a';
+import * as D from '../dt/dt-core.js?v=3180030fd8';
+import * as C from './cl-core.js?v=3180030fd8';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

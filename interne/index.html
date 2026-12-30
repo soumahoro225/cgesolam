@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <!-- Seuls les scripts de ce site peuvent s'exécuter. Un script écrit directement dans la page serait bloqué : le mettre dans un fichier .js. Si l'adresse de la base change dans config.js, la changer aussi ici. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://server.arcgisonline.com; connect-src 'self' blob: data: https://dsbzcvdiuqtzxedladks.supabase.co wss://dsbzcvdiuqtzxedladks.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://server.arcgisonline.com https://raw.githubusercontent.com; connect-src 'self' blob: data: https://dsbzcvdiuqtzxedladks.supabase.co wss://dsbzcvdiuqtzxedladks.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CGE SOLAM, espace interne</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="images/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=Orbitron:wght@800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=fe6c69a84a">
+<link rel="stylesheet" href="style.css?v=3180030fd8">
 </head>
 <body>
-<script src="config.js?v=fe6c69a84a"></script>
+<script src="config.js?v=3180030fd8"></script>
 <div id="gate">
 <form id="gateForm">
 <div class="logo" style="color:var(--navy)"><img src="images/logo.svg" alt=""><span><strong>CGE SOLAM</strong><small>Cabinet de géomètre-expert agréé</small></span></div>
@@ -1037,8 +1037,13 @@
 <div class="ec-box" id="ecStats"></div>
 <div class="ec-box"><strong style="color:var(--navy)">Couches</strong><div id="ecLayers" style="margin-top:6px"></div></div>
 <div class="ec-box"><strong style="color:var(--navy)">Ajouter des données</strong><p class="muted" style="font-size:12.5px;margin:4px 0 6px">DWG ou DXF du lotissement (parcelles et îlots reconstruits automatiquement), ou GeoJSON. Plusieurs fichiers possibles.</p><input type="file" id="ecFile" accept=".dwg,.dxf,.geojson,.json" multiple><p id="ecUp" class="muted" style="font-size:13px;margin:6px 0 0"></p></div>
-<div class="ec-box ec-leg"><span><i style="background:rgba(31,122,77,.35);border-color:#1f7a4d"></i>Parcelle</span><span><i style="background:rgba(217,139,0,.4);border-color:#d98b00"></i>Plusieurs numéros</span><span><i style="background:rgba(179,38,30,.4);border-color:#b3261e"></i>Numéro absent ou en double</span><span><i style="background:transparent;border:2px solid #0a4180"></i>Îlot</span></div>
+<div class="ec-box ec-leg hide" id="ecLeg"></div>
 </aside>
+<div class="ec-tab hide" id="ecTab" role="region" aria-labelledby="ecTabT">
+<div class="row" style="justify-content:space-between;align-items:center;gap:8px"><strong id="ecTabT" style="color:var(--navy)"></strong><div class="row" style="gap:6px"><input type="text" id="ecTabQ" placeholder="Filtrer les lignes" aria-label="Filtrer les lignes de la table" style="width:200px"><button type="button" class="btn small sec" id="ecTabCsv">Exporter en CSV</button><button type="button" class="btn small sec" id="ecTabClose">Fermer</button></div></div>
+<div class="ec-tabs" id="ecTabS" tabindex="0" aria-label="Lignes de la table"><table class="dt-tab"><thead id="ecTabH"></thead><tbody id="ecTabR"></tbody></table></div>
+<div class="row" style="justify-content:space-between;align-items:center;font-size:13px"><span id="ecTabN" class="muted" role="status"></span><div class="row" style="gap:6px;align-items:center"><button type="button" class="btn small sec" id="ecTabPrev">Précédente</button><span id="ecTabPg"></span><button type="button" class="btn small sec" id="ecTabNext">Suivante</button></div></div>
+</div>
 </div>
 </section>
 </div>
@@ -1167,37 +1172,37 @@
 </div>
 </main>
 
-<script src="gestion/erreurs.js?v=fe6c69a84a"></script>
-<script src="topo/controle-gnss.js?v=fe6c69a84a"></script>
-<script src="onglets.js?v=fe6c69a84a"></script>
+<script src="gestion/erreurs.js?v=3180030fd8"></script>
+<script src="topo/controle-gnss.js?v=3180030fd8"></script>
+<script src="onglets.js?v=3180030fd8"></script>
 <script src="vendor/supabase.js"></script>
-<script src="essai/base-fictive.js?v=fe6c69a84a"></script>
-<script src="gestion.js?v=fe6c69a84a"></script>
-<script type="module" src="reglages-metier.js?v=fe6c69a84a"></script>
-<script type="module" src="dt/dt-ui.js?v=fe6c69a84a"></script>
-<script type="module" src="sig/sig-ui.js?v=fe6c69a84a"></script>
-<script type="module" src="topo/dwg-audit.js?v=fe6c69a84a"></script>
-<script type="module" src="cl/cl-ui.js?v=fe6c69a84a"></script>
-<script type="module" src="foncier-ogeci.js?v=fe6c69a84a"></script>
-<script type="module" src="photo/photo-ui.js?v=fe6c69a84a"></script>
-<script type="module" src="sig/ecad-ui.js?v=fe6c69a84a"></script>
-<script type="module" src="sig/adr-ui.js?v=fe6c69a84a"></script>
-<script type="module" src="gestion/planning.js?v=fe6c69a84a"></script>
-<script type="module" src="gestion/materiel.js?v=fe6c69a84a"></script>
-<script type="module" src="gestion/activite.js?v=fe6c69a84a"></script>
-<script type="module" src="gestion/securite.js?v=fe6c69a84a"></script>
-<script type="module" src="gestion/location.js?v=fe6c69a84a"></script>
-<script type="module" src="gestion/impression.js?v=fe6c69a84a"></script>
-<script type="module" src="gestion/facturation.js?v=fe6c69a84a"></script>
-<script type="module" src="gestion/procedures.js?v=fe6c69a84a"></script>
-<script type="module" src="gestion/comptabilite.js?v=fe6c69a84a"></script>
-<script type="module" src="gestion/achats.js?v=fe6c69a84a"></script>
-<script type="module" src="gestion/accueil.js?v=fe6c69a84a"></script>
-<script type="module" src="gestion/carte.js?v=fe6c69a84a"></script>
-<script type="module" src="gestion/rentabilite.js?v=fe6c69a84a"></script>
-<script type="module" src="gestion/opportunites.js?v=fe6c69a84a"></script>
-<script type="module" src="ged/ged-ui.js?v=fe6c69a84a"></script>
-<script type="module" src="gestion/suivi.js?v=fe6c69a84a"></script>
-<script type="module" src="gestion/logs.js?v=fe6c69a84a"></script>
+<script src="essai/base-fictive.js?v=3180030fd8"></script>
+<script src="gestion.js?v=3180030fd8"></script>
+<script type="module" src="reglages-metier.js?v=3180030fd8"></script>
+<script type="module" src="dt/dt-ui.js?v=3180030fd8"></script>
+<script type="module" src="sig/sig-ui.js?v=3180030fd8"></script>
+<script type="module" src="topo/dwg-audit.js?v=3180030fd8"></script>
+<script type="module" src="cl/cl-ui.js?v=3180030fd8"></script>
+<script type="module" src="foncier-ogeci.js?v=3180030fd8"></script>
+<script type="module" src="photo/photo-ui.js?v=3180030fd8"></script>
+<script type="module" src="sig/ecad-ui.js?v=3180030fd8"></script>
+<script type="module" src="sig/adr-ui.js?v=3180030fd8"></script>
+<script type="module" src="gestion/planning.js?v=3180030fd8"></script>
+<script type="module" src="gestion/materiel.js?v=3180030fd8"></script>
+<script type="module" src="gestion/activite.js?v=3180030fd8"></script>
+<script type="module" src="gestion/securite.js?v=3180030fd8"></script>
+<script type="module" src="gestion/location.js?v=3180030fd8"></script>
+<script type="module" src="gestion/impression.js?v=3180030fd8"></script>
+<script type="module" src="gestion/facturation.js?v=3180030fd8"></script>
+<script type="module" src="gestion/procedures.js?v=3180030fd8"></script>
+<script type="module" src="gestion/comptabilite.js?v=3180030fd8"></script>
+<script type="module" src="gestion/achats.js?v=3180030fd8"></script>
+<script type="module" src="gestion/accueil.js?v=3180030fd8"></script>
+<script type="module" src="gestion/carte.js?v=3180030fd8"></script>
+<script type="module" src="gestion/rentabilite.js?v=3180030fd8"></script>
+<script type="module" src="gestion/opportunites.js?v=3180030fd8"></script>
+<script type="module" src="ged/ged-ui.js?v=3180030fd8"></script>
+<script type="module" src="gestion/suivi.js?v=3180030fd8"></script>
+<script type="module" src="gestion/logs.js?v=3180030fd8"></script>
 </body>
 </html>

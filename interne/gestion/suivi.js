@@ -1,5 +1,5 @@
 /* CGE SOLAM · Suivi client : lien privé d'une affaire, à transmettre au client (réservé à la direction) */
-import { $, esc, dfr, today } from './comptoir.js?v=fe6c69a84a';
+import { $, esc, dfr, today } from './comptoir.js?v=3180030fd8';
 
 const sb = () => window.gpSB, G = () => window.gpG;
 let cur = null, lien = null, docs = [], versions = [], partages = [], neuf = null;
