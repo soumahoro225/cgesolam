@@ -1,5 +1,5 @@
 // Adressage : rues déduites des façades de lots, numérotation, noms importés (sans DOM)
-import * as D from '../dt/dt-core.js?v=7481a14dae';
+import * as D from '../dt/dt-core.js?v=7ca739e111';
 
 // ------------------------------------------------------------ lecture des noms (CSV, TXT, Excel .xlsx)
 export async function lireNoms(file, JSZip) {

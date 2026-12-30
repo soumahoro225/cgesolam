@@ -1,10 +1,10 @@
 /* CGE SOLAM · Logs et métriques en temps réel (direction seulement) */
-import { $, esc, dfr } from './comptoir.js?v=7481a14dae';
-import { aLOuverture, visible } from './onglet.js?v=7481a14dae';
+import { $, esc, dfr } from './comptoir.js?v=7ca739e111';
+import { aLOuverture, visible } from './onglet.js?v=7ca739e111';
 
 const G = () => window.gpG, sb = () => window.gpSB;
 const LOT = 200, CADENCE = 10000;
-const OBJETS = { absences: 'Absence', achat_paiements: 'Règlement d’achat', achats: 'Achat', clients: 'Client', couts_horaires: 'Coût horaire', devis: 'Devis', documents: 'Document', dossiers: 'Affaire', dt_registre: 'Dossier technique', equipe_fiches: 'Fiche de l’équipe', factures: 'Facture', fournisseurs: 'Fournisseur', impressions: 'Impression', interventions: 'Intervention', locations: 'Location', materiel: 'Matériel', opportunites: 'Appel d’offres ou prospect', paiements: 'Paiement', parametres: 'Réglage', pointages: 'Feuille d’activité', procedures: 'Procédure', profils: 'Compte de l’équipe', suivi_documents: 'Document montré au client', suivi_liens: 'Suivi client' };
+const OBJETS = { absences: 'Absence', achat_paiements: 'Règlement d’achat', achats: 'Achat', clients: 'Client', couts_horaires: 'Coût horaire', devis: 'Devis', documents: 'Document', dossiers: 'Affaire', dt_registre: 'Dossier technique', equipe_fiches: 'Fiche de l’équipe', factures: 'Facture', fournisseurs: 'Fournisseur', impressions: 'Impression', interventions: 'Intervention', locations: 'Location', materiel: 'Matériel', offre_bibliotheque: 'Bibliothèque des offres', opportunites: 'Appel d’offres ou prospect', paiements: 'Paiement', parametres: 'Réglage', pointages: 'Feuille d’activité', procedures: 'Procédure', profils: 'Compte de l’équipe', suivi_documents: 'Document montré au client', suivi_liens: 'Suivi client' };
 const ACTIONS = { ajout: ['Ajout', 'ok'], modification: ['Modification', 'info'], suppression: ['Suppression', 'ko'] };
 const CONNEXIONS = { connexion: ['Connexion', 'ok'], ouverture: ['Ouverture', 'na'], deconnexion: ['Déconnexion', 'na'], inactivite: ['Inactivité', 'warn'], echec: ['Mot de passe erroné', 'ko'], mdp_change: ['Mot de passe changé', 'info'] };
 const nb = n => (+n || 0).toLocaleString('fr-FR');
