@@ -4,6 +4,7 @@
 const HEX = /^#[0-9a-f]{6}$/i;
 const borner = (v, a, b, d) => (v !== '' && v != null && isFinite(v) ? Math.min(b, Math.max(a, +v)) : d);
 const VERT = '#1f7a4d', AMBRE = '#d98b00', ROUGE = '#b3261e', MARINE = '#0a4180', ROUILLE = '#b84a10', GRIS = '#8a949e';
+const LIGNE = f => /LineString$/.test((f.geometry || {}).type);
 export const MAX_VALEURS = 40;
 export const RAMPES = {
   bleu: { nom: 'Bleus', c: ['#deebf7', '#6baed6', '#08306b'] },
@@ -57,6 +58,7 @@ export function parDefaut(genre, gj) {
     return s;
   }
   if (gj && gj.features.length && gj.features.every(f => !f.geometry || /Point$/.test(f.geometry.type))) return { ...s, opacite: 1, trait: '#ffffff', epaisseur: 1 };
+  if (gj && gj.features.some(f => LIGNE(f))) return { ...s, opacite: gj.features.some(f => /Polygon$/.test((f.geometry || {}).type)) ? 0.5 : 1 };
   return s;
 }
 // Un style lu dans la base vient d'un autre poste : seules des couleurs et des nombres valides passent.
@@ -76,8 +78,9 @@ export function couleurDe(s, p) {
   if (s.mode === 'tranches') { const v = nombre((p || {})[s.champ]), e = v == null ? null : s.classes.find(x => v <= x.max); return e ? e.c : s.autres; }
   return s.fond;
 }
+// L'opacité règle le remplissage, ou le trait lui-même quand l'objet est une ligne
 export function versLeaflet(s) {
-  return f => { const c = couleurDe(s, f.properties); return { color: s.trait || c, weight: s.epaisseur, stroke: s.epaisseur > 0, fill: s.remplir && !/LineString$/.test((f.geometry || {}).type), fillColor: c, fillOpacity: s.opacite, radius: s.rayon }; };
+  return f => { const c = couleurDe(s, f.properties), ligne = LIGNE(f); return { opacity: ligne ? s.opacite : 1, color: s.trait || c, weight: s.epaisseur, stroke: s.epaisseur > 0, fill: s.remplir && !ligne, fillColor: c, fillOpacity: s.opacite, radius: s.rayon }; };
 }
 
 const NOMS = { OK: 'Parcelle', PLUSIEURS_NUMEROS: 'Plusieurs numéros' };
