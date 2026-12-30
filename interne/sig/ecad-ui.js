@@ -1,9 +1,9 @@
 // e-cadastre : cartothèque des localités et SIG web (Leaflet + Supabase)
-import * as D from '../dt/dt-core.js?v=7c693e6bb8';
-import * as G from './sig-core.js?v=7c693e6bb8';
-import { leaflet, fonds } from './leaflet.js?v=7c693e6bb8';
-import * as Y from './ecad-symbologie.js?v=7c693e6bb8';
-import * as T from './ecad-table.js?v=7c693e6bb8';
+import * as D from '../dt/dt-core.js?v=8f93b8167f';
+import * as G from './sig-core.js?v=8f93b8167f';
+import { leaflet, fonds } from './leaflet.js?v=8f93b8167f';
+import * as Y from './ecad-symbologie.js?v=8f93b8167f';
+import * as T from './ecad-table.js?v=8f93b8167f';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

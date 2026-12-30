@@ -1,8 +1,8 @@
 /* CGE SOLAM · préparation de l'offre technique d'un appel d'offres : choix du personnel, du matériel et des références, puis document Word */
-import { $, esc, dfr } from './comptoir.js?v=7c693e6bb8';
-import { tout } from './onglet.js?v=7c693e6bb8';
-import { MISSIONS, deviner } from './offre-textes.js?v=7c693e6bb8';
-import { construire } from './offre-word.js?v=7c693e6bb8';
+import { $, esc, dfr } from './comptoir.js?v=8f93b8167f';
+import { tout } from './onglet.js?v=8f93b8167f';
+import { MISSIONS, deviner } from './offre-textes.js?v=8f93b8167f';
+import { construire } from './offre-word.js?v=8f93b8167f';
 
 const sb = () => window.gpSB, G = () => window.gpG, CAB = window.CGE_CONFIG.cabinet;
 const lecture = () => document.body.classList.contains('lecture-seule');

@@ -1,13 +1,14 @@
 /* CGE SOLAM · fiches de l'équipe : photo, CV, poste et date d'entrée de chaque membre (direction seulement) */
-import { $, esc, today } from './comptoir.js?v=7c693e6bb8';
-import { aLOuverture, tout } from './onglet.js?v=7c693e6bb8';
+import { $, esc, today } from './comptoir.js?v=8f93b8167f';
+import { aLOuverture, tout } from './onglet.js?v=8f93b8167f';
 
 const G = () => window.gpG, fichiers = () => window.gpSB.storage.from('equipe');
 const COTE = 480, MAX = 10485760;
 const TYPES = { pdf: 'application/pdf', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png' };
 const POSTES = ['Géomètre-expert', 'Ingénieur géomètre', 'Technicien géomètre', 'Assistante de direction', 'Informaticien', 'Aide topo'];
+const BUREAUX = ['Abidjan', 'Bondoukou']; // un onglet chacun, liste reprise dans la base
 const photos = new Map(); // chemin du fichier → adresse locale de l'image déjà lue
-let F = null, M = [], tour = 0; // F : fiches des comptes ; M : membres sans compte
+let F = null, M = [], tour = 0, bureau = null; // F : fiches des comptes ; M : membres sans compte
 
 const membre = id => M.find(x => x.agent_id === id);
 const fiche = id => membre(id) || (F || []).find(x => x.agent_id === id) || { agent_id: id };
@@ -37,15 +38,21 @@ async function charger() {
 
 function rendre() {
   const gens = [...G().team, ...M.map(m => ({ id: m.agent_id, nom: m.nom, sans: true, initiales: m.nom.split(/\s+/).slice(0, 2).map(x => x[0]).join('').toUpperCase() }))];
-  $('fiList').innerHTML = gens.map(p => {
+  // Un membre sans bureau reste visible dans « À classer », qui disparaît une fois vide.
+  const de = p => fiche(p.id).bureau || '', nb = b => gens.filter(p => de(p) === b).length, onglets = nb('') ? [...BUREAUX, ''] : BUREAUX;
+  if (!onglets.includes(bureau)) bureau = onglets.find(nb) ?? BUREAUX[0];
+  $('fiBureaux').innerHTML = onglets.map(b => '<button type="button" role="tab" data-bu="' + b + '" aria-controls="fiList" aria-selected="' + (b === bureau) + '">' + (b || 'À classer') + ' (' + nb(b) + ')</button>').join('');
+  $('fiBureaux').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { bureau = b.dataset.bu; rendre(); $('fiBureaux').querySelector('[aria-selected=true]').focus(); }));
+  $('fiList').innerHTML = gens.filter(p => de(p) === bureau).map(p => {
     const f = fiche(p.id), id = esc(p.id), nom = esc(p.nom || '—');
     return '<article class="fi" data-id="' + id + '"><div class="fi-ph" data-ph>' + esc(p.initiales || (p.nom || '?')[0]) + '</div><div class="fi-t"><strong>' + nom + '</strong><span class="muted"><span data-po>' + esc(f.poste || 'Poste à préciser') + '</span>' + (p.sans ? ' · sans compte' : p.actif === false ? ' · compte fermé' : '') + '</span>' + (f.a_verifier ? '<span><span class="pill warn">' + esc(f.a_verifier) + ', à vérifier</span> <button type="button" class="lien" data-ok>C’est vérifié</button></span>' : '')
       + '<div class="fi-a"><label class="lien">' + (f.photo ? 'Changer la photo' : 'Ajouter une photo') + '<input type="file" class="fi-f" data-photo accept="image/*" aria-label="Photo de ' + nom + '"></label>' + (f.photo ? '<button type="button" class="lien" data-ret="photo">Retirer</button>' : '') + '</div></div>'
       + '<div class="fi-c"><label class="lbl" for="fiP_' + id + '">Poste</label><select id="fiP_' + id + '" data-poste>' + ['', ...POSTES, ...(f.poste && !POSTES.includes(f.poste) ? [f.poste] : [])].map(x => '<option value="' + esc(x) + '"' + (x === (f.poste || '') ? ' selected' : '') + '>' + (esc(x) || 'À préciser') + '</option>').join('') + '</select></div>'
+      + '<div class="fi-c"><label class="lbl" for="fiB_' + id + '">Bureau</label><select id="fiB_' + id + '" data-bureau>' + ['', ...BUREAUX].map(x => '<option value="' + x + '"' + (x === (f.bureau || '') ? ' selected' : '') + '>' + (x || 'À classer') + '</option>').join('') + '</select></div>'
       + '<div class="fi-c"><label class="lbl" for="fiD_' + id + '">Date d’entrée</label><input type="date" id="fiD_' + id + '" min="1950-01-01" max="2100-12-31" value="' + esc(f.date_entree || '') + '"><span class="muted" data-anc>' + anciennete(f.date_entree) + '</span></div>'
       + '<div class="fi-c"><span class="lbl">CV</span>' + (f.cv ? '<button type="button" class="lien fi-n" data-cvdl title="Télécharger le CV">' + esc(f.cv_nom || 'CV') + '</button>' : '<span class="muted">Aucun CV déposé</span>')
       + '<div class="fi-a"><label class="lien">' + (f.cv ? 'Remplacer' : 'Déposer un CV') + '<input type="file" class="fi-f" data-cv accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" aria-label="CV de ' + nom + '"></label>' + (f.cv ? '<button type="button" class="lien" data-ret="cv">Retirer</button>' : '') + '</div></div>' + (p.sans ? '<div class="fi-c"><button type="button" class="lien" data-sup>Supprimer cette fiche</button></div>' : '') + '</article>';
-  }).join('');
+  }).join('') || '<p class="muted">Aucun membre rattaché à ' + bureau + ' pour l’instant. Le bureau se choisit sur la fiche de chaque membre.</p>';
   $('fiList').querySelectorAll('.fi').forEach(brancher);
 }
 
@@ -71,6 +78,12 @@ function brancher(el) {
   po.addEventListener('change', async () => {
     if (await changer(id, { poste: po.value || null })) { el.querySelector('[data-po]').textContent = po.value || 'Poste à préciser'; G().toast('Poste enregistré.'); }
     else po.value = fiche(id).poste || '';
+  });
+  const bu = el.querySelector('[data-bureau]');
+  bu.addEventListener('change', async () => {
+    const v = bu.value;
+    if (await changer(id, { bureau: v || null })) { rendre(); G().toast(v ? 'Membre rattaché à ' + v + '.' : 'Membre à classer.'); }
+    else bu.value = fiche(id).bureau || '';
   });
   const d = el.querySelector('input[type=date]');
   const garder = async sortie => {
@@ -152,7 +165,7 @@ addEventListener('gp-membre-supprime', async e => {
 });
 $('fiAjout').addEventListener('submit', async e => {
   e.preventDefault(); const nom = $('fiNom').value.trim(), b = $('fiAjout').querySelector('button'); if (!nom) return;
-  b.disabled = true; const r = await window.gpSB.from('equipe_membres').insert({ nom }).select().single(); b.disabled = false;
+  b.disabled = true; const r = await window.gpSB.from('equipe_membres').insert(bureau ? { nom, bureau } : { nom }).select().single(); b.disabled = false;
   if (r.error) { etat('Ajout refusé : ' + r.error.message, true); return; }
   $('fiNom').value = ''; M = M.concat(r.data).sort((a, b) => a.nom.localeCompare(b.nom, 'fr')); rendre(); G().toast(nom + ' ajouté à l’équipe.');
 });
