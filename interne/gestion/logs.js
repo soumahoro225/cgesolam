@@ -1,6 +1,6 @@
 /* CGE SOLAM · Logs et métriques en temps réel (direction seulement) */
-import { $, esc, dfr } from './comptoir.js?v=622f98a591';
-import { aLOuverture, visible } from './onglet.js?v=622f98a591';
+import { $, esc, dfr } from './comptoir.js?v=fe6c69a84a';
+import { aLOuverture, visible } from './onglet.js?v=fe6c69a84a';
 
 const G = () => window.gpG, sb = () => window.gpSB;
 const LOT = 200, CADENCE = 10000;
@@ -52,7 +52,8 @@ function etat(cls, texte) { $('lgEtat').className = 'pill ' + cls; $('lgEtat').t
 
 // ---------- visites du site public ----------
 async function visites() {
-  const r = await sb().rpc('visites_site', { p_jours: +$('lgPer').value });
+  const tour = visites.tour = (visites.tour || 0) + 1, r = await sb().rpc('visites_site', { p_jours: +$('lgPer').value });
+  if (tour !== visites.tour) return; // une demande plus récente est partie, par exemple après un changement de période
   if (r.error) { V = null; $('viDepuis').textContent = ''; $('viCorps').innerHTML = '<p class="msg">' + (['PGRST202', '42883'].includes(r.error.code) ? 'Le compteur de visites n’est pas encore installé dans la base (fichier base/visites.sql).' : 'Visites illisibles : ' + esc(r.error.message)) + '</p>'; return; }
   V = r.data;
   // Liaison à part : si ce compteur manque dans la base, les logs restent en direct.
