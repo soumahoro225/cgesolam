@@ -39,7 +39,7 @@ $('seForm').addEventListener('submit', async e => {
 });
 
 // ---------- sauvegarde ----------
-const TABLES = ['profils', 'clients', 'dossiers', 'taches', 'journal', 'interventions', 'materiel', 'intervention_materiel', 'absences', 'documents', 'document_versions', 'suivi_liens', 'suivi_documents', 'pointages', 'pointage_temps', 'pointage_depenses', 'locations', 'location_lignes', 'impressions', 'impression_lignes', 'tarifs_impression', 'devis', 'devis_lignes', 'factures', 'facture_lignes', 'paiements', 'relances', 'procedure_modeles', 'procedures', 'procedure_etapes', 'procedure_pieces', 'comptes', 'ecritures', 'ecriture_lignes', 'fournisseurs', 'categories_achat', 'achats', 'achat_paiements', 'opportunites', 'opportunite_pieces', 'parametres', 'connexions', 'alertes', 'journal_actions', 'journal_erreurs'];
+const TABLES = ['profils', 'clients', 'dossiers', 'taches', 'journal', 'interventions', 'materiel', 'intervention_materiel', 'absences', 'documents', 'document_versions', 'suivi_liens', 'suivi_documents', 'pointages', 'pointage_temps', 'pointage_depenses', 'locations', 'location_lignes', 'impressions', 'impression_lignes', 'tarifs_impression', 'devis', 'devis_lignes', 'factures', 'facture_lignes', 'paiements', 'relances', 'procedure_modeles', 'procedures', 'procedure_etapes', 'procedure_pieces', 'comptes', 'ecritures', 'ecriture_lignes', 'fournisseurs', 'categories_achat', 'achats', 'achat_paiements', 'opportunites', 'opportunite_pieces', 'parametres', 'connexions', 'alertes', 'journal_actions', 'journal_erreurs', 'visites'];
 function csv(rows) {
   if (!rows.length) return '';
   const cols = [...new Set(rows.flatMap(r => Object.keys(r)))];
@@ -56,7 +56,7 @@ $('seExport').addEventListener('click', async () => {
       let rows = [], from = 0;
       for (;;) {
         const r = await sb().from(t).select('*').range(from, from + 999);
-        if (r.error && t.startsWith('journal_') && r.error.code === 'PGRST205') break; // journaux pas encore installés (base/logs.sql)
+        if (r.error && (t.startsWith('journal_') || t === 'visites') && r.error.code === 'PGRST205') break; // pas encore installés (base/logs.sql, base/visites.sql)
         if (r.error) throw new Error('la table « ' + t + ' » n’a pas pu être lue (' + r.error.message + '). Aucune sauvegarde n’a été téléchargée, recommencez.');
         rows = rows.concat(r.data || []); if (!r.data || r.data.length < 1000) break; from += 1000;
       }

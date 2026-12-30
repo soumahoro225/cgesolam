@@ -1,6 +1,6 @@
 /* CGE SOLAM · Logs et métriques en temps réel (direction seulement) */
-import { $, esc, dfr } from './comptoir.js?v=a7bed67019';
-import { aLOuverture, visible } from './onglet.js?v=a7bed67019';
+import { $, esc, dfr } from './comptoir.js?v=fe6c69a84a';
+import { aLOuverture, visible } from './onglet.js?v=fe6c69a84a';
 
 const G = () => window.gpG, sb = () => window.gpSB;
 const LOT = 200, CADENCE = 10000;
@@ -12,6 +12,7 @@ const taille = o => o < 1048576 ? nb(Math.ceil(o / 1024)) + ' Ko' : (o / 1048576
 const heure = d => { const x = new Date(d); return x.toLocaleDateString('fr-FR') + ' ' + x.toLocaleTimeString('fr-FR'); };
 const nom = id => { const p = G().team.find(t => t.id === id); return p ? p.nom : id ? 'Compte supprimé' : 'Base ou lien client'; };
 
+let V = null, canalV = null;
 let M = null, lignes = [], nbLots = 1, canal = null, direct = false, minuterie = null, enCours = false, encore = false, vus = null;
 
 // ---------- lecture ----------
@@ -36,7 +37,7 @@ async function charger() {
     const absent = [m, a, e].some(r => r.error && ['PGRST202', 'PGRST205', '42P01', '42883'].includes(r.error.code));
     if (absent) { arreter(); M = null; etat('na', 'Non installé'); $('lgKpi').innerHTML = $('lgGraphe').innerHTML = $('lgMembres').innerHTML = $('lgJours').innerHTML = ''; $('lgPlus').classList.add('hide'); $('lgListe').innerHTML = '<p class="msg">Les journaux ne sont pas encore installés dans la base (fichier base/logs.sql).</p>'; return; }
     const ko = [m, a, c, e].find(r => r.error); if (ko) throw new Error(ko.error.message);
-    M = m.data;
+    M = m.data; visites();
     const listes = [[a, 'le', 'action'], [c, 'le', 'connexion'], [e, 'dernier_le', 'erreur']];
     // Une liste coupée ne doit pas laisser croire que les autres types étaient seuls avant cette date.
     const limite = Math.max(0, ...listes.filter(l => !l[0].complet).map(l => +new Date(l[0].data.at(-1)[l[1]])));
@@ -48,6 +49,20 @@ async function charger() {
   finally { enCours = false; if (encore) { encore = false; setTimeout(charger, 1000); } }
 }
 function etat(cls, texte) { $('lgEtat').className = 'pill ' + cls; $('lgEtat').textContent = texte; }
+
+// ---------- visites du site public ----------
+async function visites() {
+  const tour = visites.tour = (visites.tour || 0) + 1, r = await sb().rpc('visites_site', { p_jours: +$('lgPer').value });
+  if (tour !== visites.tour) return; // une demande plus récente est partie, par exemple après un changement de période
+  if (r.error) { V = null; $('viDepuis').textContent = ''; $('viCorps').innerHTML = '<p class="msg">' + (['PGRST202', '42883'].includes(r.error.code) ? 'Le compteur de visites n’est pas encore installé dans la base (fichier base/visites.sql).' : 'Visites illisibles : ' + esc(r.error.message)) + '</p>'; return; }
+  V = r.data;
+  // Liaison à part : si ce compteur manque dans la base, les logs restent en direct.
+  if (minuterie && !canalV && sb().channel) canalV = sb().channel('visites-direction').on('postgres_changes', { event: '*', schema: 'public', table: 'visites' }, () => { clearTimeout(visites.t); visites.t = setTimeout(visites, 400); }).subscribe();
+  $('viDepuis').textContent = V.depuis ? 'Comptées depuis le ' + dfr(V.depuis) + '.' : 'Aucune visite comptée pour l’instant.';
+  const ouvert = $('viCorps').querySelector('details[open]');
+  $('viCorps').innerHTML = '<div class="kpis">' + [[nb(V.maintenant), 'Sur le site depuis 5 min'], [nb(V.aujourdhui), 'Visiteurs aujourd’hui'], [nb(V.visites), 'Visites sur la période'], [nb(V.pages), 'Pages ouvertes'], [V.visites ? Math.round(100 * V.mobiles / V.visites) + ' %' : '—', 'Sur téléphone']].map(k => '<div class="kpi"><strong>' + k[0] + '</strong><span>' + k[1] + '</span></div>').join('') + '</div><h3 class="lg-h">Visiteurs par jour</h3><div class="lg-graphe" id="viGraphe"></div><details' + (ouvert ? ' open' : '') + '><summary class="muted">Voir les chiffres par jour</summary><div class="tw" id="viJours"></div></details><h3 class="lg-h">D’où ils viennent</h3><div class="tw">' + (V.sources.length ? '<table><thead><tr><th>Origine</th><th class="num">Visites</th></tr></thead><tbody>' + V.sources.map(s => '<tr><td>' + esc(s.source || 'Accès direct ou origine inconnue') + '</td><td class="num">' + nb(s.n) + '</td></tr>').join('') + '</tbody></table>' : '<p class="muted" style="margin:0">Aucune visite sur la période.</p>') + '</div>';
+  graphe($('viGraphe'), $('viJours'), V.jours.map(j => ({ jour: j.jour, n: j.n })), 'visiteur', 'Visiteurs');
+}
 
 // ---------- temps réel : la base prévient, et une relecture régulière prend le relais si la liaison est coupée ----------
 function demarrer() {
@@ -63,7 +78,7 @@ function demarrer() {
   }
   charger();
 }
-function arreter() { clearInterval(minuterie); minuterie = null; direct = false; const c = canal; canal = null; if (c) sb().removeChannel(c); }
+function arreter() { clearInterval(minuterie); minuterie = null; direct = false; const c = canal; canal = null; if (c) sb().removeChannel(c); if (canalV) { sb().removeChannel(canalV); canalV = null; } }
 function suivre() { if (G() && visible('logs') && !document.hidden && !$('panel-dossiers').classList.contains('hide')) { if (minuterie) charger(); else demarrer(); } else if (minuterie) arreter(); }
 
 // ---------- affichage ----------
@@ -72,7 +87,7 @@ function rendre() {
   const recents = M.membres.filter(m => Date.now() - new Date(m.dernier) < 15 * 60000);
   $('lgKpi').innerHTML = [[nb(recents.length), 'Membres actifs depuis 15 min'], [nb(total), 'Actions'], [nb(S('connexions')), 'Connexions'], [nb(M.echecs), 'Mots de passe erronés'], [nb(M.erreurs), 'Erreurs techniques'], [taille(+M.taille_base), 'Taille de la base'], [taille(+M.taille_fichiers), nb(M.fichiers) + ' fichier' + (M.fichiers > 1 ? 's' : '') + ' déposé' + (M.fichiers > 1 ? 's' : '')]].map(k => '<div class="kpi"><strong>' + k[0] + '</strong><span>' + k[1] + '</span></div>').join('');
   $('lgDepuis').textContent = M.depuis ? 'Actions suivies depuis le ' + dfr(M.depuis) + '.' : 'Aucune action enregistrée pour l’instant : le suivi commence à l’installation du journal.';
-  graphe();
+  graphe($('lgGraphe'), $('lgJours'), M.jours.map(j => ({ jour: j.jour, n: j.actions })), 'action', 'Actions');
   const ms = M.membres.slice().sort((a, b) => b.actions - a.actions || new Date(b.dernier) - new Date(a.dernier));
   $('lgMembres').innerHTML = ms.length ? '<table class="stack re-t"><thead><tr><th>Membre</th><th class="num">Actions</th><th class="num">Connexions</th><th class="num">Erreurs</th><th>Dernière activité</th></tr></thead><tbody>' + ms.map(m => '<tr><td><strong>' + esc(nom(m.user_id)) + '</strong></td><td class="num" data-l="Actions">' + nb(m.actions) + '</td><td class="num" data-l="Connexions">' + nb(m.connexions) + '</td><td class="num" data-l="Erreurs">' + nb(m.erreurs) + '</td><td>' + heure(m.dernier) + '</td></tr>').join('') + '</tbody></table>' : '<p class="muted" style="margin:0">Aucune activité sur la période.</p>';
   const sel = $('lgQui'), v = sel.value, h = '<option value="">Tous</option>' + G().team.map(p => '<option value="' + esc(p.id) + '">' + esc(p.nom) + '</option>').join('');
@@ -80,20 +95,20 @@ function rendre() {
   liste();
 }
 
-function graphe() {
-  const J = M.jours, max = Math.max(1, ...J.map(j => j.actions)), W = 720, H = 170, B = 22, HAUT = 18, pas = W / J.length, l = Math.min(24, Math.max(2, pas - 2)), y = v => (H - B) - v / max * (H - B - HAUT);
-  const barre = (j, i) => { const x = i * pas + (pas - l) / 2, t = y(j.actions), r = Math.min(4, l / 2, H - B - t); return j.actions ? '<path d="M' + x + ' ' + (H - B) + 'V' + (t + r) + 'q0 ' + -r + ' ' + r + ' ' + -r + 'h' + (l - 2 * r) + 'q' + r + ' 0 ' + r + ' ' + r + 'V' + (H - B) + 'z"/>' : ''; };
-  const pasDate = Math.ceil(J.length / 7), pic = J.findIndex(j => j.actions === max), jj = d => d.slice(8, 10) + '/' + d.slice(5, 7);
-  $('lgGraphe').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Actions par jour, au plus ' + max + '. Détail dans le tableau ci-dessous."><line x1="0" x2="' + W + '" y1="' + (H - B) + '" y2="' + (H - B) + '"/>'
+function graphe(el, tableau, J, unite, titre) {
+  const max = Math.max(1, ...J.map(j => j.n)), W = 720, H = 170, B = 22, HAUT = 18, pas = W / J.length, l = Math.min(24, Math.max(2, pas - 2)), y = v => (H - B) - v / max * (H - B - HAUT);
+  const barre = (j, i) => { const x = i * pas + (pas - l) / 2, t = y(j.n), r = Math.min(4, l / 2, H - B - t); return j.n ? '<path d="M' + x + ' ' + (H - B) + 'V' + (t + r) + 'q0 ' + -r + ' ' + r + ' ' + -r + 'h' + (l - 2 * r) + 'q' + r + ' 0 ' + r + ' ' + r + 'V' + (H - B) + 'z"/>' : ''; };
+  const pasDate = Math.ceil(J.length / 7), pic = J.findIndex(j => j.n === max), jj = d => d.slice(8, 10) + '/' + d.slice(5, 7);
+  el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + titre + ' par jour, au plus ' + max + '. Détail dans le tableau ci-dessous."><line x1="0" x2="' + W + '" y1="' + (H - B) + '" y2="' + (H - B) + '"/>'
     + J.map((j, i) => '<g class="lg-j" data-i="' + i + '"><rect x="' + i * pas + '" y="0" width="' + pas + '" height="' + (H - B) + '"/>' + barre(j, i) + '</g>').join('')
     + (pic >= 0 ? '<text x="' + Math.min(W - 12, Math.max(12, (pic + .5) * pas)) + '" y="' + (y(max) - 5) + '" text-anchor="middle">' + nb(max) + '</text>' : '')
     + J.map((j, i) => (J.length - 1 - i) % pasDate ? '' : '<text x="' + Math.min(W - 16, Math.max(16, (i + .5) * pas)) + '" y="' + (H - 5) + '" text-anchor="middle">' + jj(j.jour) + '</text>').join('') + '</svg><div class="lg-bulle hide"></div>';
-  const bulle = $('lgGraphe').querySelector('.lg-bulle');
-  $('lgGraphe').querySelectorAll('.lg-j').forEach(g => {
-    g.addEventListener('pointerenter', () => { const i = +g.dataset.i; bulle.innerHTML = '<strong>' + nb(J[i].actions) + '</strong> action' + (J[i].actions > 1 ? 's' : '') + ', ' + dfr(J[i].jour); bulle.style.left = Math.min(88, Math.max(12, (i + .5) / J.length * 100)) + '%'; bulle.classList.remove('hide'); });
+  const bulle = el.querySelector('.lg-bulle');
+  el.querySelectorAll('.lg-j').forEach(g => {
+    g.addEventListener('pointerenter', () => { const i = +g.dataset.i; bulle.innerHTML = '<strong>' + nb(J[i].n) + '</strong> ' + unite + (J[i].n > 1 ? 's' : '') + ', ' + dfr(J[i].jour); bulle.style.left = Math.min(76, Math.max(24, (i + .5) / J.length * 100)) + '%'; bulle.classList.remove('hide'); });
     g.addEventListener('pointerleave', () => bulle.classList.add('hide'));
   });
-  $('lgJours').innerHTML = '<table><thead><tr><th>Jour</th><th class="num">Actions</th></tr></thead><tbody>' + J.slice().reverse().map(j => '<tr><td>' + dfr(j.jour) + '</td><td class="num">' + nb(j.actions) + '</td></tr>').join('') + '</tbody></table>';
+  tableau.innerHTML = '<table><thead><tr><th>Jour</th><th class="num">' + titre + '</th></tr></thead><tbody>' + J.slice().reverse().map(j => '<tr><td>' + dfr(j.jour) + '</td><td class="num">' + nb(j.n) + '</td></tr>').join('') + '</tbody></table>';
 }
 
 function decrire({ type, x }) {
