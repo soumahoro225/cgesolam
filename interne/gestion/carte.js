@@ -1,8 +1,8 @@
 /* CGE SOLAM · Carte des affaires, colorées selon leur statut */
-import { $, esc } from './comptoir.js?v=f9d965a2e5';
-import { lirePosition } from './calculs.js?v=f9d965a2e5';
-import { aLOuverture } from './onglet.js?v=f9d965a2e5';
-import { leaflet, fonds } from '../sig/leaflet.js?v=f9d965a2e5';
+import { $, esc } from './comptoir.js?v=99b3ed52e7';
+import { lirePosition } from './calculs.js?v=99b3ed52e7';
+import { aLOuverture } from './onglet.js?v=99b3ed52e7';
+import { leaflet, fonds } from '../sig/leaflet.js?v=99b3ed52e7';
 
 // Couleurs contrôlées pour les daltoniens ; le repère porte aussi un numéro d'étape.
 const ETAPES = { demande: ['1', '#5b6670'], preparation: ['2', '#1a78d6'], terrain: ['3', '#b86800'], traitement: ['4', '#5b35c9'], controle: ['5', '#d6408c'], livre: ['6', '#00806b'], annule: ['×', '#5b6670'] };
