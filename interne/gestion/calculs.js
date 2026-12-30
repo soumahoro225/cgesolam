@@ -1,5 +1,5 @@
 /* CGE SOLAM · Règles du tableau de bord, de la carte et de la rentabilité (sans affichage) */
-import { utmToLonLat } from '../sig/sig-core.js?v=f9d965a2e5';
+import { utmToLonLat } from '../sig/sig-core.js?v=a7bed67019';
 
 export const JOURS_ETALONNAGE = 30;
 export const ecart = (a, b) => Math.round((new Date(b + 'T12:00') - new Date(a + 'T12:00')) / 864e5);

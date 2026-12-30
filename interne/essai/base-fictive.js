@@ -5,10 +5,10 @@
   'use strict';
   if (window.CGE_CONFIG.base.url) return;
 
-  var CLE = 'cge_essai_5', SESSION = 'cge_essai_compte', $ = function (id) { return document.getElementById(id); };
+  var CLE = 'cge_essai_6', SESSION = 'cge_essai_compte', $ = function (id) { return document.getElementById(id); };
   var COMPTOIR = ['locations', 'location_lignes', 'impressions', 'impression_lignes', 'tarifs_impression'];
   var FACTURATION = ['devis', 'devis_lignes', 'factures', 'facture_lignes', 'paiements', 'relances', 'achats', 'achat_paiements', 'fournisseurs', 'categories_achat', 'comptes', 'ecritures', 'ecriture_lignes', 'opportunites', 'opportunite_pieces'];
-  var ADMIN_SEUL = ['suivi_liens', 'suivi_documents', 'materiel', 'profils', 'parametres', 'procedure_modeles', 'alertes', 'absences', 'dossiers', 'clients', 'intervention_materiel', 'tarifs_impression', 'categories_achat', 'comptes', 'couts_horaires'];
+  var ADMIN_SEUL = ['suivi_liens', 'suivi_documents', 'journal_actions', 'journal_erreurs', 'materiel', 'profils', 'parametres', 'procedure_modeles', 'alertes', 'absences', 'dossiers', 'clients', 'intervention_materiel', 'tarifs_impression', 'categories_achat', 'comptes', 'couts_horaires'];
   var CLES = { parametres: ['cle'], tarifs_impression: ['format', 'couleur', 'support'], couts_horaires: ['agent_id'] };
   var fichiers = {}, B = null, compte = null;
 
@@ -154,7 +154,7 @@
     if (t === 'dossiers' && B.factures.some(function (f) { return f.dossier_id === id; })) non('cette affaire a des factures.');
     if (t === 'factures' && trouver(t, id).statut !== 'brouillon') non('une facture émise ne se supprime pas.');
     (ENFANTS[t] || []).forEach(function (e) { B[e[0]].filter(function (x) { return x[e[1]] === id; }).forEach(function (x) { effacer(e[0], x.id); }); });
-    var x = trouver(t, id);
+    var x = trouver(t, id); journaliser(t, 'suppression', x);
     B[t] = B[t].filter(function (y) { return y.id !== id; });
     if (t === 'devis_lignes') totaux('devis', t, 'devis_id', x.devis_id);
     if (t === 'facture_lignes') totaux('factures', t, 'facture_id', x.facture_id);
@@ -180,7 +180,7 @@
     if (t === 'pointage_temps' || t === 'pointage_depenses') return par('pointage_id', ids('pointages'));
     if (FACTURATION.indexOf(t) >= 0) return compte && compte.acces_facturation ? rows : [];
     if (COMPTOIR.indexOf(t) >= 0) return compte && compte.acces_comptoir ? rows : [];
-    if (['connexions', 'alertes', 'couts_horaires', 'suivi_liens', 'suivi_documents'].indexOf(t) >= 0) return [];
+    if (['journal_actions', 'journal_erreurs', 'connexions', 'alertes', 'couts_horaires', 'suivi_liens', 'suivi_documents'].indexOf(t) >= 0) return [];
     return rows;
   }
 
@@ -219,11 +219,11 @@
       } else if (this.op === 'insert') {
         res = [].concat(this.v).map(function (v) {
           var x = Object.assign({ id: suivant(t), cree_le: heure(0), cree_par: compte.id }, DEFAUT[t] ? DEFAUT[t](v) : {}, copie(v));
-          verifier(t, x, null); B[t].push(x); apres(t, x); return x;
+          verifier(t, x, null); B[t].push(x); apres(t, x); journaliser(t, 'ajout', x); return x;
         });
       } else if (this.op === 'update') {
         var neuf = this.v;
-        res = choisis.map(function (x) { var v = Object.assign(copie(x), copie(neuf)), avant = copie(x); verifier(t, v, x); Object.assign(x, v); apres(t, x, avant); return x; });
+        res = choisis.map(function (x) { var v = Object.assign(copie(x), copie(neuf)), avant = copie(x); verifier(t, v, x); Object.assign(x, v); apres(t, x, avant); var ch = Object.keys(neuf).filter(function (k) { return JSON.stringify(neuf[k]) !== JSON.stringify(avant[k]); }); if (ch.length) journaliser(t, 'modification', x, ch); return x; });
         if (!res.length) non('modification refusée.');
       } else if (this.op === 'upsert') {
         res = [].concat(this.v).map(function (v) { var x = B[t].filter(function (y) { return CLES[t].every(function (k) { return y[k] === v[k]; }); })[0]; if (x) Object.assign(x, v); else B[t].push(x = copie(v)); return x; });
@@ -282,10 +282,25 @@
     'essai/ilots.geojson': function () { return geojson(planFictif().ilots, function (l) { return { NUM: l.numero, SURF_M2: l.surface, REMARQUE: 'Îlot fictif' }; }); }
   };
 
+  // ---------- journal des actions et métriques ----------
+  var SUIVIES = ['absences', 'achat_paiements', 'achats', 'clients', 'couts_horaires', 'devis', 'documents', 'dossiers', 'dt_registre', 'factures', 'fournisseurs', 'impressions', 'interventions', 'locations', 'materiel', 'opportunites', 'paiements', 'parametres', 'pointages', 'procedures', 'profils', 'suivi_documents', 'suivi_liens'];
+  function journaliser(t, action, x, champs) {
+    if (SUIVIES.indexOf(t) < 0) return;
+    B.journal_actions.push({ id: suivant('journal_actions'), le: heure(0), user_id: compte && compte.id, action: action, objet: t, ligne: String(x.id || x.cle || x.agent_id || ''), repere: x.numero || x.code || x.titre || x.cle || x.nom || '', dossier_id: t === 'dossiers' ? x.id : x.dossier_id || null, champs: champs || [] });
+  }
+  function metriques(n) {
+    var d0 = jour(1 - n), depuis = function (x) { return (x.dernier_le || x.le).slice(0, 10) >= d0; }, A = B.journal_actions.filter(depuis), C = B.connexions.filter(depuis), E = B.journal_erreurs.filter(depuis), m = {}, jours = [];
+    for (var i = 1 - n; i <= 0; i++) { var j = jour(i); jours.push({ jour: j, actions: A.filter(function (x) { return x.le.slice(0, 10) === j; }).length }); }
+    [[A, 'actions'], [C, 'connexions'], [E, 'erreurs']].forEach(function (l) { l[0].forEach(function (x) { if (!x.user_id) return; var y = m[x.user_id] = m[x.user_id] || { user_id: x.user_id, actions: 0, connexions: 0, erreurs: 0, dernier: '' }, le = x.dernier_le || x.le; if (l[1] !== 'connexions' || x.evenement === 'connexion') y[l[1]] += x.nb || 1; if (le > y.dernier) y.dernier = le; }); });
+    return { depuis: B.journal_actions.length ? B.journal_actions[0].le : null, jours: jours, membres: Object.keys(m).map(function (k) { return m[k]; }), echecs: C.filter(function (x) { return x.evenement === 'echec'; }).length, erreurs: E.reduce(function (s, x) { return s + x.nb; }, 0), taille_base: JSON.stringify(B).length, fichiers: B.document_versions.length, taille_fichiers: B.document_versions.reduce(function (s, v) { return s + (v.taille || 0); }, 0) };
+  }
+
   // ---------- fonctions de la base ----------
   function rpc(nom, p) {
     var data = null;
     if (nom === 'noter_connexion' && compte) { B.connexions.push({ id: suivant('connexions'), user_id: compte.id, email: compte.email, evenement: p.p_evenement, appareil: p.p_appareil, ip: '', le: heure(0) }); garder(); }
+    if (nom === 'noter_erreur' && compte) { B.journal_erreurs.push({ id: suivant('journal_erreurs'), le: heure(0), dernier_le: heure(0), user_id: compte.id, message: p.p_message, source: p.p_source, page: p.p_page, appareil: p.p_appareil, nb: 1 }); garder(); }
+    if (nom === 'metriques') { if (!estAdmin()) return Promise.resolve({ data: null, error: { message: 'réservé à la direction.' } }); data = metriques(p.p_jours); }
     if (nom === 'mdp_expire') data = false;
     if (nom === 'parcelles_geojson' && compte) data = carteFonciere();
     if (nom === 'import_parcelles_geojson' && estAdmin()) data = importer('parcelles', p);
@@ -387,7 +402,7 @@
     var D = 'essai-direction', T = 'essai-technicien', C = 'essai-cartographe';
     var profil = function (id, nom, ini, email, role, plus) { return Object.assign({ id: id, nom: nom, initiales: ini, email: email, role: role, actif: true, acces_dossiers: true, acces_archives: false, acces_comptoir: false, acces_facturation: false, outils_metier: true, lecture_seule: false }, plus); };
     B = {};
-    ['dt_registre', 'ecad_localites', 'ecad_couches', 'donnees_experts', 'spatial_imports', 'parcelles', 'ilots', 'profiles', 'clients', 'dossiers', 'taches', 'journal', 'interventions', 'materiel', 'intervention_materiel', 'absences', 'documents', 'document_versions', 'suivi_liens', 'suivi_documents', 'pointages', 'pointage_temps', 'pointage_depenses', 'devis', 'devis_lignes', 'factures', 'facture_lignes', 'paiements', 'relances', 'procedure_modeles', 'procedures', 'procedure_etapes', 'procedure_pieces', 'connexions', 'alertes', 'parametres', 'couts_horaires'].concat(COMPTOIR, FACTURATION.slice(6)).forEach(function (t) { B[t] = []; });
+    ['journal_actions', 'journal_erreurs', 'dt_registre', 'ecad_localites', 'ecad_couches', 'donnees_experts', 'spatial_imports', 'parcelles', 'ilots', 'profiles', 'clients', 'dossiers', 'taches', 'journal', 'interventions', 'materiel', 'intervention_materiel', 'absences', 'documents', 'document_versions', 'suivi_liens', 'suivi_documents', 'pointages', 'pointage_temps', 'pointage_depenses', 'devis', 'devis_lignes', 'factures', 'facture_lignes', 'paiements', 'relances', 'procedure_modeles', 'procedures', 'procedure_etapes', 'procedure_pieces', 'connexions', 'alertes', 'parametres', 'couts_horaires'].concat(COMPTOIR, FACTURATION.slice(6)).forEach(function (t) { B[t] = []; });
     B.profils = [profil(D, 'Direction (démo)', 'DIR', 'direction@demo.example', 'admin'), profil(T, 'Technicien terrain (démo)', 'TT', 'technicien@demo.example', 'technicien'), profil(C, 'Cartographe (démo)', 'CA', 'cartographe@demo.example', 'technicien')];
     B.parametres = [['inactivite_min', '30'], ['seuil_echecs', '5'], ['duree_mdp_jours', '90'], ['longueur_mdp', '10'], ['tva_taux', '18'], ['devis_validite', '30'], ['echeance_jours', '30'], ['compta_tva_comptoir', 'oui'], ['conditions_location', 'Conditions à rédiger par le cabinet (exemple).'], ['cpt_clients', '411'], ['cpt_tva_collectee', '4431'], ['cpt_ventes', '706'], ['cpt_ventes_location', '7083'], ['cpt_ventes_impression', '7071'], ['cpt_caisse', '571'], ['cpt_banque', '521'], ['cpt_mobile_money', '5215'], ['cpt_fournisseurs', '401'], ['cpt_tva_deductible', '4452'], ['cpt_tva_deductible_immo', '4451']].map(function (x) { return { cle: x[0], valeur: x[1] }; });
     // Numéros donnés pour l'exemple : le plan comptable est à valider par le comptable du cabinet.
@@ -464,6 +479,8 @@
     B.ilots = pf.ilots.map(function (l) { return { id: crypto.randomUUID(), import_id: null, geometry: l.geometry, reference: 'DÉMO-I' + l.numero, numero: l.numero, surface: l.surface }; });
     var ec = ajout('ecad_localites', { nom: 'Localité fictive', region: 'exemple', zone_utm: 30, lat: 5.355, lon: -3.866 });
     ajout('ecad_couches', [{ localite_id: ec.id, nom: 'Parcelles fictives', genre: 'parcelles', chemin: 'essai/parcelles.geojson', nb_objets: 30, surface_m2: 16500, source: 'exemple' }, { localite_id: ec.id, nom: 'Îlots fictifs', genre: 'ilots', chemin: 'essai/ilots.geojson', nb_objets: 3, surface_m2: 16500, source: 'exemple' }]);
+    // Étale l'historique fictif sur les dernières semaines
+    B.journal_actions.forEach(function (x, i, l) { var d = new Date(); d.setHours(d.getHours() - Math.round(Math.pow(1 - i / l.length, 1.5) * 24 * 26)); x.le = d.toISOString(); if (i % 3) x.user_id = i % 3 === 1 ? T : C; });
     compte = null; garder();
   }
 
@@ -478,5 +495,5 @@
   ['gUser', 'gPass', 'gBtn', 'gForgot'].forEach(function (id) { var e = $(id), l = document.querySelector('label[for=' + id + ']'); e.classList.add('hide'); if (l) l.classList.add('hide'); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-essai]'), function (b) { b.addEventListener('click', function () { $('gUser').value = b.dataset.essai; $('gPass').value = 'essai'; $('gateForm').requestSubmit(); }); });
   $('btnPwd').classList.add('hide');
-  $('essaiRaz').addEventListener('click', function () { try { localStorage.removeItem(CLE); localStorage.removeItem('cge_essai_4'); } catch (e) { /* rien */ } auth.signOut().then(function () { location.reload(); }); });
+  $('essaiRaz').addEventListener('click', function () { try { localStorage.removeItem(CLE); localStorage.removeItem('cge_essai_5'); } catch (e) { /* rien */ } auth.signOut().then(function () { location.reload(); }); });
 })();

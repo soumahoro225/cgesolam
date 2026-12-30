@@ -10,10 +10,10 @@
 <link rel="icon" type="image/svg+xml" href="images/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=Orbitron:wght@800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=f9d965a2e5">
+<link rel="stylesheet" href="style.css?v=a7bed67019">
 </head>
 <body>
-<script src="config.js?v=f9d965a2e5"></script>
+<script src="config.js?v=a7bed67019"></script>
 <div id="gate">
 <form id="gateForm">
 <div class="logo" style="color:var(--navy)"><img src="images/logo.svg" alt=""><span><strong>CGE SOLAM</strong><small>Cabinet de géomètre-expert agréé</small></span></div>
@@ -84,6 +84,7 @@
 <div class="subtabs sous hide" role="tablist" aria-label="Administration" data-famille="adm">
 <button type="button" role="tab" data-sub="equipe" data-grp="gest" aria-selected="false" class="admin-only">Équipe</button>
 <button type="button" role="tab" data-sub="secu" data-grp="gest" aria-selected="false" class="admin-only">Sécurité</button>
+<button type="button" role="tab" data-sub="logs" data-grp="gest" aria-selected="false" class="admin-only">Logs et métriques</button>
 </div>
 <p id="secBanner" class="msg hide admin-only" style="margin:12px 0 0;cursor:pointer"></p>
 <p class="msg lect-only" style="margin:12px 0 0">Votre compte est en lecture seule : vous pouvez consulter, mais pas modifier.</p>
@@ -485,6 +486,29 @@
 <div style="align-self:flex-end"><button class="btn small" type="submit" id="gdnGo">Ajouter</button></div>
 <p class="muted" id="gdnStatus" role="status" style="flex:1 1 100%;margin:0;font-size:13px"></p>
 </form>
+</section>
+</div>
+
+<div id="sub-logs" class="subpanel gest hide">
+<section class="card">
+<div class="row" style="justify-content:space-between;align-items:flex-start"><div><h2>Métriques</h2><p class="sub">Activité de l’espace interne, mise à jour toute seule tant que cette page est ouverte. <span id="lgDepuis"></span></p></div>
+<div class="row" style="align-items:center"><span class="pill na" id="lgEtat">Chargement…</span><div><label class="lbl" for="lgPer">Période</label><select id="lgPer"><option value="7">7 derniers jours</option><option value="30" selected>30 derniers jours</option><option value="90">90 derniers jours</option></select></div></div></div>
+<div class="kpis" id="lgKpi"></div>
+<h3 class="lg-h">Actions par jour</h3>
+<div class="lg-graphe" id="lgGraphe"></div>
+<details><summary class="muted">Voir les chiffres par jour</summary><div class="tw" id="lgJours"></div></details>
+<h3 class="lg-h">Par membre</h3>
+<div class="tw" id="lgMembres"></div>
+</section>
+<section class="card">
+<h2>Logs</h2><p class="sub">Qui a ajouté, modifié ou supprimé quoi, les connexions et les erreurs techniques. Le journal dit quels champs ont changé, sans recopier leur contenu. Les erreurs sont effacées après 90 jours.</p>
+<div class="filters">
+<div><label class="lbl" for="lgQ">Rechercher</label><input type="text" id="lgQ" placeholder="Référence, membre, message…"></div>
+<div><label class="lbl" for="lgType">Type</label><select id="lgType"><option value="">Tous</option><option value="action">Actions</option><option value="connexion">Connexions</option><option value="erreur">Erreurs techniques</option></select></div>
+<div><label class="lbl" for="lgQui">Membre</label><select id="lgQui"><option value="">Tous</option></select></div>
+</div>
+<div class="tw" id="lgListe" style="margin-top:12px"><p class="muted">Chargement…</p></div>
+<button class="btn small sec hide" type="button" id="lgPlus" style="margin-top:12px">Afficher des événements plus anciens</button>
 </section>
 </div>
 
@@ -1139,35 +1163,37 @@
 </div>
 </main>
 
-<script src="topo/controle-gnss.js?v=f9d965a2e5"></script>
-<script src="onglets.js?v=f9d965a2e5"></script>
+<script src="gestion/erreurs.js?v=a7bed67019"></script>
+<script src="topo/controle-gnss.js?v=a7bed67019"></script>
+<script src="onglets.js?v=a7bed67019"></script>
 <script src="vendor/supabase.js"></script>
-<script src="essai/base-fictive.js?v=f9d965a2e5"></script>
-<script src="gestion.js?v=f9d965a2e5"></script>
-<script type="module" src="reglages-metier.js?v=f9d965a2e5"></script>
-<script type="module" src="dt/dt-ui.js?v=f9d965a2e5"></script>
-<script type="module" src="sig/sig-ui.js?v=f9d965a2e5"></script>
-<script type="module" src="topo/dwg-audit.js?v=f9d965a2e5"></script>
-<script type="module" src="cl/cl-ui.js?v=f9d965a2e5"></script>
-<script type="module" src="foncier-ogeci.js?v=f9d965a2e5"></script>
-<script type="module" src="photo/photo-ui.js?v=f9d965a2e5"></script>
-<script type="module" src="sig/ecad-ui.js?v=f9d965a2e5"></script>
-<script type="module" src="sig/adr-ui.js?v=f9d965a2e5"></script>
-<script type="module" src="gestion/planning.js?v=f9d965a2e5"></script>
-<script type="module" src="gestion/materiel.js?v=f9d965a2e5"></script>
-<script type="module" src="gestion/activite.js?v=f9d965a2e5"></script>
-<script type="module" src="gestion/securite.js?v=f9d965a2e5"></script>
-<script type="module" src="gestion/location.js?v=f9d965a2e5"></script>
-<script type="module" src="gestion/impression.js?v=f9d965a2e5"></script>
-<script type="module" src="gestion/facturation.js?v=f9d965a2e5"></script>
-<script type="module" src="gestion/procedures.js?v=f9d965a2e5"></script>
-<script type="module" src="gestion/comptabilite.js?v=f9d965a2e5"></script>
-<script type="module" src="gestion/achats.js?v=f9d965a2e5"></script>
-<script type="module" src="gestion/accueil.js?v=f9d965a2e5"></script>
-<script type="module" src="gestion/carte.js?v=f9d965a2e5"></script>
-<script type="module" src="gestion/rentabilite.js?v=f9d965a2e5"></script>
-<script type="module" src="gestion/opportunites.js?v=f9d965a2e5"></script>
-<script type="module" src="ged/ged-ui.js?v=f9d965a2e5"></script>
-<script type="module" src="gestion/suivi.js?v=f9d965a2e5"></script>
+<script src="essai/base-fictive.js?v=a7bed67019"></script>
+<script src="gestion.js?v=a7bed67019"></script>
+<script type="module" src="reglages-metier.js?v=a7bed67019"></script>
+<script type="module" src="dt/dt-ui.js?v=a7bed67019"></script>
+<script type="module" src="sig/sig-ui.js?v=a7bed67019"></script>
+<script type="module" src="topo/dwg-audit.js?v=a7bed67019"></script>
+<script type="module" src="cl/cl-ui.js?v=a7bed67019"></script>
+<script type="module" src="foncier-ogeci.js?v=a7bed67019"></script>
+<script type="module" src="photo/photo-ui.js?v=a7bed67019"></script>
+<script type="module" src="sig/ecad-ui.js?v=a7bed67019"></script>
+<script type="module" src="sig/adr-ui.js?v=a7bed67019"></script>
+<script type="module" src="gestion/planning.js?v=a7bed67019"></script>
+<script type="module" src="gestion/materiel.js?v=a7bed67019"></script>
+<script type="module" src="gestion/activite.js?v=a7bed67019"></script>
+<script type="module" src="gestion/securite.js?v=a7bed67019"></script>
+<script type="module" src="gestion/location.js?v=a7bed67019"></script>
+<script type="module" src="gestion/impression.js?v=a7bed67019"></script>
+<script type="module" src="gestion/facturation.js?v=a7bed67019"></script>
+<script type="module" src="gestion/procedures.js?v=a7bed67019"></script>
+<script type="module" src="gestion/comptabilite.js?v=a7bed67019"></script>
+<script type="module" src="gestion/achats.js?v=a7bed67019"></script>
+<script type="module" src="gestion/accueil.js?v=a7bed67019"></script>
+<script type="module" src="gestion/carte.js?v=a7bed67019"></script>
+<script type="module" src="gestion/rentabilite.js?v=a7bed67019"></script>
+<script type="module" src="gestion/opportunites.js?v=a7bed67019"></script>
+<script type="module" src="ged/ged-ui.js?v=a7bed67019"></script>
+<script type="module" src="gestion/suivi.js?v=a7bed67019"></script>
+<script type="module" src="gestion/logs.js?v=a7bed67019"></script>
 </body>
 </html>

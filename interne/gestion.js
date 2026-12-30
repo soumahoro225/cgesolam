@@ -68,7 +68,7 @@
   function gateMsg(t) { $('gErr').textContent = t; }
   function init() {
     if (!window.supabase || !window.supabase.createClient) { gateMsg('Connexion indisponible : vérifiez votre accès à Internet puis rechargez la page.'); return; }
-    sb = window.supabase.createClient(CFG.base.url, CFG.base.cle, { auth: { persistSession: true, autoRefreshToken: true } });
+    sb = window.supabase.createClient(CFG.base.url, CFG.base.cle, { auth: { persistSession: true, autoRefreshToken: true }, global: { fetch: window.cgeErreurs.fetch } });
     sb.auth.getSession().then(function (r) { if (r.data && r.data.session) enter(r.data.session.user, false); });
     var qi = /[?&]inactif=(\d+)/.exec(location.search); if (qi) gateMsg('Vous avez été déconnecté après ' + qi[1] + ' minutes sans activité. Reconnectez-vous.');
     $('gateForm').addEventListener('submit', function (e) {
@@ -111,7 +111,7 @@
       document.body.classList.toggle('comptoir-seul', sansDos && compt);
       document.body.classList.toggle('sans-dossiers', sansDos && !compt && me.outils_metier !== false);
       dispatchEvent(new Event('gp-acces'));
-      window.gpSB = sb; window.gpMe = me; dispatchEvent(new Event('gp-session'));
+      window.gpSB = sb; window.gpMe = me; window.cgeErreurs.brancher(sb, appareil()); dispatchEvent(new Event('gp-session'));
       if (sansDos && !compt && me.outils_metier === false) { document.querySelector('main').innerHTML = '<p class="msg" style="margin:40px auto;max-width:600px">Aucun accès n\u2019est encore ouvert pour ce compte. Contactez la direction.</p>'; return; }
       if (sansDos && !compt) return;
       if (sansDos) { var bl = document.querySelector('.subtabs [data-sub=loc]'); if (bl) bl.click(); location.hash = '#dossiers'; }

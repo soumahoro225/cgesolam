@@ -1,5 +1,5 @@
 /* CGE SOLAM · Impressions de plans : commandes, tarifs, ticket */
-import { $, esc, dfr, today, fcfa, MODES, opts, champClient, brancherClient, clientOuCreer, imprimer } from './comptoir.js?v=f9d965a2e5';
+import { $, esc, dfr, today, fcfa, MODES, opts, champClient, brancherClient, clientOuCreer, imprimer } from './comptoir.js?v=a7bed67019';
 
 const STAT = { a_faire: ['À imprimer', 'warn'], imprime: ['Imprimée, à remettre', 'info'], livre: ['Remise au client', 'ok'], annule: ['Annulée', 'na'] };
 const FORMATS = ['A0', 'A1', 'A2', 'A3', 'A4'], COUL = { nb: 'Noir et blanc', couleur: 'Couleur' }, SUP = { papier: 'Papier', calque: 'Calque' };

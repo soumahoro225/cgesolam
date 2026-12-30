@@ -1,5 +1,5 @@
 /* CGE SOLAM · Suivi des procédures foncières et administratives */
-import { $, esc, dfr, today, jours } from './comptoir.js?v=f9d965a2e5';
+import { $, esc, dfr, today, jours } from './comptoir.js?v=a7bed67019';
 
 const sb = () => window.gpSB, G = () => window.gpG;
 const STAT = { en_cours: ['En cours', 'info'], bloquee: ['Bloquée', 'ko'], terminee: ['Terminée', 'ok'], abandonnee: ['Abandonnée', 'na'] };

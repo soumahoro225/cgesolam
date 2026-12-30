@@ -173,3 +173,14 @@ button.kpi{border:0;font:inherit;text-align:left;cursor:pointer}button.kpi:hover
 .ca-txt{overflow-wrap:anywhere}
 .leaflet-popup-content{font:14px/1.5 "Public Sans",system-ui,sans-serif}.leaflet-popup-content .btn{color:var(--sur-orange)}
 @media(max-width:640px){#caMap{height:420px}.re-t .num{text-align:left}.re-t td[data-l]:before{content:attr(data-l) " : ";color:var(--muted)}}
+
+/* Logs et métriques */
+.lg-h{margin:16px 0 6px;color:var(--navy);font-size:16px}
+.lg-graphe{position:relative;max-width:900px}
+.lg-graphe svg{display:block;width:100%;height:auto;overflow:visible}.lg-graphe text{font-size:12px;fill:var(--muted)}.lg-graphe line{stroke:var(--line)}
+.lg-j rect{fill:transparent}.lg-j path{fill:#2468b0}.lg-j:hover rect{fill:var(--na-bg)}.lg-j:hover path{fill:var(--navy)}
+.lg-bulle{position:absolute;top:-6px;transform:translate(-50%,-100%);background:var(--ink);color:#fff;border-radius:8px;padding:5px 10px;font-size:13px;white-space:nowrap;pointer-events:none}
+@keyframes lg-neuf{from{background:#fff3d6}to{background:transparent}}
+.lg-neuf{animation:lg-neuf 4s ease-out}
+@media (max-width:600px){.lg-graphe text{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.lg-neuf{animation:none;background:#fff3d6}}
