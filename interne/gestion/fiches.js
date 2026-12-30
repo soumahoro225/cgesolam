@@ -1,10 +1,11 @@
-/* CGE SOLAM · fiches de l'équipe : photo, CV et date d'entrée de chaque membre (direction seulement) */
-import { $, esc, today } from './comptoir.js?v=5d95f42449';
-import { aLOuverture, tout } from './onglet.js?v=5d95f42449';
+/* CGE SOLAM · fiches de l'équipe : photo, CV, poste et date d'entrée de chaque membre (direction seulement) */
+import { $, esc, today } from './comptoir.js?v=7481a14dae';
+import { aLOuverture, tout } from './onglet.js?v=7481a14dae';
 
 const G = () => window.gpG, fichiers = () => window.gpSB.storage.from('equipe');
 const COTE = 480, MAX = 10485760;
 const TYPES = { pdf: 'application/pdf', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png' };
+const POSTES = ['Géomètre-expert', 'Ingénieur géomètre', 'Technicien géomètre', 'Assistante de direction', 'Informaticien', 'Aide topo'];
 const photos = new Map(); // chemin du fichier → adresse locale de l'image déjà lue
 let F = null, tour = 0;
 
@@ -35,8 +36,9 @@ async function charger() {
 function rendre() {
   $('fiList').innerHTML = G().team.map(p => {
     const f = fiche(p.id), id = esc(p.id), nom = esc(p.nom || '—');
-    return '<article class="fi" data-id="' + id + '"><div class="fi-ph" data-ph>' + esc(p.initiales || (p.nom || '?')[0]) + '</div><div class="fi-t"><strong>' + nom + '</strong><span class="muted">' + (p.role === 'admin' ? 'Direction' : 'Technicien') + (p.actif === false ? ' · compte fermé' : '') + '</span>'
+    return '<article class="fi" data-id="' + id + '"><div class="fi-ph" data-ph>' + esc(p.initiales || (p.nom || '?')[0]) + '</div><div class="fi-t"><strong>' + nom + '</strong><span class="muted"><span data-po>' + esc(f.poste || 'Poste à préciser') + '</span>' + (p.actif === false ? ' · compte fermé' : '') + '</span>'
       + '<div class="fi-a"><label class="lien">' + (f.photo ? 'Changer la photo' : 'Ajouter une photo') + '<input type="file" class="fi-f" data-photo accept="image/*" aria-label="Photo de ' + nom + '"></label>' + (f.photo ? '<button type="button" class="lien" data-ret="photo">Retirer</button>' : '') + '</div></div>'
+      + '<div class="fi-c"><label class="lbl" for="fiP_' + id + '">Poste</label><select id="fiP_' + id + '" data-poste>' + ['', ...POSTES, ...(f.poste && !POSTES.includes(f.poste) ? [f.poste] : [])].map(x => '<option value="' + esc(x) + '"' + (x === (f.poste || '') ? ' selected' : '') + '>' + (esc(x) || 'À préciser') + '</option>').join('') + '</select></div>'
       + '<div class="fi-c"><label class="lbl" for="fiD_' + id + '">Date d’entrée</label><input type="date" id="fiD_' + id + '" min="1950-01-01" max="2100-12-31" value="' + esc(f.date_entree || '') + '"><span class="muted" data-anc>' + anciennete(f.date_entree) + '</span></div>'
       + '<div class="fi-c"><span class="lbl">CV</span>' + (f.cv ? '<button type="button" class="lien fi-n" data-cvdl title="Télécharger le CV">' + esc(f.cv_nom || 'CV') + '</button>' : '<span class="muted">Aucun CV déposé</span>')
       + '<div class="fi-a"><label class="lien">' + (f.cv ? 'Remplacer' : 'Déposer un CV') + '<input type="file" class="fi-f" data-cv accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" aria-label="CV de ' + nom + '"></label>' + (f.cv ? '<button type="button" class="lien" data-ret="cv">Retirer</button>' : '') + '</div></div></article>';
@@ -55,6 +57,11 @@ function brancher(el) {
     const k = b.dataset.ret; occuper(el, true);
     changer(id, k === 'cv' ? { cv: null, cv_nom: null } : { photo: null }, f[k]).then(ok => fini(el, ok, k === 'cv' ? 'CV retiré.' : 'Photo retirée.'));
   }));
+  const po = el.querySelector('[data-poste]');
+  po.addEventListener('change', async () => {
+    if (await changer(id, { poste: po.value || null })) { el.querySelector('[data-po]').textContent = po.value || 'Poste à préciser'; G().toast('Poste enregistré.'); }
+    else po.value = fiche(id).poste || '';
+  });
   const d = el.querySelector('input[type=date]');
   const garder = async sortie => {
     const v = d.value;
@@ -70,7 +77,7 @@ function brancher(el) {
   d.addEventListener('blur', () => garder(true));
 }
 
-const occuper = (el, on) => { el.classList.toggle('occupe', on); el.querySelectorAll('input,button').forEach(x => { x.disabled = on; }); };
+const occuper = (el, on) => { el.classList.toggle('occupe', on); el.querySelectorAll('input,select,button').forEach(x => { x.disabled = on; }); };
 function fini(el, ok, message) { occuper(el, false); if (ok) { G().toast(message); rendre(); } }
 
 // Enregistre la fiche, puis efface le fichier qu'elle remplace.
