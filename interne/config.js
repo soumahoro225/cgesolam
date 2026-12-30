@@ -14,7 +14,9 @@ window.CGE_CONFIG = {
     ville: 'Bingerville',
     adresse: 'Bingerville Akandjé, et Bondoukou, Quartier Commerce',
     telephone: '+225 07 09 57 28 29',
-    email: 'cgesolam@gmail.com'
+    email: 'cgesolam@gmail.com',
+    // Signataire des offres techniques. Numéro d'Ordre, date de création et forme : dans la base, jamais ici, car ce fichier est copié dans un dépôt public.
+    expert: 'Soumahoro Lamine'
   },
   // Adresse publique de la page de vérification des dossiers techniques, imprimée dans leur QR code, par exemple 'https://…/verif/?c='.
   // Vide : la page verif/ placée à côté de cet espace. À fixer avant d'imprimer un vrai dossier, car un QR code ne se corrige plus.

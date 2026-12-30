@@ -1,7 +1,7 @@
 // Levé – fonctionnement hors ligne
 const C = 'cge-leve-v3';
-const V = '7481a14dae'; // numéro de version, posé par _outils/copier.py
-const SHELL = ['./', './index.html', './leve.js?v=7481a14dae', '../config.js?v=7481a14dae', './manifest.webmanifest', './icon-192.png', './icon-512.png', '../dt/dt-core.js?v=7481a14dae', '../images/logo.svg'];
+const V = '7ca739e111'; // numéro de version, posé par _outils/copier.py
+const SHELL = ['./', './index.html', './leve.js?v=7ca739e111', '../config.js?v=7ca739e111', './manifest.webmanifest', './icon-192.png', './icon-512.png', '../dt/dt-core.js?v=7ca739e111', '../images/logo.svg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== C).map(n => caches.delete(n)))).then(() => caches.open(C)).then(c => c.keys().then(k => Promise.all(k.filter(r => { const q = new URL(r.url).search; return q.startsWith('?v=') && q !== '?v=' + V; }).map(r => c.delete(r))))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

@@ -1,5 +1,6 @@
 /* CGE SOLAM · Appels d'offres et prospects : dates limites, pièces à fournir, résultat */
-import { $, esc, dfr, today, fcfa, jours, opts } from './comptoir.js?v=7481a14dae';
+import { $, esc, dfr, today, fcfa, jours, opts } from './comptoir.js?v=7ca739e111';
+import { ouvrirOffre } from './offre.js?v=7ca739e111';
 
 const sb = () => window.gpSB, G = () => window.gpG;
 const TYPE = { appel_offres: 'Appel d’offres', prospect: 'Prospect' };
@@ -86,7 +87,8 @@ function fiche(o) {
     + '<div id="opAffB"><label class="lbl" for="opAff">Affaire liée</label><select id="opAff"><option value="">—</option>' + gardee(o.dossier_id, G().dossiers, 'Affaire non accessible à ce compte') + G().dossiers.filter(d => d.statut !== 'annule' || d.id === o.dossier_id).map(d => '<option value="' + d.id + '"' + (d.id === o.dossier_id ? ' selected' : '') + '>' + esc(G().refTxt(d) + ' · ' + d.client_nom) + '</option>').join('') + '</select></div></div></div>'
     + '<p id="opErr" role="alert" style="color:#b3261e;font-size:14px;min-height:20px"></p><div class="row"><button class="btn" type="submit" id="opSave">Enregistrer</button>'
     + (o.id && o.statut === 'gagne' && !o.dossier_id && G().isAdmin() ? '<button class="btn sec" type="button" id="opCreer">Créer l’affaire</button>' : '')
-    + (o.id ? '<button class="btn small sec" type="button" id="opDel" style="border-color:#b3261e;color:#b3261e">Supprimer</button>' : '') + '</div></fieldset></form><div id="opPieces"></div>';
+    + (o.id ? '<button class="btn small sec" type="button" id="opDel" style="border-color:#b3261e;color:#b3261e">Supprimer</button>' : '') + '</div></fieldset></form><div id="opPieces"></div>' + (o.id && ao ? '<div id="opOffre" style="margin-top:18px"><button class="btn sec" type="button" id="opOffreB">Préparer l’offre technique</button></div>' : '');
+  if ($('opOffreB')) $('opOffreB').addEventListener('click', () => ouvrirOffre(OP.find(x => x.id === o.id) || o, OP));
   const resultat = () => { const s = $('opStatut').value; $('opRes').classList.toggle('hide', !clos({ statut: s })); $('opAttrB').classList.toggle('hide', s !== 'perdu'); $('opAffB').classList.toggle('hide', s !== 'gagne'); };
   $('opStatut').addEventListener('change', resultat); resultat();
   $('opOrg').addEventListener('input', () => { const x = clientSaisi(); if (!x) return; [['opTel', 'telephone'], ['opMail', 'email'], ['opCom', 'commune'], ['opContact', 'contact']].forEach(([id, k]) => { if (!$(id).value) $(id).value = x[k] || ''; }); });
@@ -154,4 +156,5 @@ $('opClose').addEventListener('click', fermer);
 $('opQ').addEventListener('input', liste);
 ['opT', 'opF'].forEach(id => $(id).addEventListener('change', liste));
 addEventListener('gp-data', charger);
+addEventListener('offre-gardee', e => { const o = OP.find(x => x.id === e.detail.id); if (o) o.offre = e.detail.offre; });
 if (window.gpG) charger();
