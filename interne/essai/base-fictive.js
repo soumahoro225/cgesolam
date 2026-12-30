@@ -384,6 +384,7 @@
         return Promise.resolve(f ? { data: f, error: null } : { data: null, error: { message: 'Dans l’essai, un fichier déposé n’est plus disponible après rechargement de la page.' } });
       },
       createSignedUrl: function (chemin) { return this.download(chemin).then(function (r) { return r.error ? r : { data: { signedUrl: URL.createObjectURL(r.data) }, error: null }; }); },
+      list: function (d) { return Promise.resolve({ data: Object.keys(fichiers).filter(function (c) { return c.indexOf(d + '/') === 0; }).map(function (c) { return { name: c.slice(d.length + 1) }; }), error: null }); },
       remove: function (l) { l.forEach(function (c) { delete fichiers[c]; }); return Promise.resolve({ data: [], error: null }); }
     };
   }

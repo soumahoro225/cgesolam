@@ -1,5 +1,5 @@
 /* CGE SOLAM · Préremplit les outils métier avec l'identité du cabinet (config.js) et prépare le code QR de l'application de levé. */
-import { matrice, png } from './dt/dt-trace.js?v=abe7e3a566';
+import { matrice, png } from './dt/dt-trace.js?v=5d95f42449';
 const cab = window.CGE_CONFIG.cabinet, $ = id => document.getElementById(id);
 const valeurs = Object.assign({ adresseTel: cab.adresse + ' - Tél : ' + cab.telephone }, cab);
 document.querySelectorAll('[data-cabinet]').forEach(i => { if (!i.value) i.value = valeurs[i.dataset.cabinet] || ''; });

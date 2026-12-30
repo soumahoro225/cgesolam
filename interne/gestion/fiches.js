@@ -1,6 +1,6 @@
 /* CGE SOLAM · fiches de l'équipe : photo, CV et date d'entrée de chaque membre (direction seulement) */
-import { $, esc, today } from './comptoir.js?v=abe7e3a566';
-import { aLOuverture, tout } from './onglet.js?v=abe7e3a566';
+import { $, esc, today } from './comptoir.js?v=5d95f42449';
+import { aLOuverture, tout } from './onglet.js?v=5d95f42449';
 
 const G = () => window.gpG, fichiers = () => window.gpSB.storage.from('equipe');
 const COTE = 480, MAX = 10485760;
@@ -127,5 +127,10 @@ async function telecharger(f) {
 }
 
 // Compte effacé définitivement : sa fiche part avec lui, ses fichiers aussi.
-addEventListener('gp-membre-supprime', e => { const f = fiche(e.detail), l = [f.photo, f.cv].filter(Boolean); if (l.length) effacer(l); });
+// Le dossier est relu dans la base : un autre compte de direction a pu changer la photo ou le CV depuis l'ouverture de l'onglet.
+addEventListener('gp-membre-supprime', async e => {
+  const r = await fichiers().list(e.detail, { limit: 1000 });
+  if (r.error) { etat('Compte supprimé, mais ses fichiers n’ont pas pu être effacés : ' + r.error.message, true); return; }
+  if (r.data.length) await effacer(r.data.map(x => e.detail + '/' + x.name));
+});
 aLOuverture('equipe', charger);
