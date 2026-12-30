@@ -484,8 +484,8 @@
       { genre: 'personne', titre: 'Yao Exemple', ordre: 1, donnees: { fonction: 'Opérateur technique', diplome: 'Technicien supérieur géomètre', nationalite: 'Ivoirienne', experience: '5', a_verifier: '2019' } },
       { genre: 'reference', titre: 'Levé topographique d’un site industriel de 10 ha (exemple)', ordre: 0, donnees: { client: 'Société Fictive', montant: '3000000', lieu: 'Ville Exemple', duree: '1 mois', debut: 'Mars 2025', fin: 'Avril 2025', effectif: '6 personnes', description: 'État des lieux avant aménagement (exemple).', services: 'Levé de détail\nNivellement général\nPlan topographique' } },
       { genre: 'reference', titre: 'Bornage de 40 lots (exemple)', ordre: 1, donnees: { client: 'Commune Démonstration', montant: '5000000', lieu: 'Bourg Exemple', duree: '2 mois', debut: 'Juin 2024', services: 'Bornage\nDossier technique' } }]);
-    B.equipe_membres = [{ agent_id: crypto.randomUUID(), nom: 'Koffi Exemple', poste: 'Aide topo', a_verifier: '2019' }];
-    B.equipe_fiches = [{ agent_id: T, poste: 'Technicien géomètre', date_entree: jour(-800) }];
+    B.equipe_membres = [{ agent_id: crypto.randomUUID(), nom: 'Koffi Exemple', bureau: 'Abidjan', poste: 'Aide topo', a_verifier: '2019' }];
+    B.equipe_fiches = [{ agent_id: T, bureau: 'Bondoukou', poste: 'Technicien géomètre', date_entree: jour(-800) }];
     var op = ajout('opportunites', [
       { objet: 'Levé topographique d’une voie communale (exemple)', organisme: c[2].nom, client_id: c[2].id, commune: c[2].commune, reference: 'AO-FICTIF-01', source: 'Journal (exemple)', lieu_depot: 'Service fictif', echeance: jour(5), heure_limite: '10:00', montant: 4500000, statut: 'preparation', responsable_id: D }]);
     ajout('opportunites', { type: 'prospect', objet: 'Bornage de dix lots (exemple)', organisme: 'Promoteur Exemple', telephone: '00 00 00 00 05', commune: 'Bingerville', source: 'Recommandation (exemple)', echeance: jour(-2), montant: 1500000, statut: 'preparation', responsable_id: D });

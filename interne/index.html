@@ -10,10 +10,10 @@
 <link rel="icon" type="image/svg+xml" href="images/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=Orbitron:wght@800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7c693e6bb8">
+<link rel="stylesheet" href="style.css?v=8f93b8167f">
 </head>
 <body>
-<script src="config.js?v=7c693e6bb8"></script>
+<script src="config.js?v=8f93b8167f"></script>
 <div id="gate">
 <form id="gateForm">
 <div class="logo" style="color:var(--navy)"><img src="images/logo.svg" alt=""><span><strong>CGE SOLAM</strong><small>Cabinet de géomètre-expert agréé</small></span></div>
@@ -578,9 +578,10 @@
 <div id="sub-equipe" class="subpanel gest hide">
 <section class="card" id="fiCard">
 <h2>Fiches de l’équipe</h2>
-<p class="sub">Photo, poste, CV et date d’entrée de chaque membre. Le poste ne change pas les accès, qui se règlent plus bas. Seule la direction voit ces fiches.</p>
+<p class="sub">Photo, poste, bureau, CV et date d’entrée de chaque membre. Le poste ne change pas les accès, qui se règlent plus bas. Seule la direction voit ces fiches.</p>
 <p id="fiEtat" class="muted" role="status" style="margin:0 0 8px;font-size:14px"></p>
-<div id="fiList" class="fis"><p class="muted">Chargement…</p></div>
+<div class="subtabs sous" role="tablist" aria-label="Bureau" id="fiBureaux" style="margin:0 0 14px"></div>
+<div id="fiList" class="fis" role="tabpanel"><p class="muted">Chargement…</p></div>
 <form class="ivf hide" id="fiAjout"><div style="flex:3 1 220px"><label class="lbl" for="fiNom">Ajouter un membre sans compte de connexion</label><input type="text" id="fiNom" maxlength="120" placeholder="Nom et prénoms" required></div><div style="align-self:flex-end;flex:0 1 auto"><button class="btn small" type="submit">Ajouter</button></div></form>
 </section>
 <section class="card" id="teamCard">
@@ -1179,38 +1180,38 @@
 </div>
 </main>
 
-<script src="gestion/erreurs.js?v=7c693e6bb8"></script>
-<script src="topo/controle-gnss.js?v=7c693e6bb8"></script>
-<script src="onglets.js?v=7c693e6bb8"></script>
+<script src="gestion/erreurs.js?v=8f93b8167f"></script>
+<script src="topo/controle-gnss.js?v=8f93b8167f"></script>
+<script src="onglets.js?v=8f93b8167f"></script>
 <script src="vendor/supabase.js"></script>
-<script src="essai/base-fictive.js?v=7c693e6bb8"></script>
-<script src="gestion.js?v=7c693e6bb8"></script>
-<script type="module" src="reglages-metier.js?v=7c693e6bb8"></script>
-<script type="module" src="dt/dt-ui.js?v=7c693e6bb8"></script>
-<script type="module" src="sig/sig-ui.js?v=7c693e6bb8"></script>
-<script type="module" src="topo/dwg-audit.js?v=7c693e6bb8"></script>
-<script type="module" src="cl/cl-ui.js?v=7c693e6bb8"></script>
-<script type="module" src="foncier-ogeci.js?v=7c693e6bb8"></script>
-<script type="module" src="photo/photo-ui.js?v=7c693e6bb8"></script>
-<script type="module" src="sig/ecad-ui.js?v=7c693e6bb8"></script>
-<script type="module" src="sig/adr-ui.js?v=7c693e6bb8"></script>
-<script type="module" src="gestion/planning.js?v=7c693e6bb8"></script>
-<script type="module" src="gestion/materiel.js?v=7c693e6bb8"></script>
-<script type="module" src="gestion/activite.js?v=7c693e6bb8"></script>
-<script type="module" src="gestion/securite.js?v=7c693e6bb8"></script>
-<script type="module" src="gestion/location.js?v=7c693e6bb8"></script>
-<script type="module" src="gestion/impression.js?v=7c693e6bb8"></script>
-<script type="module" src="gestion/facturation.js?v=7c693e6bb8"></script>
-<script type="module" src="gestion/procedures.js?v=7c693e6bb8"></script>
-<script type="module" src="gestion/comptabilite.js?v=7c693e6bb8"></script>
-<script type="module" src="gestion/achats.js?v=7c693e6bb8"></script>
-<script type="module" src="gestion/accueil.js?v=7c693e6bb8"></script>
-<script type="module" src="gestion/carte.js?v=7c693e6bb8"></script>
-<script type="module" src="gestion/rentabilite.js?v=7c693e6bb8"></script>
-<script type="module" src="gestion/fiches.js?v=7c693e6bb8"></script>
-<script type="module" src="gestion/opportunites.js?v=7c693e6bb8"></script>
-<script type="module" src="ged/ged-ui.js?v=7c693e6bb8"></script>
-<script type="module" src="gestion/suivi.js?v=7c693e6bb8"></script>
-<script type="module" src="gestion/logs.js?v=7c693e6bb8"></script>
+<script src="essai/base-fictive.js?v=8f93b8167f"></script>
+<script src="gestion.js?v=8f93b8167f"></script>
+<script type="module" src="reglages-metier.js?v=8f93b8167f"></script>
+<script type="module" src="dt/dt-ui.js?v=8f93b8167f"></script>
+<script type="module" src="sig/sig-ui.js?v=8f93b8167f"></script>
+<script type="module" src="topo/dwg-audit.js?v=8f93b8167f"></script>
+<script type="module" src="cl/cl-ui.js?v=8f93b8167f"></script>
+<script type="module" src="foncier-ogeci.js?v=8f93b8167f"></script>
+<script type="module" src="photo/photo-ui.js?v=8f93b8167f"></script>
+<script type="module" src="sig/ecad-ui.js?v=8f93b8167f"></script>
+<script type="module" src="sig/adr-ui.js?v=8f93b8167f"></script>
+<script type="module" src="gestion/planning.js?v=8f93b8167f"></script>
+<script type="module" src="gestion/materiel.js?v=8f93b8167f"></script>
+<script type="module" src="gestion/activite.js?v=8f93b8167f"></script>
+<script type="module" src="gestion/securite.js?v=8f93b8167f"></script>
+<script type="module" src="gestion/location.js?v=8f93b8167f"></script>
+<script type="module" src="gestion/impression.js?v=8f93b8167f"></script>
+<script type="module" src="gestion/facturation.js?v=8f93b8167f"></script>
+<script type="module" src="gestion/procedures.js?v=8f93b8167f"></script>
+<script type="module" src="gestion/comptabilite.js?v=8f93b8167f"></script>
+<script type="module" src="gestion/achats.js?v=8f93b8167f"></script>
+<script type="module" src="gestion/accueil.js?v=8f93b8167f"></script>
+<script type="module" src="gestion/carte.js?v=8f93b8167f"></script>
+<script type="module" src="gestion/rentabilite.js?v=8f93b8167f"></script>
+<script type="module" src="gestion/fiches.js?v=8f93b8167f"></script>
+<script type="module" src="gestion/opportunites.js?v=8f93b8167f"></script>
+<script type="module" src="ged/ged-ui.js?v=8f93b8167f"></script>
+<script type="module" src="gestion/suivi.js?v=8f93b8167f"></script>
+<script type="module" src="gestion/logs.js?v=8f93b8167f"></script>
 </body>
 </html>

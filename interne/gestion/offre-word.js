@@ -1,5 +1,5 @@
 /* CGE SOLAM · offre technique au format Word, dans l'ordre et la présentation de l'ancien dossier du cabinet */
-import { MISSIONS, SERVICES, planning } from './offre-textes.js?v=7c693e6bb8';
+import { MISSIONS, SERVICES, planning } from './offre-textes.js?v=8f93b8167f';
 
 const LARG = 9638; // largeur utile en twips : A4, marges de 2 cm
 const BLEU = '0A4180', PALE = 'E6F0F8', ORANGE = 'B84A10';

@@ -1,6 +1,6 @@
 /* CGE SOLAM · Appels d'offres et prospects : dates limites, pièces à fournir, résultat */
-import { $, esc, dfr, today, fcfa, jours, opts } from './comptoir.js?v=7c693e6bb8';
-import { ouvrirOffre } from './offre.js?v=7c693e6bb8';
+import { $, esc, dfr, today, fcfa, jours, opts } from './comptoir.js?v=8f93b8167f';
+import { ouvrirOffre } from './offre.js?v=8f93b8167f';
 
 const sb = () => window.gpSB, G = () => window.gpG;
 const TYPE = { appel_offres: 'Appel d’offres', prospect: 'Prospect' };

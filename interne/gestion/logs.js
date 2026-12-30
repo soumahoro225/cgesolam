@@ -1,6 +1,6 @@
 /* CGE SOLAM · Logs et métriques en temps réel (direction seulement) */
-import { $, esc, dfr } from './comptoir.js?v=7c693e6bb8';
-import { aLOuverture, visible } from './onglet.js?v=7c693e6bb8';
+import { $, esc, dfr } from './comptoir.js?v=8f93b8167f';
+import { aLOuverture, visible } from './onglet.js?v=8f93b8167f';
 
 const G = () => window.gpG, sb = () => window.gpSB;
 const LOT = 200, CADENCE = 10000;
