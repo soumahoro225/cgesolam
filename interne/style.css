@@ -200,3 +200,10 @@ button.kpi{border:0;font:inherit;text-align:left;cursor:pointer}button.kpi:hover
 .lg-neuf{animation:lg-neuf 4s ease-out}
 @media (max-width:600px){.lg-graphe text{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.lg-neuf{animation:none;background:#fff3d6}}
+/* Fiches de l'équipe */
+.fis{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.fi{border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;grid-template-columns:84px 1fr;gap:12px 14px;align-content:start}.fi.occupe{opacity:.6}
+.fi-ph{width:84px;height:84px;border-radius:8px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px;overflow:hidden}.fi-ph img{width:100%;height:100%;object-fit:cover}
+.fi-t,.fi-c{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere;font-size:14px}.fi-t strong{font-size:16px}.fi-c{grid-column:1/-1;gap:4px}.fi-c .lbl{margin:0;font-weight:600;font-size:13px;color:#34404b}
+.fi-a{display:flex;flex-wrap:wrap;gap:0 14px}.fi .lien{padding:6px 0;position:relative}.fi-n{font-weight:700;text-align:left}
+.fi-f{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}.fi .lien:focus-within{outline:3px solid var(--orange);outline-offset:2px}

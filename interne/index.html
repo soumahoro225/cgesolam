@@ -10,10 +10,10 @@
 <link rel="icon" type="image/svg+xml" href="images/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,700;112,800&family=Orbitron:wght@800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6cdd3a0955">
+<link rel="stylesheet" href="style.css?v=abe7e3a566">
 </head>
 <body>
-<script src="config.js?v=6cdd3a0955"></script>
+<script src="config.js?v=abe7e3a566"></script>
 <div id="gate">
 <form id="gateForm">
 <div class="logo" style="color:var(--navy)"><img src="images/logo.svg" alt=""><span><strong>CGE SOLAM</strong><small>Cabinet de géomètre-expert agréé</small></span></div>
@@ -576,8 +576,14 @@
 </div>
 
 <div id="sub-equipe" class="subpanel gest hide">
+<section class="card" id="fiCard">
+<h2>Fiches de l’équipe</h2>
+<p class="sub">Photo, CV et date d’entrée de chaque membre. Seule la direction voit ces fiches.</p>
+<p id="fiEtat" class="muted" role="status" style="margin:0 0 8px;font-size:14px"></p>
+<div id="fiList" class="fis"><p class="muted">Chargement…</p></div>
+</section>
 <section class="card" id="teamCard">
-<h2>Équipe</h2>
+<h2>Comptes et accès</h2>
 <p class="sub">Ajoutez un membre ci-dessous, puis réglez ici son nom, ses initiales, son rôle, ses accès et son activation. En cas d’oubli, chaque membre clique sur « Mot de passe oublié ? » à l’écran de connexion ; vous pouvez aussi utiliser « Renvoyer l’e-mail » ou « Lien manuel ».</p>
 <div class="tw" id="teamList"></div>
 <h3 class="fmh">Ajouter un membre</h3>
@@ -1172,37 +1178,38 @@
 </div>
 </main>
 
-<script src="gestion/erreurs.js?v=6cdd3a0955"></script>
-<script src="topo/controle-gnss.js?v=6cdd3a0955"></script>
-<script src="onglets.js?v=6cdd3a0955"></script>
+<script src="gestion/erreurs.js?v=abe7e3a566"></script>
+<script src="topo/controle-gnss.js?v=abe7e3a566"></script>
+<script src="onglets.js?v=abe7e3a566"></script>
 <script src="vendor/supabase.js"></script>
-<script src="essai/base-fictive.js?v=6cdd3a0955"></script>
-<script src="gestion.js?v=6cdd3a0955"></script>
-<script type="module" src="reglages-metier.js?v=6cdd3a0955"></script>
-<script type="module" src="dt/dt-ui.js?v=6cdd3a0955"></script>
-<script type="module" src="sig/sig-ui.js?v=6cdd3a0955"></script>
-<script type="module" src="topo/dwg-audit.js?v=6cdd3a0955"></script>
-<script type="module" src="cl/cl-ui.js?v=6cdd3a0955"></script>
-<script type="module" src="foncier-ogeci.js?v=6cdd3a0955"></script>
-<script type="module" src="photo/photo-ui.js?v=6cdd3a0955"></script>
-<script type="module" src="sig/ecad-ui.js?v=6cdd3a0955"></script>
-<script type="module" src="sig/adr-ui.js?v=6cdd3a0955"></script>
-<script type="module" src="gestion/planning.js?v=6cdd3a0955"></script>
-<script type="module" src="gestion/materiel.js?v=6cdd3a0955"></script>
-<script type="module" src="gestion/activite.js?v=6cdd3a0955"></script>
-<script type="module" src="gestion/securite.js?v=6cdd3a0955"></script>
-<script type="module" src="gestion/location.js?v=6cdd3a0955"></script>
-<script type="module" src="gestion/impression.js?v=6cdd3a0955"></script>
-<script type="module" src="gestion/facturation.js?v=6cdd3a0955"></script>
-<script type="module" src="gestion/procedures.js?v=6cdd3a0955"></script>
-<script type="module" src="gestion/comptabilite.js?v=6cdd3a0955"></script>
-<script type="module" src="gestion/achats.js?v=6cdd3a0955"></script>
-<script type="module" src="gestion/accueil.js?v=6cdd3a0955"></script>
-<script type="module" src="gestion/carte.js?v=6cdd3a0955"></script>
-<script type="module" src="gestion/rentabilite.js?v=6cdd3a0955"></script>
-<script type="module" src="gestion/opportunites.js?v=6cdd3a0955"></script>
-<script type="module" src="ged/ged-ui.js?v=6cdd3a0955"></script>
-<script type="module" src="gestion/suivi.js?v=6cdd3a0955"></script>
-<script type="module" src="gestion/logs.js?v=6cdd3a0955"></script>
+<script src="essai/base-fictive.js?v=abe7e3a566"></script>
+<script src="gestion.js?v=abe7e3a566"></script>
+<script type="module" src="reglages-metier.js?v=abe7e3a566"></script>
+<script type="module" src="dt/dt-ui.js?v=abe7e3a566"></script>
+<script type="module" src="sig/sig-ui.js?v=abe7e3a566"></script>
+<script type="module" src="topo/dwg-audit.js?v=abe7e3a566"></script>
+<script type="module" src="cl/cl-ui.js?v=abe7e3a566"></script>
+<script type="module" src="foncier-ogeci.js?v=abe7e3a566"></script>
+<script type="module" src="photo/photo-ui.js?v=abe7e3a566"></script>
+<script type="module" src="sig/ecad-ui.js?v=abe7e3a566"></script>
+<script type="module" src="sig/adr-ui.js?v=abe7e3a566"></script>
+<script type="module" src="gestion/planning.js?v=abe7e3a566"></script>
+<script type="module" src="gestion/materiel.js?v=abe7e3a566"></script>
+<script type="module" src="gestion/activite.js?v=abe7e3a566"></script>
+<script type="module" src="gestion/securite.js?v=abe7e3a566"></script>
+<script type="module" src="gestion/location.js?v=abe7e3a566"></script>
+<script type="module" src="gestion/impression.js?v=abe7e3a566"></script>
+<script type="module" src="gestion/facturation.js?v=abe7e3a566"></script>
+<script type="module" src="gestion/procedures.js?v=abe7e3a566"></script>
+<script type="module" src="gestion/comptabilite.js?v=abe7e3a566"></script>
+<script type="module" src="gestion/achats.js?v=abe7e3a566"></script>
+<script type="module" src="gestion/accueil.js?v=abe7e3a566"></script>
+<script type="module" src="gestion/carte.js?v=abe7e3a566"></script>
+<script type="module" src="gestion/rentabilite.js?v=abe7e3a566"></script>
+<script type="module" src="gestion/fiches.js?v=abe7e3a566"></script>
+<script type="module" src="gestion/opportunites.js?v=abe7e3a566"></script>
+<script type="module" src="ged/ged-ui.js?v=abe7e3a566"></script>
+<script type="module" src="gestion/suivi.js?v=abe7e3a566"></script>
+<script type="module" src="gestion/logs.js?v=abe7e3a566"></script>
 </body>
 </html>
