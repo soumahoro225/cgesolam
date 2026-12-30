@@ -1,5 +1,5 @@
 /* CGE SOLAM · Devis, factures, encaissements, impayés et relances */
-import { $, esc, dfr, today, fcfa, jours, MODES, opts, champClient, brancherClient, clientOuCreer, imprimer, logo } from './comptoir.js?v=99b3ed52e7';
+import { $, esc, dfr, today, fcfa, jours, MODES, opts, champClient, brancherClient, clientOuCreer, imprimer, logo } from './comptoir.js?v=a7bed67019';
 
 const sb = () => window.gpSB, G = () => window.gpG;
 const SDV = { brouillon: ['Brouillon', 'na'], envoye: ['Envoyé', 'info'], accepte: ['Accepté', 'ok'], refuse: ['Refusé', 'ko'] };

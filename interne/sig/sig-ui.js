@@ -1,6 +1,6 @@
 // Conversion DWG/DXF vers SIG : interface (onglet SIG)
-import * as D from '../dt/dt-core.js?v=99b3ed52e7';
-import * as G from './sig-core.js?v=99b3ed52e7';
+import * as D from '../dt/dt-core.js?v=a7bed67019';
+import * as G from './sig-core.js?v=a7bed67019';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

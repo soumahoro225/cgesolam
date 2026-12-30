@@ -1,6 +1,6 @@
 /* CGE SOLAM · Logs et métriques en temps réel (direction seulement) */
-import { $, esc, dfr } from './comptoir.js?v=99b3ed52e7';
-import { aLOuverture, visible } from './onglet.js?v=99b3ed52e7';
+import { $, esc, dfr } from './comptoir.js?v=a7bed67019';
+import { aLOuverture, visible } from './onglet.js?v=a7bed67019';
 
 const G = () => window.gpG, sb = () => window.gpSB;
 const LOT = 200, CADENCE = 10000;
@@ -15,21 +15,32 @@ const nom = id => { const p = G().team.find(t => t.id === id); return p ? p.nom 
 let M = null, lignes = [], nbLots = 1, canal = null, direct = false, minuterie = null, enCours = false, encore = false, vus = null;
 
 // ---------- lecture ----------
+// La base ne rend que 1 000 lignes à la fois : lit la suite par tranches. Une ligne arrivée entre deux tranches décale les autres, d'où le tri des doublons.
+async function derniers(table, col, n) {
+  const vues = new Map();
+  for (let de = 0; de < n; de += 1000) {
+    const a = Math.min(n, de + 1000), r = await sb().from(table).select('*').order(col, { ascending: false }).order('id', { ascending: false }).range(de, a - 1);
+    if (r.error) return r;
+    r.data.forEach(x => { if (!vues.has(x.id)) vues.set(x.id, x); });
+    if (r.data.length < a - de) return { data: [...vues.values()], complet: true };
+  }
+  return { data: [...vues.values()], complet: false };
+}
 async function charger() {
   if (!G() || !G().isAdmin()) return;
   if (enCours) { encore = true; return; }
   enCours = true;
   try {
-    const n = LOT * nbLots, lire = (t, col) => sb().from(t).select('*').order(col, { ascending: false }).limit(n);
+    const n = LOT * nbLots, lire = (t, col) => derniers(t, col, n);
     const [m, a, c, e] = await Promise.all([sb().rpc('metriques', { p_jours: +$('lgPer').value }), lire('journal_actions', 'id'), lire('connexions', 'id'), lire('journal_erreurs', 'dernier_le')]);
     const absent = [m, a, e].some(r => r.error && ['PGRST202', 'PGRST205', '42P01', '42883'].includes(r.error.code));
     if (absent) { arreter(); M = null; etat('na', 'Non installé'); $('lgKpi').innerHTML = $('lgGraphe').innerHTML = $('lgMembres').innerHTML = $('lgJours').innerHTML = ''; $('lgPlus').classList.add('hide'); $('lgListe').innerHTML = '<p class="msg">Les journaux ne sont pas encore installés dans la base (fichier base/logs.sql).</p>'; return; }
     const ko = [m, a, c, e].find(r => r.error); if (ko) throw new Error(ko.error.message);
     M = m.data;
-    const listes = [[a.data, 'le', 'action'], [c.data, 'le', 'connexion'], [e.data, 'dernier_le', 'erreur']];
+    const listes = [[a, 'le', 'action'], [c, 'le', 'connexion'], [e, 'dernier_le', 'erreur']];
     // Une liste coupée ne doit pas laisser croire que les autres types étaient seuls avant cette date.
-    const limite = Math.max(0, ...listes.filter(l => l[0].length >= n).map(l => +new Date(l[0][n - 1][l[1]])));
-    lignes = listes.flatMap(([r, col, type]) => r.map(x => ({ type, x, t: +new Date(x[col]), cle: type + x.id + (x.nb || '') }))).filter(l => l.t >= limite).sort((p, q) => q.t - p.t);
+    const limite = Math.max(0, ...listes.filter(l => !l[0].complet).map(l => +new Date(l[0].data.at(-1)[l[1]])));
+    lignes = listes.flatMap(([r, col, type]) => r.data.map(x => ({ type, x, t: +new Date(x[col]), cle: type + x.id + (x.nb || '') }))).filter(l => l.t >= limite).sort((p, q) => q.t - p.t);
     $('lgPlus').classList.toggle('hide', !limite);
     rendre();
     etat(direct ? 'ok' : 'info', (direct ? 'En direct' : 'Mise à jour toutes les 10 s') + ' · ' + new Date().toLocaleTimeString('fr-FR'));
