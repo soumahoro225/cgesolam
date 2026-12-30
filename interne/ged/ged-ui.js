@@ -90,7 +90,7 @@ async function deposer(doc, f, commentaire) {
   const a = dossier(doc.dossier_id);
   status('Lecture du texte de ' + f.name + ' pour la recherche…');
   let texte = '';
-  try { const T = await import('./ged-texte.js?v=7ca739e111'); texte = await T.extraire(f, status); } catch (e) { texte = ''; }
+  try { const T = await import('./ged-texte.js?v=7c693e6bb8'); texte = await T.extraire(f, status); } catch (e) { texte = ''; }
   status('Envoi de ' + f.name + ' (' + taille(f.size) + ')…');
   const safe = f.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w.\-]+/g, '_').slice(-80);
   const chemin = doc.dossier_id + '/' + doc.id + '/v' + (doc.version + 1) + '_' + Date.now() + '_' + safe;

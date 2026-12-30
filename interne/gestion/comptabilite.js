@@ -1,5 +1,5 @@
 /* CGE SOLAM · Comptabilité : journaux, grand livre, balance, comptes clients, TVA, écritures manuelles, export */
-import { $, esc, dfr, today } from './comptoir.js?v=7ca739e111';
+import { $, esc, dfr, today } from './comptoir.js?v=7c693e6bb8';
 
 const sb = () => window.gpSB, G = () => window.gpG;
 const JOURNAUX = { VT: 'Ventes (factures et avoirs)', VC: 'Ventes au comptoir', AC: 'Achats', CA: 'Caisse', BQ: 'Banque', MM: 'Mobile Money', OD: 'Opérations diverses' };

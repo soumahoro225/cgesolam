@@ -8,8 +8,8 @@
   var CLE = 'cge_essai_6', SESSION = 'cge_essai_compte', $ = function (id) { return document.getElementById(id); };
   var COMPTOIR = ['locations', 'location_lignes', 'impressions', 'impression_lignes', 'tarifs_impression'];
   var FACTURATION = ['devis', 'devis_lignes', 'factures', 'facture_lignes', 'paiements', 'relances', 'achats', 'achat_paiements', 'fournisseurs', 'categories_achat', 'comptes', 'ecritures', 'ecriture_lignes', 'opportunites', 'opportunite_pieces', 'offre_bibliotheque'];
-  var ADMIN_SEUL = ['suivi_liens', 'suivi_documents', 'journal_actions', 'journal_erreurs', 'materiel', 'profils', 'parametres', 'procedure_modeles', 'alertes', 'absences', 'dossiers', 'clients', 'intervention_materiel', 'tarifs_impression', 'categories_achat', 'comptes', 'couts_horaires', 'equipe_fiches'];
-  var CLES = { parametres: ['cle'], tarifs_impression: ['format', 'couleur', 'support'], couts_horaires: ['agent_id'], equipe_fiches: ['agent_id'] };
+  var ADMIN_SEUL = ['suivi_liens', 'suivi_documents', 'journal_actions', 'journal_erreurs', 'materiel', 'profils', 'parametres', 'procedure_modeles', 'alertes', 'absences', 'dossiers', 'clients', 'intervention_materiel', 'tarifs_impression', 'categories_achat', 'comptes', 'couts_horaires', 'equipe_fiches', 'equipe_membres'];
+  var CLES = { parametres: ['cle'], tarifs_impression: ['format', 'couleur', 'support'], couts_horaires: ['agent_id'], equipe_fiches: ['agent_id'], equipe_membres: ['agent_id'] };
   var fichiers = {}, B = null, compte = null;
 
   function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -37,6 +37,7 @@
     dt_registre: function () { return { numero: 'DT-' + jour(0).slice(0, 4) + '-' + String(suivant('dt_registre')).padStart(4, '0'), code: codeVerification(), genere_le: heure(0), genere_par: compte.id, annule_le: null, motif_annulation: null, nb_verifications: 0 }; },
     suivi_liens: function () { return { empreinte: null, expire_le: null, message: '', montrer_demarches: false, nb_visites: 0, derniere_visite: null }; },
     ecad_localites: uuid,
+    equipe_membres: function () { return { agent_id: crypto.randomUUID(), poste: null, date_entree: null, photo: null, cv: null, cv_nom: null, a_verifier: null }; },
     ecad_couches: uuid,
     donnees_experts: function () { return { id: crypto.randomUUID(), depose_par: compte.id, depose_le: heure(0), nb_telechargements: 0 }; },
     clients: function () { return { numero: 'CL-' + String(suivant('clients')).padStart(4, '0'), type: 'particulier', contact: '', telephone: '', email: '', adresse: '', commune: '', notes: '' }; },
@@ -180,7 +181,7 @@
     if (t === 'pointage_temps' || t === 'pointage_depenses') return par('pointage_id', ids('pointages'));
     if (FACTURATION.indexOf(t) >= 0) return compte && compte.acces_facturation ? rows : [];
     if (COMPTOIR.indexOf(t) >= 0) return compte && compte.acces_comptoir ? rows : [];
-    if (['journal_actions', 'journal_erreurs', 'connexions', 'alertes', 'couts_horaires', 'equipe_fiches', 'suivi_liens', 'suivi_documents'].indexOf(t) >= 0) return [];
+    if (['journal_actions', 'journal_erreurs', 'connexions', 'alertes', 'couts_horaires', 'equipe_fiches', 'equipe_membres', 'suivi_liens', 'suivi_documents'].indexOf(t) >= 0) return [];
     return rows;
   }
 
@@ -483,6 +484,7 @@
       { genre: 'personne', titre: 'Yao Exemple', ordre: 1, donnees: { fonction: 'Opérateur technique', diplome: 'Technicien supérieur géomètre', nationalite: 'Ivoirienne', experience: '5', a_verifier: '2019' } },
       { genre: 'reference', titre: 'Levé topographique d’un site industriel de 10 ha (exemple)', ordre: 0, donnees: { client: 'Société Fictive', montant: '3000000', lieu: 'Ville Exemple', duree: '1 mois', debut: 'Mars 2025', fin: 'Avril 2025', effectif: '6 personnes', description: 'État des lieux avant aménagement (exemple).', services: 'Levé de détail\nNivellement général\nPlan topographique' } },
       { genre: 'reference', titre: 'Bornage de 40 lots (exemple)', ordre: 1, donnees: { client: 'Commune Démonstration', montant: '5000000', lieu: 'Bourg Exemple', duree: '2 mois', debut: 'Juin 2024', services: 'Bornage\nDossier technique' } }]);
+    B.equipe_membres = [{ agent_id: crypto.randomUUID(), nom: 'Koffi Exemple', poste: 'Aide topo', a_verifier: '2019' }];
     B.equipe_fiches = [{ agent_id: T, poste: 'Technicien géomètre', date_entree: jour(-800) }];
     var op = ajout('opportunites', [
       { objet: 'Levé topographique d’une voie communale (exemple)', organisme: c[2].nom, client_id: c[2].id, commune: c[2].commune, reference: 'AO-FICTIF-01', source: 'Journal (exemple)', lieu_depot: 'Service fictif', echeance: jour(5), heure_limite: '10:00', montant: 4500000, statut: 'preparation', responsable_id: D }]);
@@ -502,7 +504,7 @@
 
   try { B = JSON.parse(localStorage.getItem(CLE)); } catch (e) { B = null; }
   if (!B || !B.profils) depart();
-  ['suivi_liens', 'suivi_documents', 'equipe_fiches', 'offre_bibliotheque'].forEach(function (t) { B[t] = B[t] || []; }); // essai commencé avant l'arrivée de ces tables
+  ['suivi_liens', 'suivi_documents', 'equipe_fiches', 'equipe_membres', 'offre_bibliotheque'].forEach(function (t) { B[t] = B[t] || []; }); // essai commencé avant l'arrivée de ces tables
 
   window.supabase = { createClient: function () { return { auth: auth, from: function (t) { return new Requete(t); }, rpc: rpc, storage: { from: stockage }, functions: { invoke: function (n, o) { return Promise.resolve(n === 'suivi' ? suivi(o.body) : equipe(o.body)).then(function (d) { return { data: d, error: null }; }); } } }; } };
 
